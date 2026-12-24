@@ -83,8 +83,9 @@
       <p>{{ .Params.takeaway }}</p>
     </section>
 
+    {{ $chart768 := replaceRE "\\.webp$" "-768w.webp" .Params.chartImage }}
     <figure class="alloy-chart-frame">
-      <img src="{{ .Params.chartImage }}" alt="{{ .Params.chartAlt }}" width="1200" height="675" class="skip-lazy" data-no-lazy="1" loading="eager" fetchpriority="high" decoding="sync" />
+      <img src="{{ .Params.chartImage }}" srcset="{{ $chart768 }} 768w, {{ .Params.chartImage }} 1200w" sizes="(max-width: 768px) 100vw, 1200px" alt="{{ .Params.chartAlt }}" width="1200" height="675" class="skip-lazy" data-no-lazy="1" loading="eager" fetchpriority="high" decoding="sync" />
       <figcaption>{{ .Params.figcaption }}</figcaption>
     </figure>
 

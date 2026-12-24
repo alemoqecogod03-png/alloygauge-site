@@ -17,6 +17,11 @@ enableRobotsTXT = false
     [markup.goldmark.renderer]
       unsafe = true
 
+[minify]
+  [minify.tdewolff]
+    [minify.tdewolff.html]
+      keepQuotes = true
+
 [outputFormats]
   [outputFormats.RSS]
     mediatype = "application/rss+xml"

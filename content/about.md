@@ -8,20 +8,33 @@ url: "/about/"
 date: 2026-12-24T00:10:45Z
 lastmod: 2026-12-24T04:06:19Z
 ---
-AlloyGauge Engineering is an independent, non-commercial technical materials reference covering cold-rolled electronic metal strips, surface plating stacks, salt-spray corrosion resistance, and tin-whisker mitigation. Built specifically for stamping process engineers, EMC packaging specialists, and supplier quality auditors, the handbook consolidates reproducible strip property tables and metallurgy failure mechanisms in one structured index.
+AlloyGauge Engineering is an independent, non-commercial technical materials reference covering cold-rolled electronic metal strips, surface plating stacks, salt-spray corrosion resistance, and tin-whisker mitigation. Built specifically for stamping process engineers, EMC packaging specialists, and supplier quality auditors, the handbook consolidates reproducible strip property tables, temper limits, and metallurgy failure mechanisms in one structured index.
 
-## Source Cross-Verification & Data Validation
+## Why Unified Strip & Plating Data Matters
 
-Every conductivity rating (% IACS), 0.2 percent yield envelope, minimum bend radius ratio, and whisker barrier rule published on this site is cross-checked against public primary technical institutions and industry specification portals. Core benchmarks draw directly from Copper Development Association (CDA) alloy datasheets, NASA NEPP tin-whisker failure databases, NIST Electromagnetics and Materials Measurement divisions, OSHA 29 CFR 1910.1024 beryllium handling controls, IPC connector plating guidelines, EUR-Lex RoHS compliance texts, and referenced ASTM designations (including ASTM B117, B122, B194, B488, B545, B733, and A240).
+Board-level shielding engineers frequently optimize electrical conductivity or low-frequency magnetic absorption without verifying progressive stamping bend radii, cut-edge galvanic corrosion, or whisker growth across fine-pitch solder joints. Conversely, metal fabricators occasionally substitute C7701 spring strip or unplated stainless steel into soldered assemblies without checking SAC305 flux wetting or high-temperature contact stress relaxation. Bringing mechanical formability, electroplating microstructure, and Schelkunoff electromagnetic shielding tradeoffs together eliminates late-stage tooling redesigns between EVT and mass production.
 
-Our interactive Metal Shielding Effectiveness SE(dB) comparator models ferromagnetic relative permeability roll-off as a smooth function of frequency rather than holding an unrealistic static value at gigahertz wavelengths, and enforces a practical 120 dB solid-wall engineering ceiling to reflect real seam-slot limitations.
+## Source Cross-Verification & Primary Data Validation
+
+Every conductivity rating (% IACS), 0.2 percent yield strength envelope, minimum bend radius-to-thickness ratio (`R/t`), and tin-whisker barrier guideline published on this site is cross-checked directly against public primary technical institutions and official specification frameworks rather than unverified broker brochures:
+
+- **Copper Development Association (CDA):** Electrical conductivity, thermal relaxation curves, and cold-rolled temper tolerances across C1100 ETP copper, C5191 phosphor bronze, C7521/C7701 nickel silvers, and C17200 copper-beryllium alloys.
+- **NIST Electromagnetics & Materials Divisions:** Electromagnetic shielding attenuation theory (including NIST Technical Note 1202), microindentation hardness benchmarks, and statistical capability methodology via the NIST/SEMATECH e-Handbook.
+- **NASA NEPP & EUR-Lex Directives:** Pure matte tin whisker extrusion kinetics, intermetallic `Cu6Sn5` growth beneath compressive film strain, mandatory 1.5 to 2.0 um sulfamate nickel barrier layers, and hazardous substance limits under EU RoHS Directive 2011/65/EU and REACH Regulation (EC) No 1907/2006.
+- **OSHA & Industry Test Standards:** Workplace beryllium alloy exhaust controls under OSHA 29 CFR 1910.1024 alongside standardized designations for ASTM B117 neutral salt fog, ASTM B122 nickel silver, ASTM B194 BeCu, ASTM B488 engineering gold, ASTM B545 tin coatings, ASTM B733 electroless nickel-phosphorus, ASTM A240 stainless sheet, and IPC plating benchmarks.
+
+## Physical Modeling Transparency in the SE(dB) Comparator
+
+Our interactive [Metal Shielding Effectiveness SE(dB) Material Comparison Calculator](/calculator/) models ferromagnetic relative permeability (`μr(f)`) for low-carbon SPTE tinplate as a smooth frequency-dependent roll-off toward unity rather than holding an unphysical static low-frequency permeability constant into gigahertz bands. To prevent misleading textbook extrapolations, total board-level shielding outputs enforce a realistic 120 dB practical engineering ceiling and display explicit guidance noting that real-world can attenuation is capped by perimeter solder gaps, ventilation apertures, and common-mode PCB coupling.
 
 ## Editorial Independence & Non-Sponsorship Policy
 
-AlloyGauge Engineering operates without mill distributor sponsorships, paid alloy placements, affiliate links, or commercial advertising networks. No coil supplier, plating chemical vendor, or contract stamper influences specification comparisons or table benchmarks. Technical corrections flagged by metallurgists or test labs are verified against primary handbooks and dated cleanly inside page metadata.
+AlloyGauge Engineering operates strictly without rolling-mill sponsorships, alloy distributor placements, affiliate commissions, paid catalog listings, or third-party advertising networks. No coil supplier, plating chemical house, or progressive stamping vendor influences temper recommendations, failure mode tables, or property ratings. Noticeable typographical errors or updated ASTM/IPC edition clauses reported by practicing engineers are audited against primary reference documents and recorded transparently inside revision timestamps.
 
 ## Editorial Desks & Technical Scope
 
-- **Copper Alloys & Strip Desk** — Metallurgy & Formability Contributor. Focuses on C7521, C7701, C5191, and C17200 copper-alloy strip formability and cold-rolled temper qualification.
-- **Surface Finishing & Corrosion Desk** — Plating & Reliability Contributor. Covers matte tin whisker suppression, electroless nickel-phosphorus barrier chemistry, and neutral salt-spray chamber evaluation.
-- **Ferrous Shielding Desk** — Strip Gauge & Solderability Contributor. Specializes in SPTE tinplate permeability roll-off, SUS304 stainless spring strips, and reflow coplanarity stability.
+- **Copper Alloys & Strip Desk** — Metallurgy & Formability Contributor. Focuses on C7521, C7701, C5191, and C17200 copper-alloy strip formability, grain-direction anisotropy, and cold-rolled temper qualification.
+- **Surface Finishing & Corrosion Desk** — Plating & Reliability Contributor. Covers matte tin whisker suppression, electroless nickel-phosphorus barrier chemistry, cobalt hard gold porosity, and neutral salt-spray evaluation.
+- **Ferrous Shielding Desk** — Strip Gauge & Solderability Contributor. Specializes in SPTE tinplate permeability roll-off, SUS304 stainless spring strips, cut-edge oxidation, and reflow coplanarity stability.
+
+Consult our [zero-tracking privacy policy](/privacy-policy/), review the [material qualification terms of reference](/terms/), or reach our desk via the [editorial contact page](/contact/).

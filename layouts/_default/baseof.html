@@ -6,13 +6,13 @@
   <title>{{ if .IsHome }}AlloyGauge: Electronic Strip Alloys &amp; Plating Reference{{ else }}{{ with .Params.seoTitle }}{{ . }}{{ else }}{{ .Title }}{{ end }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.tagline }}{{ end }}" />
   {{ with .Params.robots }}<meta name="robots" content="{{ . }}" />{{ end }}
-  <link rel="canonical" href="{{ .Permalink }}" />
+  {{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}" />{{ end }}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
-  <link rel="stylesheet" href="/css/alloy-handbook.css" />
+  <link rel="stylesheet" href="/css/alloy-handbook.css?v=20261224d" />
   <meta property="og:site_name" content="{{ .Site.Title }}" />
   <meta property="og:type" content="{{ if eq .Section "alloys" }}article{{ else }}website{{ end }}" />
   <meta property="og:title" content="{{ .Title }}" />
@@ -31,10 +31,10 @@
   {{ block "headextra" . }}{{ end }}
 </head>
 <body class="alloy-body">
-  <aside class="alloy-rail-sidebar" aria-label="Primary handbook navigation" data-nosnippet>
+  <div class="alloy-rail-sidebar" data-nosnippet>
     <div class="alloy-rail-head">
       <a href="/" class="alloy-logo-link">
-        <img src="/favicon.svg" alt="" width="24" height="24" />
+        <img src="/favicon.svg" alt="AlloyGauge Logo" width="24" height="24" />
         <span>{{ .Site.Params.shortBrand }}</span>
       </a>
       <details class="alloy-mob-nav">
@@ -68,7 +68,7 @@
         <li><a href="/alloys/matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads/">B545 Tin Whiskers</a></li>
       </ul>
     </div>
-  </aside>
+  </div>
 
   <div class="alloy-page-frame">
     <main class="alloy-main-stage">
