@@ -84,7 +84,7 @@
     </section>
 
     <figure class="alloy-chart-frame">
-      <img src="{{ .Params.chartImage }}" alt="{{ .Params.chartAlt }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="sync" />
+      <img src="{{ .Params.chartImage }}" alt="{{ .Params.chartAlt }}" width="1200" height="675" class="skip-lazy" data-no-lazy="1" loading="eager" fetchpriority="high" decoding="sync" />
       <figcaption>{{ .Params.figcaption }}</figcaption>
     </figure>
 

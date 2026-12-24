@@ -1,0 +1,4 @@
+<figure class="alloy-inline-fig">
+  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" width="1280" height="720" loading="lazy" decoding="async" />
+  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end -}}
+</figure>

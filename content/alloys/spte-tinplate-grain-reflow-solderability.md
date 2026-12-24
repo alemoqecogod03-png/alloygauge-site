@@ -1,0 +1,85 @@
+---
+title: "SPTE Tinplate Crystal Grain Size vs. N2 Reflow Solderability"
+seoTitle: "SPTE Tinplate Grain & Reflow Wetting Guide | AlloyGauge"
+description: "Evaluate electrolytic SPTE tinplate crystal coating weights, warehouse shelf oxidation, and nitrogen reflow solder wetting margins for EMI cans."
+date: 2026-12-24T09:00:00Z
+lastmod: 2026-12-24T09:00:00Z
+authorId: "copper-strip-desk"
+category: "Coating & Wetting"
+standardRef: "ASTM A624 / J-STD-002"
+url: "/spte-tinplate-grain-reflow-solderability/"
+takeaway: "Bright flow-melted SPTE tinplate forms a dense FeSn2 intermetallic alloy layer that slows solderability aging compared with thin unmelted matte coatings, yet raw sheared foot edges oxidize first in humid factories. Specifying >=5.6 g/m2 nominal tin coat and MBB dry storage holds wetting balance T0 under 1.2 seconds."
+chartImage: "/charts/spte-tinplate-brushed-grain-macro.webp"
+ogImage: "/charts/spte-tinplate-brushed-grain-macro-og.jpg"
+chartAlt: "Macro metallurgical photograph of brushed electrolytic tinplate strips showing silvery directional grain lines next to matte tin coupon"
+figcaption: "Electrolytic tinplate directional cold-rolled steel base grain compared against an adjacent uniform matte electrodeposit finish."
+related:
+  - "spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness"
+  - "matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads"
+faqs:
+  - q: "Why do bare sheared SPTE shield feet dewet first after several months of storage?"
+    a: "Stamping progressive dies leaves bare exposed low-carbon steel edges along perimeter cuts; in humid rooms red iron oxide forms on those unplated walls faster than top tin skins."
+  - q: "What minimum tin coating weight should buyers specify on SPTE EMI shield strip coils?"
+    a: "Select at least 5.6 g/m2 (No. 50 equal coat) per ASTM A624 or higher differential weights to balance free tin volume against FeSn2 intermetallic consumption during baking."
+  - q: "Does nitrogen inerted reflow help slightly aged SPTE tinplate wet SAC305 paste?"
+    a: "Yes. Dropping reflow chamber oxygen below 800 ppm limits secondary surface oxide growth through the 180 C soak zone, recovering clean vertical fillet wetting."
+  - q: "How does tin coating crystal grain structure influence whisker susceptibility on SPTE?"
+    a: "Reflowed flow-brightened tinplate and matte large-grain coatings (3 to 8 um crystals) show low compressive lattice stress compared with un-melted fine-grain bright acid tin."
+citations:
+  - code: "ASTM A624/A624M"
+    title: "Standard Specification for Tin Mill Products, Electrolytic Tin Plate, Single Reduced"
+    publisher: "ASTM International"
+    url: "https://www.astm.org/a0624_a0624m-22.html"
+  - code: "JEDEC J-STD-020"
+    title: "Moisture/Reflow Sensitivity Classification for Nonhermetic Surface Mount Devices"
+    publisher: "JEDEC / IPC"
+    url: "https://www.jedec.org/standards-documents/docs/j-std-020"
+  - code: "IPC-A-610"
+    title: "Acceptability of Electronic Assemblies — Solder Joint Visual Criteria"
+    publisher: "IPC"
+    url: "https://www.ipc.org/ipc-a-610"
+  - code: "ISO 9227"
+    title: "Corrosion tests in artificial atmospheres — Salt spray tests"
+    publisher: "ISO"
+    url: "https://www.iso.org/standard/84752.html"
+---
+
+Electrolytic tinplate (SPTE) remains one of the lowest-cost coil substrates for commercial EMI shield covers because its ferrous base adds sub-5 MHz eddy-current loss while factory tin skins solder straight from the die. Yet raw coil grain, coating weight, and sheared edge exposure create sharp shelf-life cliffs across humid assembly plants.
+
+Evaluating free pure tin depth versus iron-tin intermetallic compound (`FeSn2`) conversion explains why identical drawing callouts solder flawlessly on fresh deliveries yet experience heel dewetting after six months in open warehouse racks.
+
+## SPTE Tin Coating Weight & Solderability Matrix
+
+| Coating Designation (ASTM A624) | Nominal Tin Weight (g/m2 per side) | Typical Coat Depth | Dry Sealed Air Wetting (SAC305) | N2 Inert (<800 ppm O2) Aged Margin | Primary Shelf Failure Mode |
+| --- | --- | --- | --- | --- | --- |
+| E2.8 / 2.8 (No. 25) | 2.8 g/m2 | ~0.38 um | Borderline after >3 mo | Moderate (~6 mo MBB) | Rapid FeSn2 alloy depletion |
+| E5.6 / 5.6 (No. 50) | 5.6 g/m2 | ~0.77 um | Good (<6 mo sealed) | Strong (~9–12 mo MBB) | Slow sheared-edge rust creep |
+| E8.4 / 8.4 (No. 75) | 8.4 g/m2 | ~1.15 um | Reliable (<9 mo sealed) | Excellent (>12 mo MBB) | Minimal surface oxide drag |
+| Flow-Brightened vs. Unmelted Matte | 5.6 – 11.2 g/m2 | 0.77 – 1.54 um | Brighter flow reduces pores | Both wet cleanly in N2 | High porosity on thin unmelted coats |
+
+## How Free Tin Depth Depletes Into FeSn2 Intermetallic
+
+During mill production per <a href="https://www.astm.org/a0624_a0624m-22.html" rel="noopener noreferrer">ASTM A624 electrolytic tin mill specifications</a>, electrodeposited tin is flash-reflowed above 232 C to melt surface grains into a reflective barrier. That flash heat grows an initial thin `FeSn2` intermetallic sublayer (~0.10 to 0.15 um) right at the mild-steel boundary.
+
+Once stamped parts sit through long humid storage or pre-bake drying ovens, tin atoms diffuse slowly into the `FeSn2` layer. On thin `2.8 g/m2` stock (~0.38 um thick), intermetallic conversion consumes nearly half the pure tin reservoir, leaving barely 0.20 um of active solderable metal above passive oxides.
+
+![Macro surface photograph of fine-grained matte tin electrodeposit crystallite structure along a sheared alloy coupon edge](/charts/spte-tin-crystallite-surface-texture.webp "Fine-grained matte tin crystallite structure contrasting flat rolled skin against sheared base edge.")
+
+## Microstructure Differences Between Matte and Flow-Melted Coatings
+
+Unmelted matte tinplate exhibits a dull poly-crystalline topography with larger surface roughness and higher microscopic pinholes over cold-rolled steel peaks. While its coarse crystal facets resist bright glare during optical inspection cameras, open micro-pores invite sub-surface corrosion under damp tropical humidity.
+
+By contrast, flow-brightened tinplate heals rolling asperities into an ultra-smooth skin that cuts ambient moisture penetration. Verify both surface finishes against our <a href="/alloys/matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads/">tin-whisker grain size guidelines</a> whenever shield edges pass close to 0.4 mm QFN pads.
+
+## Controlling Sheared Edge Oxidation in Open-Air vs. N2 Reflow
+
+No matter how heavy top-face mill tin runs, blanking punches leave raw uncoated low-carbon steel exposed around perimeter solder tabs and corner bend notches. Under clean-air convection profiles (~209,000 ppm O2), mildly activated ROL0 no-clean paste cannot strip aged red iron oxides along sheared tabs cleanly.
+
+Switching the reflow chamber atmosphere below `600–800 ppm O2` cuts ambient oxygen attack during the 160 C–190 C thermal soak plateau. Molten SAC305 wets upward along vertical tab walls smoothly per <a href="https://www.ipc.org/ipc-a-610" rel="noopener noreferrer">IPC-A-610</a> wetting fillet height rules, cutting cold perimeter skips cleanly without aggressive halide fluxes.
+
+## Incoming Coil & Storage Qualification Rules for Shield Buying
+
+1. **Mandate >=5.6 g/m2 minimum tin coat weight on stamped SMT cans:** Reject ultra-light 2.8 g/m2 food-can steel grades that lose pure free tin margin within 90 warehouse days.
+2. **Require nitrogen-purged Moisture Barrier Bags (MBB) with HIC indicators:** Seal stamped SPTE reels right off the stamping line alongside bentonite desiccant packs rather than shipping in unsealed open trays.
+3. **Run 8-hour steam-aging J-STD-002 wetting-balance audits:** Dip three tail coupons at 245 C in SAC305; confirm zero-crossing wetting force occurs within 1.2 seconds before releasing coil lots.
+4. **Evaluate corrosion endurance alongside non-ferrous options:** Compare post-reflow <a href="/alloys/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness/">SPTE vs SUS304 trade-offs</a> and check <a href="https://www.iso.org/standard/84752.html" rel="noopener noreferrer">ISO 9227 salt-spray thresholds</a> before finalizing BOM specs.
