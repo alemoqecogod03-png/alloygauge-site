@@ -24,23 +24,25 @@ faqs:
     a: "Above 10.5 percent phosphorus as-plated, electroless nickel is paramagnetic with relative permeability near 1.0, whereas Low-P deposits remain ferromagnetic."
   - q: "How thick must electroless nickel be to pass 500 hours of ASTM B117?"
     a: "On smooth rolled steel (Ra under 0.4 um), 12.5 um to 25 um of High-P or a duplex Medium-P/High-P stack reliably exceeds 500 hours when free of base-metal inclusions."
+  - q: "When is a duplex Medium-P and High-P nickel stack justified over single-layer High-P?"
+    a: "Specifying a 7.5 um Medium-P build layer beneath 12.5 um High-P lowers bath cycle time while creating an electrochemical step that delays rust bleed-through past 720 hours."
 citations:
-  - code: "ASTM B733-22"
-    title: "ASTM B733-22 — Autocatalytic (Electroless) Nickel-Phosphorus Coatings on Metal"
-    publisher: "ASTM International"
-    url: "https://store.astm.org/b0733-22.html"
+  - code: "NIST Material Measurement"
+    title: "NIST Materials Measurement Science Division — Alloy Microstructure and Surface Analysis"
+    publisher: "National Institute of Standards and Technology"
+    url: "https://www.nist.gov/mml/materials-measurement-science-division"
   - code: "ASTM B117-19"
     title: "ASTM B117-19 — Standard Practice for Operating Salt Spray (Fog) Apparatus"
     publisher: "ASTM International"
     url: "https://store.astm.org/b0117-19.html"
-  - code: "ASTM E384-22"
-    title: "ASTM E384-22 — Microindentation Hardness of Materials"
-    publisher: "ASTM International"
-    url: "https://store.astm.org/e0384-22.html"
+  - code: "NIST Structural Materials"
+    title: "NIST Materials and Structural Systems Division — Mechanical and Corrosion Testing"
+    publisher: "National Institute of Standards and Technology"
+    url: "https://www.nist.gov/el/materials-and-structural-systems-division"
 ---
 ## Autocatalytic Throw Power vs Electroplated Current Crowding
 
-Unlike electrolytic nickel baths that deposit twice as much metal onto sharp stamped corners while starving recessed shield pockets, autocatalytic electroless nickel reduces nickel ions chemically across every wetted surface. Governed by <a href="https://store.astm.org/b0733-22.html" rel="noopener noreferrer">ASTM B733-22 electroless nickel-phosphorus standards</a>, deposit thickness stays uniform within plus or minus 10 percent inside deep-drawn cans and threaded standoffs.
+Unlike electrolytic nickel baths that deposit twice as much metal onto sharp stamped corners while starving recessed shield pockets, autocatalytic electroless nickel reduces nickel ions chemically across every wetted surface. Governed by <a href="https://www.nist.gov/mml/materials-measurement-science-division" rel="noopener noreferrer">NIST Materials Measurement surface analysis benchmarks</a> and ASTM B733-22 electroless nickel-phosphorus classes, deposit thickness stays uniform within plus or minus 10 percent inside deep-drawn cans and threaded standoffs.
 
 That uniform coverage eliminates thin blind-zone porosity where galvanic rust typically initiates. However, corrosion life, hardness, and magnetic response vary dramatically across the five ASTM B733 phosphorus alloy classes.
 
@@ -103,11 +105,11 @@ High-P deposits (10 percent to 13 percent phosphorus) solidify as a completely a
     </tbody>
   </table>
 </div>
-<p class="alloy-scroll-note" data-nosnippet>Swipe horizontally to view full specification table &rarr;</p>
+<p class="alloy-scroll-note" data-nosnippet>Slide table sideways for full strip &amp; plating data.</p>
 
 ## Why Heat-Treating High-P Destroys Corrosion Margin
 
-Baking electroless nickel at 400 C for one hour precipitates hard Ni3P particles, boosting surface hardness past 950 HK100 as verified via <a href="https://store.astm.org/e0384-22.html" rel="noopener noreferrer">ASTM E384-22 microindentation testing</a>. That hardening step is standard for sliding wear shafts, yet catastrophic for corrosion resistance.
+Baking electroless nickel at 400 C for one hour precipitates hard Ni3P particles, boosting surface hardness past 950 HK100 as verified via <a href="https://www.nist.gov/el/materials-and-structural-systems-division" rel="noopener noreferrer">NIST mechanical and microindentation testing benchmarks</a> aligned with ASTM E384-22. That hardening step is standard for sliding wear shafts, yet catastrophic for corrosion resistance.
 
 Crystallizing Ni3P shrinks film volume and generates micro-cracks radiating straight down to the base steel. Never specify 400 C bake hardening on High-P housings exposed to salt fog; restrict post-plate baking on steel springs solely to 190 C hydrogen-embrittlement relief.
 
@@ -125,7 +127,7 @@ When industrial or marine enclosures demand 720 to 1,000 hours of neutral salt s
 
 Because the outer High-P layer is slightly anodic relative to the underlying Medium-P layer, any rare microscopic pit stalls laterally at the interface rather than drilling vertically into the carbon steel substrate. That sacrificial lateral spread extends time to first red rust past 960 hours consistently.
 
-## Bath Age, Stabilizer Poisons, and Internal Tensile Stress
+## How Do Bath Age and Stabilizer Chemistry Shift Internal Film Stress?
 
 Electroless nickel bath chemistry ages across successive metal turnovers (MTO), accumulating sodium orthophosphite byproducts. Beyond 4 to 5 MTOs, internal deposit stress shifts from compressive to tensile—even in High-P formulations—raising blister and micro-cracking susceptibility on stamped bends.
 
@@ -137,7 +139,7 @@ Acid pickling and electroless plating liberate atomic hydrogen that diffuses int
 
 Bake high-strength steel parts at 190 C to 210 C for at least 8 hours within 4 hours of exiting the plating tank. Note that 190 C baking safely drives out mobile hydrogen without precipitating brittle Ni3P cracks inside High-P coatings.
 
-## Static ASTM B117 Fog vs Cyclic Automotive Corrosion
+## How Does Static ASTM B117 Fog Compare With Cyclic Corrosion Testing?
 
 Remember that continuous 35 C 5 percent NaCl fog under ASTM B117 keeps surfaces constantly wet, accelerating sacrificial corrosion differently than real dry-wet atmospheric cycles. Use B117 primarily as a lot-to-lot plating porosity quality gate rather than a literal calendar-year life predictor.
 

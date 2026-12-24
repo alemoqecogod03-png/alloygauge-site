@@ -1,53 +1,62 @@
 {{ define "headextra" }}
-{{ $homeSchema := dict
-  "@context" "https://schema.org"
+{{ $orgNode := dict
+  "@type" "Organization"
+  "@id" .Site.Params.orgId
+  "name" .Site.Title
+  "url" .Site.BaseURL
+  "email" .Site.Params.email
+  "description" .Site.Params.tagline
+  "logo" (dict "@type" "ImageObject" "url" .Site.Params.logoUrl "width" 512 "height" 512)
+}}
+{{ $website := dict
   "@type" "WebSite"
+  "@id" (printf "%s#website" .Site.BaseURL)
   "name" .Site.Title
   "url" .Site.BaseURL
   "description" .Site.Params.tagline
-  "publisher" (dict
-    "@type" "Organization"
-    "name" .Site.Title
-    "url" .Site.BaseURL
-    "email" .Site.Params.email
-    "logo" (dict
-      "@type" "ImageObject"
-      "url" .Site.Params.logoUrl
-      "width" 512
-      "height" 512
-    )
-  )
+  "inLanguage" "en-US"
+  "publisher" (dict "@id" .Site.Params.orgId)
 }}
-<script type="application/ld+json">{{ $homeSchema | jsonify | safeJS }}</script>
+{{ $graph := dict "@context" "https://schema.org" "@graph" (slice $orgNode $website) }}
+<script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
 {{ end }}
 
 {{ define "main" }}
-<section class="alloy-hero-slab">
-  <div><span class="alloy-tag-chip">Strip Alloys &amp; Plating</span></div>
-  <h1 class="alloy-title-h1">Precision Strip Alloys, Surface Platings &amp; Corrosion Data</h1>
+<section class="alloy-index-header">
+  <h1 class="alloy-title-h1">Electronic Strip Alloys &amp; Plating Data Index</h1>
   <p class="alloy-sublead">
-    Engineering benchmarks for C7521 and C7701 nickel silver, C17200 beryllium copper, SUS304 stainless steel, SPTE tinplate, electroless nickel-phosphorus, ASTM B117 salt spray, and tin-whisker mitigation.
+    Engineering specification index for precision copper-nickel-zinc, beryllium copper, stainless steel, tinplate, and corrosion-barrier finishes.
   </p>
-  <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem;">
-    <a href="/calculator/" class="alloy-action-btn">Open SE(dB) Alloy Comparator</a>
-    <a href="/about/" class="alloy-action-btn alloy-action-ghost">Test Standards Scope</a>
-  </div>
 </section>
 
 <section aria-labelledby="handbook-entries">
-  <h2 id="handbook-entries">Published Materials &amp; Plating Notes</h2>
-  <div class="alloy-handbook-grid">
-    {{ range (where .Site.RegularPages "Section" "alloys").ByDate.Reverse }}
-    <article class="alloy-spec-card">
-      <div>
-        <div><span class="alloy-tag-chip">{{ .Params.standardRef }}</span></div>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p>{{ .Description }}</p>
-      </div>
-      <a href="{{ .RelPermalink }}" class="alloy-action-btn">Inspect Datasheet</a>
-    </article>
-    {{ end }}
+  <h2 id="handbook-entries" style="margin-top:0;">Alloy &amp; Plating Reference Matrix</h2>
+  <div class="alloy-tbl-box">
+    <table>
+      <caption>Published Strip Alloy, Surface Plating &amp; Whisker Mitigation Datasheets</caption>
+      <thead>
+        <tr>
+          <th scope="col">Datasheet Title</th>
+          <th scope="col">Reference</th>
+          <th scope="col">Updated</th>
+          <th scope="col">Key Engineering Scope</th>
+          <th scope="col">Spec Sheet</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range (where .Site.RegularPages "Section" "alloys").ByDate.Reverse }}
+        <tr>
+          <td><strong><a href="{{ .RelPermalink }}">{{ .Title }}</a></strong></td>
+          <td><span class="alloy-tag-chip">{{ .Params.standardRef }}</span></td>
+          <td>{{ .Lastmod.UTC.Format "Jan 2, 2006" }}</td>
+          <td>{{ .Description }}</td>
+          <td><a href="{{ .RelPermalink }}" class="alloy-action-btn">View Specs</a></td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
   </div>
+  <p class="alloy-scroll-note" data-nosnippet>Slide table sideways for full strip &amp; plating data.</p>
 </section>
 
 {{ partial "se-calculator.html" . }}

@@ -10,6 +10,7 @@
   --alloy-tint: #fef3c7;
   --alloy-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --alloy-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  --alloy-sidebar-w: 236px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -35,63 +36,91 @@ a {
 
 a:hover { color: var(--alloy-copper); }
 
+/* Container width 1280px */
 .alloy-wrap {
-  max-width: 1140px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 1.25rem;
 }
 
-/* Single-line handbook header + 390px safe disclosure menu */
-.alloy-hdr-bar {
+/* Desktop Left Fixed Sidebar (>=860px) -> Mobile Drawer (<860px) */
+.alloy-rail-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--alloy-sidebar-w);
   background: var(--alloy-ink);
   color: #faf9f6;
-  border-bottom: 3px solid var(--alloy-copper);
-  position: relative;
-  z-index: 40;
+  border-right: 3px solid var(--alloy-copper);
+  padding: 1.15rem 0.95rem;
+  overflow-y: auto;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
 }
 
-.alloy-hdr-inner {
+.alloy-rail-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: 56px;
 }
 
 .alloy-logo-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   min-height: 44px;
   color: #faf9f6;
   font-weight: 700;
   text-decoration: none;
-  font-size: 1rem;
+  font-size: 1.02rem;
   flex-shrink: 0;
 }
 
-.alloy-nav-strip {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+.alloy-rail-caption {
+  font-family: var(--alloy-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a8a29e;
+  margin: 0 0 0.35rem;
 }
 
-.alloy-nav-item {
-  display: inline-flex;
+.alloy-rail-links,
+.alloy-std-index {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.alloy-rail-links a,
+.alloy-std-index a {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.45rem 0.75rem;
   min-height: 44px;
+  padding: 0.35rem 0.6rem;
   color: #e7e5e4;
   text-decoration: none;
   font-size: 0.875rem;
-  border-radius: 4px;
-  white-space: nowrap;
+  border-radius: 3px;
 }
 
-.alloy-nav-item:hover {
+.alloy-rail-links a:hover,
+.alloy-std-index a:hover {
   background: #292524;
   color: #fbbf24;
+}
+
+.alloy-std-index a {
+  font-family: var(--alloy-mono);
+  font-size: 0.78rem;
+  color: #d6d3d1;
 }
 
 .alloy-mob-nav {
@@ -105,7 +134,7 @@ a:hover { color: var(--alloy-copper); }
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  min-width: 82px;
+  min-width: 78px;
   padding: 0 0.85rem;
   background: #292524;
   color: #fbbf24;
@@ -122,7 +151,7 @@ a:hover { color: var(--alloy-copper); }
   position: absolute;
   right: 0;
   top: calc(100% + 6px);
-  min-width: 210px;
+  min-width: 215px;
   background: #1c1917;
   border: 1px solid var(--alloy-copper);
   border-radius: 4px;
@@ -150,13 +179,29 @@ a:hover { color: var(--alloy-copper); }
   color: #fbbf24;
 }
 
-@media (max-width: 640px) {
-  .alloy-nav-strip { display: none; }
+.alloy-page-frame {
+  margin-left: var(--alloy-sidebar-w);
+  min-width: 0;
+}
+
+@media (max-width: 859px) {
+  .alloy-rail-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    bottom: auto;
+    border-right: 0;
+    border-bottom: 3px solid var(--alloy-copper);
+    padding: 0.35rem 1rem;
+    overflow: visible;
+  }
+  .alloy-rail-desktop { display: none; }
   .alloy-mob-nav { display: block; }
+  .alloy-page-frame { margin-left: 0; }
 }
 
 .alloy-main-stage {
-  padding: 2rem 0 3.5rem;
+  padding: 1.65rem 0 3.25rem;
 }
 
 /* H1 Typography */
@@ -166,24 +211,29 @@ a:hover { color: var(--alloy-copper); }
   font-weight: 760;
   letter-spacing: -0.018em;
   color: var(--alloy-ink);
-  margin: 0.5rem 0 0.85rem;
+  margin: 0.4rem 0 0.75rem;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1060px) {
   .alloy-title-h1 { font-size: 32px; }
 }
 
 @media (max-width: 640px) {
   .alloy-title-h1 { font-size: 26px; }
-  .alloy-logo-link span { font-size: 0.9rem; }
-  .alloy-nav-item { padding: 0.3rem 0.45rem; font-size: 0.8rem; }
+  .alloy-logo-link span { font-size: 0.92rem; }
 }
 
 .alloy-sublead {
-  font-size: 1.05rem;
+  font-size: 1.03rem;
   color: var(--alloy-muted);
   max-width: 72ch;
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.15rem;
+}
+
+.alloy-index-header {
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--alloy-rule);
+  margin-bottom: 1.35rem;
 }
 
 .alloy-spec-crumb {
@@ -194,20 +244,27 @@ a:hover { color: var(--alloy-copper); }
   color: var(--alloy-muted);
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.alloy-spec-crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .alloy-meta-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.2rem;
-  padding: 0.65rem 0.85rem;
+  gap: 0.5rem 1.1rem;
+  padding: 0.6rem 0.85rem;
   background: var(--alloy-panel);
   border: 1px solid var(--alloy-rule);
   border-radius: 4px;
   font-size: 0.86rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.2rem;
 }
 
 .alloy-tag-chip {
@@ -215,7 +272,7 @@ a:hover { color: var(--alloy-copper); }
   width: auto;
   max-width: 100%;
   font-family: var(--alloy-mono);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   line-height: 1.35;
   background: var(--alloy-paper);
   border: 1px solid var(--alloy-rule);
@@ -223,13 +280,13 @@ a:hover { color: var(--alloy-copper); }
   border-radius: 3px;
 }
 
-/* Key Engineering Takeaway */
+/* Material Verdict Answer-First Panel */
 .alloy-takeaway-panel {
   background: var(--alloy-paper);
   border: 1px solid var(--alloy-rule);
   border-left: 5px solid var(--alloy-copper);
   padding: 1rem 1.2rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.4rem;
 }
 
 .alloy-takeaway-kicker {
@@ -248,12 +305,12 @@ a:hover { color: var(--alloy-copper); }
   font-size: 0.96875rem;
 }
 
-/* Chart Figure */
+/* Chart Figure & Mobile Summary Drawer */
 .alloy-chart-frame {
   background: var(--alloy-paper);
   border: 1px solid var(--alloy-rule);
   padding: 0.75rem;
-  margin: 0 0 1.75rem;
+  margin: 0 0 0.75rem;
 }
 
 .alloy-chart-frame img {
@@ -269,31 +326,49 @@ a:hover { color: var(--alloy-copper); }
   line-height: 1.45;
 }
 
+.alloy-chart-drawer {
+  background: var(--alloy-ground);
+  border: 1px solid var(--alloy-rule);
+  padding: 0.35rem 0.75rem;
+  margin: 0 0 1.6rem;
+}
+
+.alloy-drawer-toggle {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--alloy-mono);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--alloy-copper-deep);
+  cursor: pointer;
+}
+
 /* Article Grid */
 .alloy-sheet-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 290px;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) 265px;
+  gap: 1.75rem;
   align-items: start;
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1060px) {
   .alloy-sheet-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 .alloy-article-body {
   background: var(--alloy-paper);
   border: 1px solid var(--alloy-rule);
-  padding: 1.65rem;
+  padding: 1.55rem;
 }
 
 @media (max-width: 640px) {
-  .alloy-article-body { padding: 1.1rem; }
+  .alloy-article-body { padding: 1.05rem; }
 }
 
 .alloy-article-body h2 {
-  font-size: 1.38rem;
-  margin: 1.8rem 0 0.65rem;
+  font-size: 1.36rem;
+  margin: 1.75rem 0 0.65rem;
   border-bottom: 2px solid var(--alloy-panel);
   padding-bottom: 0.35rem;
 }
@@ -320,7 +395,7 @@ a:hover { color: var(--alloy-copper); }
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--alloy-rule);
   background: #ffffff;
-  margin: 1.35rem 0 0.35rem;
+  margin: 1.15rem 0 0.35rem;
 }
 
 .alloy-tbl-box table {
@@ -353,44 +428,15 @@ a:hover { color: var(--alloy-copper); }
   white-space: nowrap;
 }
 
+.alloy-se-total {
+  color: var(--alloy-copper-deep);
+}
+
 .alloy-scroll-note {
   font-family: var(--alloy-mono);
-  font-size: 0.77rem;
+  font-size: 0.78rem;
   color: var(--alloy-muted);
   margin: 0 0 1.25rem;
-}
-
-/* Handbook Cards & CTA >= 44px */
-.alloy-handbook-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
-  margin: 1.2rem 0 2rem;
-}
-
-@media (max-width: 720px) {
-  .alloy-handbook-grid { grid-template-columns: minmax(0, 1fr); }
-}
-
-.alloy-spec-card {
-  background: var(--alloy-paper);
-  border: 1px solid var(--alloy-rule);
-  padding: 1.15rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.alloy-spec-card h3 {
-  font-size: 1.08rem;
-  margin: 0.45rem 0 0.5rem;
-  line-height: 1.35;
-}
-
-.alloy-spec-card p {
-  font-size: 0.88rem;
-  color: var(--alloy-muted);
-  margin: 0 0 1rem;
 }
 
 .alloy-action-btn {
@@ -398,7 +444,7 @@ a:hover { color: var(--alloy-copper); }
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.6rem 1rem;
+  padding: 0.55rem 0.95rem;
   background: var(--alloy-copper);
   color: #ffffff;
   border: 1px solid var(--alloy-copper-deep);
@@ -407,6 +453,7 @@ a:hover { color: var(--alloy-copper); }
   text-decoration: none;
   border-radius: 3px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .alloy-action-btn:hover {
@@ -428,13 +475,13 @@ a:hover { color: var(--alloy-copper); }
 .alloy-side-rail {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.95rem;
 }
 
 .alloy-rail-box {
   background: var(--alloy-paper);
   border: 1px solid var(--alloy-rule);
-  padding: 1rem;
+  padding: 0.95rem;
   font-size: 0.875rem;
 }
 
@@ -445,6 +492,21 @@ a:hover { color: var(--alloy-copper); }
   letter-spacing: 0.05em;
   color: var(--alloy-muted);
   margin: 0 0 0.55rem;
+}
+
+.alloy-rail-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.alloy-rail-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .alloy-faq-stack {
@@ -463,7 +525,7 @@ a:hover { color: var(--alloy-copper); }
 .alloy-faq-card h3 { margin: 0 0 0.3rem; font-size: 0.98rem; }
 .alloy-faq-card p { margin: 0; font-size: 0.9rem; color: var(--alloy-muted); }
 
-/* Calculator */
+/* Calculator + <=640px Mobile KPI Card Grid */
 .alloy-calc-box {
   background: var(--alloy-paper);
   border: 1px solid var(--alloy-rule);
@@ -498,7 +560,57 @@ a:hover { color: var(--alloy-copper); }
   border-radius: 3px;
 }
 
-/* Asymmetric 2-row industrial handbook footer */
+.alloy-kpi-cards {
+  display: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  margin: 0.75rem 0;
+}
+
+.alloy-kpi-card {
+  background: #ffffff;
+  border: 1px solid var(--alloy-rule);
+  border-left: 4px solid var(--alloy-copper);
+  padding: 0.75rem 0.85rem;
+  border-radius: 3px;
+}
+
+.alloy-kpi-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.alloy-kpi-alloy {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--alloy-ink);
+}
+
+.alloy-kpi-se {
+  font-family: var(--alloy-mono);
+  font-size: 0.98rem;
+  color: var(--alloy-copper-deep);
+}
+
+.alloy-kpi-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  font-family: var(--alloy-mono);
+  font-size: 0.78rem;
+  color: var(--alloy-muted);
+}
+
+@media (max-width: 640px) {
+  .alloy-kpi-cards { display: grid; }
+  #alloy-se-calc .alloy-tbl-box,
+  #alloy-se-calc .alloy-scroll-note { display: none; }
+}
+
+/* Asymmetric 2-row industrial handbook footer with >=44px mobile touch targets */
 .alloy-ftr-shell {
   background: var(--alloy-ink);
   color: #d6d3d1;
@@ -508,6 +620,15 @@ a:hover { color: var(--alloy-copper); }
 }
 
 .alloy-ftr-shell a { color: #fbbf24; }
+
+.alloy-ftr-inline-link,
+.alloy-ftr-feeds a,
+.alloy-ftr-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.2rem 0.15rem;
+}
 
 .alloy-ftr-top {
   display: flex;
@@ -522,24 +643,19 @@ a:hover { color: var(--alloy-copper); }
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: 0.75rem 1.5rem;
-  padding-top: 1rem;
+  padding-top: 0.85rem;
   font-size: 0.8125rem;
 }
 
 .alloy-ftr-menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.15rem;
+  gap: 0.2rem 1rem;
   list-style: none;
   padding: 0;
   margin: 0;
-}
-
-.alloy-ftr-menu a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
 }
 
 .alloy-hero-slab {

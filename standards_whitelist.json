@@ -3,88 +3,70 @@
   "verified_date": "2026-12-24",
   "standards": [
     {
-      "code": "ASTM B117-19",
-      "title": "ASTM B117-19 — Standard Practice for Operating Salt Spray (Fog) Apparatus",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/b0117-19.html"
+      "code": "Copper.org Alloy Properties",
+      "title": "Copper Development Association — Copper, Brass, Bronze, and Nickel Silver Alloy Properties",
+      "publisher": "Copper Development Association",
+      "url": "https://www.copper.org/resources/properties/"
     },
     {
-      "code": "ASTM B545-22",
-      "title": "ASTM B545-22 — Standard Specification for Electrodeposited Coatings of Tin",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/b0545-22.html"
+      "code": "CDA Technical Library",
+      "title": "Copper Development Association — Engineering Applications and Metallurgy Reference",
+      "publisher": "Copper Development Association",
+      "url": "https://www.copper.org/"
     },
     {
-      "code": "ASTM B733-22",
-      "title": "ASTM B733-22 — Autocatalytic (Electroless) Nickel-Phosphorus Coatings on Metal",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/b0733-22.html"
+      "code": "NIST Electromagnetics",
+      "title": "NIST Physical Measurement Laboratory — Electromagnetics Division Shielding & RF Metrology",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/pml/electromagnetics"
     },
     {
-      "code": "ASTM B488-18",
-      "title": "ASTM B488-18 — Electrodeposited Coatings of Gold for Engineering Uses",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/b0488-18.html"
+      "code": "NIST Technical Note 1202",
+      "title": "NIST / NBS Technical Note 1202 — Electromagnetic Shielding Theory and Material Attenuation",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1202.pdf"
     },
     {
-      "code": "ASTM B122/B122M",
-      "title": "ASTM B122/B122M — Copper-Nickel-Zinc Alloy (Nickel Silver) Plate, Sheet, Strip",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/b0122_b0122m-16.html"
+      "code": "NIST Material Measurement",
+      "title": "NIST Materials Measurement Science Division — Alloy Microstructure and Surface Analysis",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/mml/materials-measurement-science-division"
     },
     {
-      "code": "ASTM B194-22",
-      "title": "ASTM B194-22 — Copper-Beryllium Alloy Plate, Sheet, Strip, and Rolled Bar",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/b0194-22.html"
+      "code": "NIST Structural Materials",
+      "title": "NIST Materials and Structural Systems Division — Mechanical and Corrosion Testing",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/el/materials-and-structural-systems-division"
     },
     {
-      "code": "ASTM B103/B103M-19",
-      "title": "ASTM B103/B103M-19 — Phosphor Bronze Plate, Sheet, Strip, and Rolled Bar",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/b0103_b0103m-19.html"
+      "code": "NIST/SEMATECH Handbook",
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods for Process and Coating Verification",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.itl.nist.gov/div898/handbook/"
     },
     {
-      "code": "ASTM B152/B152M-19",
-      "title": "ASTM B152/B152M-19 — Copper Sheet, Strip, Plate, and Rolled Bar",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/b0152_b0152m-19.html"
+      "code": "OSHA Beryllium Guidance",
+      "title": "OSHA Safety and Health Topics — Beryllium Alloy Machining and Dust Controls",
+      "publisher": "U.S. Department of Labor (OSHA)",
+      "url": "https://www.osha.gov/beryllium"
     },
     {
-      "code": "ASTM A240/A240M-24",
-      "title": "ASTM A240/A240M-24 — Chromium and Chromium-Nickel Stainless Steel Plate, Sheet, and Strip",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/a0240_a0240m-24.html"
-    },
-    {
-      "code": "ASTM A666-23",
-      "title": "ASTM A666-23 — Annealed or Cold-Worked Austenitic Stainless Steel Sheet and Strip",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/a0666-23.html"
-    },
-    {
-      "code": "ASTM B209/B209M-21a",
-      "title": "ASTM B209/B209M-21a — Aluminum and Aluminum-Alloy Sheet and Plate",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/b0209_b0209m-21a.html"
-    },
-    {
-      "code": "ASTM B633-23",
-      "title": "ASTM B633-23 — Electrodeposited Coatings of Zinc on Iron and Steel",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/b0633-23.html"
-    },
-    {
-      "code": "ASTM E384-22",
-      "title": "ASTM E384-22 — Microindentation Hardness of Materials",
-      "publisher": "ASTM International",
-      "url": "https://store.astm.org/e0384-22.html"
+      "code": "OSHA 29 CFR 1910.1024",
+      "title": "OSHA General Industry Standard 1910.1024 — Occupational Exposure to Beryllium",
+      "publisher": "U.S. Department of Labor (OSHA)",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1024"
     },
     {
       "code": "NASA NEPP Whisker",
       "title": "NASA Goddard Tin Whisker Research and Mitigation Database",
       "publisher": "NASA NEPP",
       "url": "https://nepp.nasa.gov/whisker/"
+    },
+    {
+      "code": "NASA NEPP Whisker Background",
+      "title": "NASA NEPP — Tin Whisker Growth Mechanisms, Compressive Stress, and Barrier Underplates",
+      "publisher": "NASA NEPP",
+      "url": "https://nepp.nasa.gov/whisker/background/index.htm"
     },
     {
       "code": "IPC Standards",
@@ -97,6 +79,24 @@
       "title": "EU RoHS 2 Directive 2011/65/EU — Hazardous Substance Restrictions",
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32011L0065"
+    },
+    {
+      "code": "REACH (EC) 1907/2006",
+      "title": "EU REACH Regulation (EC) No 1907/2006 — Chemical Substances and Plating Baths",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32006R1907"
+    },
+    {
+      "code": "ASTM B117-19",
+      "title": "ASTM B117-19 — Standard Practice for Operating Salt Spray (Fog) Apparatus",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0117-19.html"
+    },
+    {
+      "code": "ASTM B545-22",
+      "title": "ASTM B545-22 — Standard Specification for Electrodeposited Coatings of Tin",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0545-22.html"
     }
   ]
 }

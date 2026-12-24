@@ -70,12 +70,13 @@
     };
   }
 
-  function updateTable() {
+  function updateOutputs() {
     const fEl = document.getElementById('alloy-freq');
     const tEl = document.getElementById('alloy-thick');
     const dEl = document.getElementById('alloy-dist');
     const wEl = document.getElementById('alloy-wave');
     const tbody = document.getElementById('alloy-se-tbody');
+    const kpiBox = document.getElementById('alloy-se-kpi-mobile');
     if (!fEl || !tEl || !dEl || !wEl || !tbody) return;
 
     const fMHz = clampNum(fEl.value, 100, 0.001, 40000);
@@ -94,26 +95,38 @@
       const aTxt = r.absDb > 120 ? '>120 dB*' : r.absDb.toFixed(1) + ' dB';
       const seTxt = r.isCapped ? '120.0 dB (Cap)*' : r.displaySe.toFixed(1) + ' dB';
       return '<tr>' +
+        '<td><strong class="alloy-se-total">' + seTxt + '</strong></td>' +
         '<td><strong>' + r.name + '</strong></td>' +
         '<td>' + r.iacs.toFixed(1) + '%</td>' +
         '<td>' + urTxt + '</td>' +
         '<td>' + skinTxt + '</td>' +
         '<td>' + r.rDb.toFixed(1) + ' dB</td>' +
         '<td>' + aTxt + '</td>' +
-        '<td><strong>' + seTxt + '</strong></td>' +
-        '<td>' + r.massGm2.toFixed(0) + ' g/m²</td>' +
+        '<td>' + r.massGm2.toFixed(0) + ' g/m\u00b2</td>' +
         '<td>' + r.solder + '</td>' +
         '</tr>';
     }).join('');
+
+    if (kpiBox) {
+      kpiBox.innerHTML = rows.map(function (r) {
+        const skinTxt = r.deltaUm >= 1000 ? (r.deltaUm / 1000).toFixed(2) + ' mm' : r.deltaUm.toFixed(1) + ' um';
+        const urTxt = r.urEff >= 10 ? r.urEff.toFixed(1) : r.urEff.toFixed(2);
+        const seTxt = r.isCapped ? '120.0 dB (Cap)*' : r.displaySe.toFixed(1) + ' dB';
+        return '<div class="alloy-kpi-card">' +
+          '<div class="alloy-kpi-top"><span class="alloy-kpi-alloy">' + r.name + '</span><strong class="alloy-kpi-se">' + seTxt + '</strong></div>' +
+          '<div class="alloy-kpi-meta"><span>&mu;r(f): ' + urTxt + '</span><span>&delta;: ' + skinTxt + '</span><span>R: ' + r.rDb.toFixed(1) + ' dB</span><span>' + r.solder + '</span></div>' +
+          '</div>';
+      }).join('');
+    }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
     const root = document.getElementById('alloy-se-calc');
     if (!root) return;
     root.querySelectorAll('input, select').forEach(function (el) {
-      el.addEventListener('input', updateTable);
-      el.addEventListener('change', updateTable);
+      el.addEventListener('input', updateOutputs);
+      el.addEventListener('change', updateOutputs);
     });
-    updateTable();
+    updateOutputs();
   });
 })();

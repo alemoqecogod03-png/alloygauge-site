@@ -1,3 +1,33 @@
+{{ define "headextra" }}
+{{ $schemaType := "WebPage" }}
+{{ with .Params.schemaType }}{{ $schemaType = . }}{{ end }}
+{{ $orgNode := dict
+  "@type" "Organization"
+  "@id" .Site.Params.orgId
+  "name" .Site.Title
+  "url" .Site.BaseURL
+  "email" .Site.Params.email
+  "description" .Site.Params.tagline
+  "logo" (dict "@type" "ImageObject" "url" .Site.Params.logoUrl "width" 512 "height" 512)
+}}
+{{ $pageNode := dict
+  "@type" $schemaType
+  "@id" (printf "%s#page" .Permalink)
+  "url" .Permalink
+  "name" (or .Params.seoTitle .Title)
+  "description" .Description
+  "inLanguage" "en-US"
+  "publisher" (dict "@id" .Site.Params.orgId)
+}}
+{{ if eq $schemaType "AboutPage" }}
+  {{ $pageNode = merge $pageNode (dict "mainEntity" (dict "@id" .Site.Params.orgId)) }}
+{{ else if eq $schemaType "ContactPage" }}
+  {{ $pageNode = merge $pageNode (dict "mainEntity" (dict "@id" .Site.Params.orgId)) }}
+{{ end }}
+{{ $graph := dict "@context" "https://schema.org" "@graph" (slice $orgNode $pageNode) }}
+<script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
+{{ end }}
+
 {{ define "main" }}
 <div class="alloy-article-body">
   <h1 class="alloy-title-h1">{{ .Title }}</h1>

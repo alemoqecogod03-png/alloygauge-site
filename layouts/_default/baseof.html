@@ -31,60 +31,77 @@
   {{ block "headextra" . }}{{ end }}
 </head>
 <body class="alloy-body">
-  <header class="alloy-hdr-bar" data-nosnippet>
-    <div class="alloy-wrap alloy-hdr-inner">
+  <aside class="alloy-rail-sidebar" aria-label="Primary handbook navigation" data-nosnippet>
+    <div class="alloy-rail-head">
       <a href="/" class="alloy-logo-link">
         <img src="/favicon.svg" alt="" width="24" height="24" />
         <span>{{ .Site.Params.shortBrand }}</span>
       </a>
-      <nav class="alloy-nav-strip" aria-label="Handbook navigation">
-        <a href="/" class="alloy-nav-item">Handbook</a>
-        <a href="/calculator/" class="alloy-nav-item">SE(dB) Tool</a>
-        <a href="/about/" class="alloy-nav-item">About</a>
-        <a href="/contact/" class="alloy-nav-item">Contact</a>
-      </nav>
       <details class="alloy-mob-nav">
-        <summary class="alloy-mob-btn" aria-label="Toggle handbook menu">Sections</summary>
+        <summary class="alloy-mob-btn" aria-label="Toggle handbook menu">Menu</summary>
         <nav class="alloy-mob-menu" aria-label="Mobile navigation">
-          <a href="/">Handbook</a>
+          <a href="/">Data Index</a>
           <a href="/calculator/">SE(dB) Tool</a>
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
+          <a href="/privacy-policy/">Privacy</a>
+          <a href="/terms/">Terms</a>
         </nav>
       </details>
     </div>
-  </header>
 
-  <main class="alloy-main-stage">
-    <div class="alloy-wrap">
-      {{ block "main" . }}{{ end }}
+    <div class="alloy-rail-desktop">
+      <p class="alloy-rail-caption">Materials Handbook</p>
+      <nav class="alloy-rail-links" aria-label="Desktop sidebar navigation">
+        <a href="/">Data-Table Index</a>
+        <a href="/calculator/">SE(dB) Material Tool</a>
+        <a href="/about/">Editorial Methodology</a>
+        <a href="/contact/">Errata &amp; Contact</a>
+      </nav>
+      <p class="alloy-rail-caption">Standards Quick Index</p>
+      <ul class="alloy-std-index">
+        <li><a href="/alloys/c7521-vs-c7701-nickel-silver-emi-shield-can-formability/">B122 C7521 / C7701</a></li>
+        <li><a href="/alloys/beryllium-copper-c17200-emi-fingerstock-stress-relaxation/">B194 BeCu C17200</a></li>
+        <li><a href="/alloys/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness/">A240 SUS304 vs SPTE</a></li>
+        <li><a href="/alloys/electroless-nickel-phosphorus-astm-b733-salt-spray-corrosion/">B733 Electroless Ni</a></li>
+        <li><a href="/alloys/gold-flash-over-nickel-underplate-astm-b488-contact-resistance/">B488 Gold Flash</a></li>
+        <li><a href="/alloys/matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads/">B545 Tin Whiskers</a></li>
+      </ul>
     </div>
-  </main>
+  </aside>
 
-  <footer class="alloy-ftr-shell" data-nosnippet>
-    <div class="alloy-wrap">
-      <div class="alloy-ftr-top">
-        <div style="max-width:520px;">
-          <strong>{{ .Site.Title }}</strong>
-          <p style="margin:0.35rem 0 0;">{{ .Site.Params.tagline }}</p>
+  <div class="alloy-page-frame">
+    <main class="alloy-main-stage">
+      <div class="alloy-wrap">
+        {{ block "main" . }}{{ end }}
+      </div>
+    </main>
+
+    <footer class="alloy-ftr-shell" data-nosnippet>
+      <div class="alloy-wrap">
+        <div class="alloy-ftr-top">
+          <div style="max-width:540px;">
+            <strong>{{ .Site.Title }}</strong>
+            <p style="margin:0.35rem 0 0;">{{ .Site.Params.tagline }}</p>
+          </div>
+          <div>
+            <div>Standards Desk: <a class="alloy-ftr-inline-link" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></div>
+            <div class="alloy-ftr-feeds"><a href="/llms.txt">llms.txt</a> &middot; <a href="/llms-full.txt">llms-full.txt</a> &middot; <a href="/rss.xml">RSS</a></div>
+          </div>
         </div>
-        <div>
-          <div>Standards Desk: <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></div>
-          <div style="margin-top:0.35rem;"><a href="/llms.txt">llms.txt</a> &middot; <a href="/llms-full.txt">llms-full.txt</a> &middot; <a href="/rss.xml">RSS</a></div>
+        <div class="alloy-ftr-bottom">
+          <span>&copy; 2026 {{ .Site.Title }}. Technical Materials Reference.</span>
+          <ul class="alloy-ftr-menu">
+            <li><a href="/">Alloy Index</a></li>
+            <li><a href="/calculator/">SE(dB) Tool</a></li>
+            <li><a href="/about/">Methodology</a></li>
+            <li><a href="/privacy-policy/">Privacy</a></li>
+            <li><a href="/terms/">Terms</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
         </div>
       </div>
-      <div class="alloy-ftr-bottom">
-        <span>&copy; 2026 {{ .Site.Title }}. Technical Materials Reference.</span>
-        <ul class="alloy-ftr-menu">
-          <li><a href="/">Alloy Index</a></li>
-          <li><a href="/calculator/">SE(dB) Material Calculator</a></li>
-          <li><a href="/about/">Methodology</a></li>
-          <li><a href="/privacy-policy/">Privacy</a></li>
-          <li><a href="/terms/">Terms</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>

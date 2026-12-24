@@ -15,27 +15,24 @@ figcaption: "Comparative mechanical yield (scaled x10 MPa), % IACS electrical co
 related:
   - "spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness"
   - "matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads"
-  - "beryllium-copper-c17200-emi-fingerstock-stress-relaxation"
 faqs:
   - q: "Why does C7521 solder directly in Pb-free reflow without matte tin plating?"
     a: "Its 65 percent copper matrix wets reliably with no-clean RMA flux at 250 C while the 18 percent nickel alloy content forms a thin, stable oxide film that slows dark shelf tarnishing."
   - q: "When should an engineering team specify C7701 instead of C7521?"
     a: "Choose C7701 spring or extra-hard temper for two-piece shield fence clips and retention springs where 560 MPa to 700 MPa yield strength prevents permanent snap-fit relaxation."
-  - q: "Does C7521 require a nickel underplate before selective gold plating?"
-    a: "Yes; although C7521 already contains 18 percent nickel, zinc out-diffusion during 125 C service still degrades thin gold flash unless an electrodeposited nickel barrier is applied first."
 citations:
-  - code: "ASTM B122/B122M"
-    title: "ASTM B122/B122M — Copper-Nickel-Zinc Alloy (Nickel Silver) Plate, Sheet, Strip"
-    publisher: "ASTM International"
-    url: "https://store.astm.org/b0122_b0122m-16.html"
-  - code: "ASTM B103/B103M-19"
-    title: "ASTM B103/B103M-19 — Phosphor Bronze Plate, Sheet, Strip, and Rolled Bar"
-    publisher: "ASTM International"
-    url: "https://store.astm.org/b0103_b0103m-19.html"
+  - code: "Copper.org Alloy Properties"
+    title: "Copper Development Association — Nickel Silver and Phosphor Bronze Strip Properties"
+    publisher: "Copper Development Association"
+    url: "https://www.copper.org/resources/properties/"
+  - code: "NIST Electromagnetics"
+    title: "NIST Physical Measurement Laboratory — Electromagnetics Division Shielding & RF Metrology"
+    publisher: "National Institute of Standards and Technology"
+    url: "https://www.nist.gov/pml/electromagnetics"
 ---
 ## Composition Differences Under ASTM B122/B122M
 
-Board-level EMI shielding cans stamped from copper-nickel-zinc alloys, commonly known as nickel silver or German silver, are specified under <a href="https://store.astm.org/b0122_b0122m-16.html" rel="noopener noreferrer">ASTM B122/B122M copper-nickel-zinc strip standards</a>. Although both C7521 (UNS C75200) and C7701 (UNS C77000) share 18 percent nickel content, their copper-to-zinc ratios diverge sharply.
+Board-level EMI shielding cans stamped from copper-nickel-zinc alloys, commonly known as nickel silver or German silver, are specified under <a href="https://www.copper.org/resources/properties/" rel="noopener noreferrer">Copper Development Association (CDA) strip property data</a> covering ASTM B122/B122M copper-nickel-zinc alloys. Although both C7521 (UNS C75200) and C7701 (UNS C77000) share 18 percent nickel content, their copper-to-zinc ratios diverge sharply.
 
 C7521 balances roughly 65 percent copper against 17 percent zinc, maintaining single-phase alpha face-centered-cubic microstructure. That high-copper alpha matrix preserves clean deep-drawing ductility and rapid solder wetting during surface-mount assembly.
 
@@ -47,7 +44,7 @@ Progressive stamping dies forming four-wall shield cans or deep-drawn cavities p
 
 Attempting that identical 0.10 mm inside radius on half-hard C7701 triggers orange-peel surface roughening and hairline outer-fiber fractures at corner reliefs. Designers specifying C7701 must open bend radii to at least 1.5t or step down to quarter-hard temper.
 
-When even higher spring fatigue endurance is required alongside formability, compare C7521 properties against <a href="https://store.astm.org/b0103_b0103m-19.html" rel="noopener noreferrer">ASTM B103/B103M phosphor bronze strip specifications</a> such as C5191.
+When even higher spring fatigue endurance is required alongside formability, compare C7521 properties against <a href="https://www.nist.gov/pml/electromagnetics" rel="noopener noreferrer">NIST Electromagnetics shielding and conductivity reference guidelines</a> alongside ASTM B103/B103M phosphor bronze specifications such as C5191.
 
 <div class="alloy-tbl-box">
   <table>
@@ -98,7 +95,7 @@ When even higher spring fatigue endurance is required alongside formability, com
     </tbody>
   </table>
 </div>
-<p class="alloy-scroll-note" data-nosnippet>Swipe horizontally to view full specification table &rarr;</p>
+<p class="alloy-scroll-note" data-nosnippet>Slide table sideways for full strip &amp; plating data.</p>
 
 ## Electrical Conductivity and Shielding Effectiveness Impact
 
@@ -116,13 +113,13 @@ Because C7701 holds 27 percent zinc, prolonged humid storage forms stubborn zinc
 
 Thermal flatness during 255 C Pb-free reflow also favors C7521 over austenitic steel. Nickel silver exhibits a coefficient of thermal expansion around 16.4 ppm/K, matching FR4 X-Y expansion closely enough to hold shield frame coplanarity inside 0.08 mm across 35 mm spans.
 
-## Spring Clip Retention vs One-Piece Can Selection Rules
+## How Do Spring Clip Retention and One-Piece Can Selection Differ?
 
 Use C7521 half-hard or quarter-hard strip whenever the part requires deep drawing, tight 0.5t perimeter flanges, or unplated SMT solderability. Its lower work-hardening rate extends progressive carbide punch life by roughly 25 percent over higher-zinc strip.
 
 Reserve C7701 extra-hard or spring temper strictly for two-piece fence snap covers, ground finger clips, and spring latches requiring 560 MPa yield resistance without stepping up to heat-treated <a href="/alloys/beryllium-copper-c17200-emi-fingerstock-stress-relaxation/">C17200 beryllium copper fingerstock</a>.
 
-## Rolling Grain Orientation and Tooling Strip Layout
+## How Does Rolling Grain Orientation Affect Shield Bend Radii?
 
 Strip anisotropy strongly governs bend survival on cold-rolled nickel silver coils. Bending perpendicular to the rolling direction—known as a "bad-way" or transverse bend—aligns tensile strain straight across elongated grain boundaries, raising fracture susceptibility along sharp punch radii.
 

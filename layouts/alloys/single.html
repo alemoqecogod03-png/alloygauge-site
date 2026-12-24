@@ -7,9 +7,28 @@
   {{ $citations = $citations | append (dict "@type" "CreativeWork" "name" .title "publisher" .publisher "url" .url) }}
 {{ end }}
 {{ $faqEntities := slice }}
+{{ $faqPlain := "" }}
 {{ range .Params.faqs }}
   {{ $faqEntities = $faqEntities | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}
+  {{ $faqPlain = printf "%s %s %s" $faqPlain .q .a }}
 {{ end }}
+{{ $citPlain := "" }}
+{{ range .Params.citations }}
+  {{ $citPlain = printf "%s %s %s %s" $citPlain .code .title .publisher }}
+{{ end }}
+{{ $bodyClean := replaceRE "(?is)<p[^>]*data-nosnippet[^>]*>.*?</p>" " " .Content | plainify }}
+{{ $fullText := printf "%s Material Verdict %s %s %s Technical FAQ %s Standards Referenced %s" .Title .Params.takeaway .Params.figcaption $bodyClean $faqPlain $citPlain }}
+{{ $accurateWords := countwords $fullText }}
+{{ .Scratch.Set "accurateWords" $accurateWords }}
+{{ $orgNode := dict
+  "@type" "Organization"
+  "@id" .Site.Params.orgId
+  "name" .Site.Title
+  "url" .Site.BaseURL
+  "email" .Site.Params.email
+  "description" .Site.Params.tagline
+  "logo" (dict "@type" "ImageObject" "url" .Site.Params.logoUrl "width" 512 "height" 512)
+}}
 {{ $techArticle := dict
   "@type" "TechArticle"
   "@id" (printf "%s#article" .Permalink)
@@ -17,17 +36,12 @@
   "description" .Description
   "datePublished" (.Date.UTC.Format "2006-01-02T15:04:05Z")
   "dateModified" (.Lastmod.UTC.Format "2006-01-02T15:04:05Z")
-  "wordCount" .WordCount
+  "wordCount" $accurateWords
   "inLanguage" "en-US"
   "mainEntityOfPage" .Permalink
   "image" (slice (.Params.chartImage | absURL) (.Params.ogImage | absURL))
   "author" (dict "@type" "Organization" "name" $author.name "url" $aboutUrl)
-  "publisher" (dict
-    "@type" "Organization"
-    "name" .Site.Title
-    "url" .Site.BaseURL
-    "logo" (dict "@type" "ImageObject" "url" .Site.Params.logoUrl "width" 512 "height" 512)
-  )
+  "publisher" (dict "@id" .Site.Params.orgId)
   "citation" $citations
 }}
 {{ $breadcrumbs := dict
@@ -38,32 +52,34 @@
   )
 }}
 {{ $faqPage := dict "@type" "FAQPage" "mainEntity" $faqEntities }}
-{{ $graph := dict "@context" "https://schema.org" "@graph" (slice $techArticle $breadcrumbs $faqPage) }}
+{{ $graph := dict "@context" "https://schema.org" "@graph" (slice $orgNode $techArticle $breadcrumbs $faqPage) }}
 <script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
 {{ end }}
 
 {{ define "main" }}
 {{ $author := index hugo.Data.authors .Params.authorId }}
 {{ if not $author }}{{ $author = index hugo.Data.authors "copper-strip-desk" }}{{ end }}
+{{ $wc := .Scratch.Get "accurateWords" }}
+{{ $chartData := index hugo.Data.charts .File.ContentBaseName }}
 <article class="alloy-sheet-layout">
   <div class="alloy-article-body">
     <nav class="alloy-spec-crumb" aria-label="Breadcrumb" data-nosnippet>
       <a href="/">Handbook</a>
       <span aria-hidden="true">/</span>
-      <span>{{ .Params.category }}</span>
+      <span>{{ .Title }}</span>
     </nav>
 
     <h1 class="alloy-title-h1">{{ .Title }}</h1>
 
-    <div class="alloy-meta-strip">
-      <span>By <strong>{{ $author.name }}</strong> ({{ $author.role }})</span>
-      <time datetime="{{ .Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}">Updated {{ .Lastmod.UTC.Format "2006-01-02" }} UTC</time>
+    <div class="alloy-meta-strip" data-nosnippet>
+      <span>Compiled by <strong>{{ $author.name }}</strong> ({{ $author.role }})</span>
+      <time datetime="{{ .Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}">{{ .Lastmod.UTC.Format "Jan 2, 2006" }}</time>
       <span class="alloy-tag-chip">{{ .Params.standardRef }}</span>
-      <span class="alloy-tag-chip">{{ .WordCount }} words</span>
+      <span class="alloy-tag-chip">{{ $wc }} words</span>
     </div>
 
-    <section class="alloy-takeaway-panel" aria-label="Key Engineering Takeaway">
-      <span class="alloy-takeaway-kicker">Key Engineering Takeaway</span>
+    <section class="alloy-takeaway-panel" aria-label="Material Verdict">
+      <span class="alloy-takeaway-kicker">Material Verdict</span>
       <p>{{ .Params.takeaway }}</p>
     </section>
 
@@ -71,6 +87,42 @@
       <img src="{{ .Params.chartImage }}" alt="{{ .Params.chartAlt }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="sync" />
       <figcaption>{{ .Params.figcaption }}</figcaption>
     </figure>
+
+    {{ with $chartData }}
+    {{ if and .x_values .series }}
+    <details class="alloy-chart-drawer" data-nosnippet>
+      <summary class="alloy-drawer-toggle">Data Summary: {{ .y_label }}</summary>
+      <div class="alloy-tbl-box">
+        <table>
+          <caption>{{ .chart_title }}{{ with .threshold }} &mdash; {{ .label }}{{ end }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{{ .x_label }}</th>
+              {{ range .series }}
+              <th scope="col">{{ .name }}</th>
+              {{ end }}
+            </tr>
+          </thead>
+          <tbody>
+            {{ $xs := .x_values }}
+            {{ $allSeries := .series }}
+            {{ $n := len $xs }}
+            {{ range $i, $xv := $xs }}
+              {{ if or (le $n 5) (eq $i 0) (eq $i (div $n 4)) (eq $i (div $n 2)) (eq $i (sub $n 1)) }}
+              <tr>
+                <td>{{ $xv }}</td>
+                {{ range $allSeries }}
+                <td>{{ index .values $i }}</td>
+                {{ end }}
+              </tr>
+              {{ end }}
+            {{ end }}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {{ end }}
+    {{ end }}
 
     {{ .Content }}
 
@@ -94,22 +146,20 @@
 
   <aside class="alloy-side-rail" data-nosnippet>
     <div class="alloy-rail-box">
-      <h2>Editorial Desk</h2>
+      <h2>Desk Attribution</h2>
       <p><strong>{{ $author.name }}</strong><br />{{ $author.role }}</p>
-      <p>{{ $author.scope }}</p>
     </div>
 
     <div class="alloy-rail-box">
-      <h2>Shielding Selector</h2>
-      <p>Compare C7521, C7701, BeCu, SUS304, and SPTE shielding effectiveness across frequency.</p>
-      <a href="/calculator/" class="alloy-action-btn">Open SE(dB) Tool</a>
+      <h2>SE(dB) Selector</h2>
+      <a href="/calculator/" class="alloy-action-btn">View Specs &rarr; SE(dB) Tool</a>
     </div>
 
     {{ with .Params.related }}
     <div class="alloy-rail-box">
       <h2>Related Material Notes</h2>
-      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.55rem;">
-        {{ range . }}
+      <ul class="alloy-rail-list">
+        {{ range first 2 . }}
           {{ $target := site.GetPage (printf "/alloys/%s" .) }}
           {{ if $target }}
           <li><a href="{{ $target.RelPermalink }}">{{ $target.Title }}</a></li>

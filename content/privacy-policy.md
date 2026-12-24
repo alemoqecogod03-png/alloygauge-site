@@ -1,7 +1,8 @@
 ---
 title: "Privacy Policy"
 seoTitle: "Privacy Policy | AlloyGauge Engineering"
-description: "Privacy and zero-tracking policy for AlloyGauge Engineering."
+description: "Zero-cookie, zero-tracker static privacy notice covering local browser calculations and editorial correspondence on AlloyGauge."
+schemaType: "WebPage"
 type: "page"
 url: "/privacy-policy/"
 date: 2026-12-24T00:12:04Z

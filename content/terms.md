@@ -1,7 +1,8 @@
 ---
 title: "Terms of Reference"
 seoTitle: "Terms of Reference | AlloyGauge Engineering"
-description: "Engineering usage terms and specification disclaimers for AlloyGauge Engineering."
+description: "Engineering usage terms, EN 10204 3.1 mill certification boundaries, and ASTM qualification disclaimers for AlloyGauge strip data."
+schemaType: "WebPage"
 type: "page"
 url: "/terms/"
 date: 2026-12-24T00:13:29Z

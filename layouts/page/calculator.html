@@ -1,3 +1,29 @@
+{{ define "headextra" }}
+{{ $orgNode := dict
+  "@type" "Organization"
+  "@id" .Site.Params.orgId
+  "name" .Site.Title
+  "url" .Site.BaseURL
+  "email" .Site.Params.email
+  "description" .Site.Params.tagline
+  "logo" (dict "@type" "ImageObject" "url" .Site.Params.logoUrl "width" 512 "height" 512)
+}}
+{{ $appNode := dict
+  "@type" "WebApplication"
+  "@id" (printf "%s#app" .Permalink)
+  "name" .Title
+  "url" .Permalink
+  "applicationCategory" "EngineeringApplication"
+  "operatingSystem" "Web Browser"
+  "inLanguage" "en-US"
+  "description" .Description
+  "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
+  "publisher" (dict "@id" .Site.Params.orgId)
+}}
+{{ $graph := dict "@context" "https://schema.org" "@graph" (slice $orgNode $appNode) }}
+<script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
+{{ end }}
+
 {{ define "main" }}
 <h1 class="alloy-title-h1">{{ .Title }}</h1>
 <p class="alloy-sublead">{{ .Description }}</p>

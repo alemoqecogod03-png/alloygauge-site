@@ -20,15 +20,19 @@ faqs:
     a: "Copper diffuses rapidly into tin at ambient temperature, forming irregular Cu6Sn5 intermetallic wedges along tin grain boundaries that generate localized compressive stress extruded upward as whiskers."
   - q: "Does post-plating reflow at 255 C eliminate all tin whisker risk?"
     a: "Fusing tin melts out plating compressive stresses and forms smooth equiaxed grains, lowering whisker risk dramatically, though a nickel barrier remains mandatory to block substrate intermetallic growth."
+  - q: "What minimum matte tin grain size reduces columnar whisker extrusion?"
+    a: "Methane sulfonic acid (MSA) matte tin baths plated to 2 um to 6 um polygonal grains minimize vertical grain-boundary volume and cut residual compressive film stress."
+  - q: "Does conformal coating completely block tin whiskers from piercing adjacent pads?"
+    a: "No; thin acrylic or urethane coatings under 25 um can still be punctured by stiff whiskers over 100 um long, so nickel barrier underplates remain the primary root-cause mitigation."
 citations:
-  - code: "ASTM B545-22"
-    title: "ASTM B545-22 — Standard Specification for Electrodeposited Coatings of Tin"
-    publisher: "ASTM International"
-    url: "https://store.astm.org/b0545-22.html"
   - code: "NASA NEPP Whisker"
     title: "NASA Goddard Tin Whisker Research and Mitigation Database"
     publisher: "NASA NEPP"
     url: "https://nepp.nasa.gov/whisker/"
+  - code: "NASA NEPP Whisker Background"
+    title: "NASA NEPP — Tin Whisker Growth Mechanisms, Compressive Stress, and Barrier Underplates"
+    publisher: "NASA NEPP"
+    url: "https://nepp.nasa.gov/whisker/background/index.htm"
   - code: "Directive 2011/65/EU"
     title: "EU RoHS 2 Directive 2011/65/EU — Hazardous Substance Restrictions"
     publisher: "EUR-Lex"
@@ -44,7 +48,7 @@ Those intermetallic wedges expand molar volume and squeeze adjacent tin grains u
 
 ## Bright Tin vs Large-Grain Matte Tin Morphology
 
-Plating bath chemistry dictates crystal grain size and residual film stress under <a href="https://store.astm.org/b0545-22.html" rel="noopener noreferrer">ASTM B545-22 electrodeposited tin specifications</a>. Bright tin baths rely on heavy organic brightener additives that refine grains below 0.5 um and trap carbon co-deposits inside the lattice.
+Plating bath chemistry dictates crystal grain size and residual film stress under <a href="https://nepp.nasa.gov/whisker/background/index.htm" rel="noopener noreferrer">NASA NEPP whisker mitigation architecture guidance</a> alongside ASTM B545-22 electrodeposited tin specifications. Bright tin baths rely on heavy organic brightener additives that refine grains below 0.5 um and trap carbon co-deposits inside the lattice.
 
 Sub-micron bright tin builds severe internal compressive stress and offers dense vertical grain-boundary highways for rapid copper diffusion. Never specify bright tin on electronic leads, shield tabs, or spring terminals.
 
@@ -99,7 +103,7 @@ Matte satin tin plated from low-organic methane sulfonic acid baths produces pol
     </tbody>
   </table>
 </div>
-<p class="alloy-scroll-note" data-nosnippet>Swipe horizontally to view full specification table &rarr;</p>
+<p class="alloy-scroll-note" data-nosnippet>Slide table sideways for full strip &amp; plating data.</p>
 
 ## Why a 1.5 to 2.0 um Nickel Underplate Is Mandatory
 
@@ -109,7 +113,7 @@ Nickel reacts with tin far more slowly to form a thin, planar Ni3Sn4 layer rathe
 
 Avoid bright sulfonate nickel undercoats containing high sulfur stress additives when parts require post-plate forming. Low-stress sulfamate nickel bends cleanly around 1t radii without cracking the barrier and exposing raw copper beneath.
 
-## Post-Plating 150 C Stress-Relief Annealing Rules
+## How Does Post-Plating 150 C Annealing Relieve Film Stress?
 
 Baking matte tin parts at 150 C for 60 minutes within 24 hours of electroplating relaxes residual lattice compression and coarsens intermetallic islands uniformly. Wait no longer than one day between plating and baking, because room-temperature diffusion begins locking in localized grain-boundary stress immediately.
 
@@ -131,7 +135,7 @@ Cheaper electroless immersion tin deposits typically measure just 0.8 um to 1.2 
 
 Once intermetallic compounds reach the outer surface and oxidize, solder wetting balance collapses completely during reflow assembly. Always restrict immersion tin strictly to rigid bare PCB pads slated for immediate assembly, never stamped copper-alloy shield cans or spring clips.
 
-## Measuring Plating Thickness Around Stamped Corners
+## How Should Thickness Be Measured Around Stamped Corners?
 
 Electroplated tin current density concentrates sharply along outer stamped perimeter edges while dropping inside recessed shield pockets. A flat XRF scan showing 5.0 um nominal tin on the lid top frequently hides 1.8 um thin spots along inside wall radii or 12 um thick corner build-up.
 

@@ -1,7 +1,7 @@
 ---
 title: "Metal Shielding Effectiveness SE(dB) Material Comparison Calculator"
-seoTitle: "Metal Shielding Effectiveness SE(dB) Calculator | AlloyGauge"
-description: "Interactive Schelkunoff shielding effectiveness calculator comparing C7521, C7701, C17200 BeCu, SUS304, SPTE, Copper, and Aluminum strip alloys."
+seoTitle: "Metal Shielding Effectiveness Calculator | AlloyGauge"
+description: "Interactive Schelkunoff shielding effectiveness calculator comparing C7521, C7701, BeCu, SUS304, SPTE, Copper, and Aluminum strip."
 type: "page"
 layout: "calculator"
 url: "/calculator/"

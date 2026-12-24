@@ -25,18 +25,18 @@ faqs:
   - q: "Why should soft gold rather than cobalt hard gold be used for aluminum or gold wire bonding?"
     a: "Cobalt co-deposits harden the gold lattice and migrate to the surface during thermal aging, severely degrading ultrasonic thermosonic wire-bond pull strength."
 citations:
-  - code: "ASTM B488-18"
-    title: "ASTM B488-18 — Electrodeposited Coatings of Gold for Engineering Uses"
-    publisher: "ASTM International"
-    url: "https://store.astm.org/b0488-18.html"
-  - code: "ASTM B733-22"
-    title: "ASTM B733-22 — Autocatalytic (Electroless) Nickel-Phosphorus Coatings on Metal"
-    publisher: "ASTM International"
-    url: "https://store.astm.org/b0733-22.html"
+  - code: "NIST/SEMATECH Handbook"
+    title: "NIST/SEMATECH e-Handbook of Statistical Methods for Process and Coating Verification"
+    publisher: "National Institute of Standards and Technology"
+    url: "https://www.itl.nist.gov/div898/handbook/"
   - code: "IPC Standards"
     title: "IPC Standards Catalog — Surface Finishes and Assembly Reliability"
     publisher: "IPC / electronics.org"
     url: "https://www.electronics.org/ipc-standards"
+  - code: "Copper.org Alloy Properties"
+    title: "Copper Development Association — Copper Substrate Diffusion and Contact Reference"
+    publisher: "Copper Development Association"
+    url: "https://www.copper.org/resources/properties/"
 ---
 ## Why Thin Gold Flash Fails Without a Nickel Barrier
 
@@ -44,7 +44,7 @@ Cost-driven specifications frequently call for "gold flash" (0.03 um to 0.08 um)
 
 Gold and copper interdiffuse readily even at 100 C to 125 C. Copper atoms migrate through microscopic pores and grain boundaries to the surface, oxidizing into insulating Cu2O and CuO crusts that push dry-circuit four-wire resistance past 60 milliohms.
 
-Under <a href="https://store.astm.org/b0488-18.html" rel="noopener noreferrer">ASTM B488-18 engineering gold specifications</a>, pairing gold deposits with a mandatory 1.3 um to 2.5 um nickel underplate seals substrate diffusion while creating a hard mechanical anvil beneath the noble surface.
+Under ASTM B488-18 engineering gold specifications and <a href="https://www.copper.org/resources/properties/" rel="noopener noreferrer">Copper Development Association (CDA) copper substrate diffusion reference</a>, pairing gold deposits with a mandatory 1.3 um to 2.5 um nickel underplate seals substrate diffusion while creating a hard mechanical anvil beneath the noble surface.
 
 ## Type I, Type II, and Type III Hardness Grades Explained
 
@@ -103,7 +103,7 @@ Because Type II cobalt-hardened gold resists adhesive wear across 500 to 2,500 m
     </tbody>
   </table>
 </div>
-<p class="alloy-scroll-note" data-nosnippet>Swipe horizontally to view full specification table &rarr;</p>
+<p class="alloy-scroll-note" data-nosnippet>Slide table sideways for full strip &amp; plating data.</p>
 
 ## Porosity Thresholds Around 0.38 um vs 0.76 um
 
@@ -119,7 +119,7 @@ Never plate heavy 0.76 um gold onto PCB solder tails unless selective stripe pla
 
 Specify selective zone plating on stamped strip reels: 0.38 um to 0.76 um Type II gold on the contact mating beam, 2.0 um continuous sulfamate nickel across the entire carrier, and 4.0 um whisker-mitigated matte tin on the PCB solder tail.
 
-## Mixed Flowing Gas (MFG) vs Salt Fog for Gold Contacts
+## Why Does Mixed Flowing Gas Outperform Salt Fog for Gold Contacts?
 
 Do not evaluate noble gold-plated contacts exclusively with neutral ASTM B117 salt spray. While salt fog exposes coarse substrate porosity, real telecom and automotive field corrosion stems from trace airborne H2S, SO2, NO2, and Cl2 gases creeping through sub-micron gold pores.
 
@@ -129,9 +129,9 @@ Class II and Class III Mixed Flowing Gas (MFG) chamber exposures accelerate sulf
 
 For flat grounded contact pads or RF spring-land zones rather than high-cycle sliding pins, autocatalytic Immersion Gold over Electroless Nickel (ENIG) or Electroless Nickel / Electroless Palladium / Immersion Gold (ENEPIG) offers uniform coating thickness without electroplating busbars.
 
-Keep ENIG immersion gold strictly within 0.05 um to 0.10 um and audit electroless nickel phosphorus content carefully under <a href="https://store.astm.org/b0733-22.html" rel="noopener noreferrer">ASTM B733 guidelines</a>. Overly aggressive gold immersion baths corrode high-phosphorus nickel grain boundaries, inducing brittle "black pad" fractures beneath BGA or shield solder fillets.
+Keep ENIG immersion gold strictly within 0.05 um to 0.10 um and verify phosphorus uniformity using <a href="https://www.itl.nist.gov/div898/handbook/" rel="noopener noreferrer">NIST/SEMATECH statistical coating control tolerances</a> alongside ASTM B733 guidelines. Overly aggressive gold immersion baths corrode high-phosphorus nickel grain boundaries, inducing brittle "black pad" fractures beneath BGA or shield solder fillets.
 
-## Measuring Thin Gold With Micro-Spot XRF Calibration
+## How Should Micro-Spot XRF Be Calibrated for Sub-Micron Gold?
 
 Verify multilayer Au/Ni/CuZn plating thicknesses using calibrated micro-spot XRF instruments equipped with 0.1 mm collimators and silicon-drift detectors. Standard large-aperture XRF tools average flat strip faces together with curved contact dimples, masking dangerously thin 0.10 um gold spots right at the contact apex.
 
