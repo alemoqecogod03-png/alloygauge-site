@@ -7,7 +7,9 @@ enableRobotsTXT = false
 [params]
   shortBrand = "AlloyGauge"
   email = "desk@alloygauge.site"
+  logoUrl = "https://alloygauge.site/icon-512.png"
   tagline = "Precision electronic sheet alloys, surface plating chemistry, salt-spray corrosion benchmarks, and tin-whisker mitigation data."
+  homeLastmod = "2026-12-24T04:19:03Z"
 
 [markup]
   [markup.goldmark]

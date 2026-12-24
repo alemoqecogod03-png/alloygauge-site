@@ -14,12 +14,17 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+html {
+  overflow-x: clip;
+}
+
 body.alloy-body {
   margin: 0;
   background: var(--alloy-ground);
   color: var(--alloy-ink);
   font-family: var(--alloy-sans);
   line-height: 1.65;
+  overflow-x: clip;
 }
 
 a {
@@ -33,14 +38,16 @@ a:hover { color: var(--alloy-copper); }
 .alloy-wrap {
   max-width: 1140px;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1rem;
 }
 
-/* Single-line handbook header */
+/* Single-line handbook header + 390px safe disclosure menu */
 .alloy-hdr-bar {
   background: var(--alloy-ink);
   color: #faf9f6;
   border-bottom: 3px solid var(--alloy-copper);
+  position: relative;
+  z-index: 40;
 }
 
 .alloy-hdr-inner {
@@ -48,14 +55,14 @@ a:hover { color: var(--alloy-copper); }
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: 54px;
-  white-space: nowrap;
+  min-height: 56px;
 }
 
 .alloy-logo-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  min-height: 44px;
   color: #faf9f6;
   font-weight: 700;
   text-decoration: none;
@@ -66,28 +73,86 @@ a:hover { color: var(--alloy-copper); }
 .alloy-nav-strip {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+  gap: 0.35rem;
 }
-
-.alloy-nav-strip::-webkit-scrollbar { display: none; }
 
 .alloy-nav-item {
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0.65rem;
-  min-height: 36px;
+  justify-content: center;
+  padding: 0.45rem 0.75rem;
+  min-height: 44px;
   color: #e7e5e4;
   text-decoration: none;
   font-size: 0.875rem;
   border-radius: 4px;
-  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .alloy-nav-item:hover {
   background: #292524;
   color: #fbbf24;
+}
+
+.alloy-mob-nav {
+  display: none;
+  position: relative;
+}
+
+.alloy-mob-btn {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 82px;
+  padding: 0 0.85rem;
+  background: #292524;
+  color: #fbbf24;
+  border: 1px solid var(--alloy-copper);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.alloy-mob-btn::-webkit-details-marker { display: none; }
+
+.alloy-mob-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 210px;
+  background: #1c1917;
+  border: 1px solid var(--alloy-copper);
+  border-radius: 4px;
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  z-index: 60;
+}
+
+.alloy-mob-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  color: #faf9f6;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-radius: 3px;
+}
+
+.alloy-mob-menu a:hover {
+  background: #292524;
+  color: #fbbf24;
+}
+
+@media (max-width: 640px) {
+  .alloy-nav-strip { display: none; }
+  .alloy-mob-nav { display: block; }
 }
 
 .alloy-main-stage {
@@ -146,11 +211,15 @@ a:hover { color: var(--alloy-copper); }
 }
 
 .alloy-tag-chip {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
   font-family: var(--alloy-mono);
   font-size: 0.75rem;
+  line-height: 1.35;
   background: var(--alloy-paper);
   border: 1px solid var(--alloy-rule);
-  padding: 0.14rem 0.45rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 3px;
 }
 
@@ -461,10 +530,16 @@ a:hover { color: var(--alloy-copper); }
 .alloy-ftr-menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.65rem 1.2rem;
+  gap: 0.25rem 1.15rem;
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+.alloy-ftr-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .alloy-hero-slab {

@@ -1,8 +1,10 @@
 ---
 title: "C17200 Beryllium Copper Fingerstock Stress Relaxation Benchmarks"
+seoTitle: "C17200 BeCu Fingerstock Stress Relaxation Benchmarks"
 description: "Comparing C17200 BeCu temper selection, 150 C stress relaxation retention, and galvanic plating choices against C5191 phosphor bronze and C7701."
-date: 2026-12-24T02:00:00Z
-authorId: "arthur-pendelton"
+date: 2026-12-24T02:19:44Z
+lastmod: 2026-12-24T04:11:09Z
+authorId: "copper-strip-desk"
 category: "Spring Alloys"
 standardRef: "ASTM B194-22"
 takeaway: "Age-hardened C17200 beryllium copper (TH04) achieves 1,250 MPa tensile strength and 22% IACS conductivity under ASTM B194-22. Held under 75% yield pre-stress at 150 C for 1,000 hours, C17200 retains 95.5% of initial fingerstock clamping force versus 70.4% for C5191 phosphor bronze."

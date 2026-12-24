@@ -1,9 +1,11 @@
 ---
 title: "Privacy Policy"
+seoTitle: "Privacy Policy | AlloyGauge Engineering"
 description: "Privacy and zero-tracking policy for AlloyGauge Engineering."
 type: "page"
 url: "/privacy-policy/"
-date: 2026-12-24T00:00:00Z
+date: 2026-12-24T00:12:04Z
+lastmod: 2026-12-24T04:07:51Z
 ---
 AlloyGauge Engineering serves static HTML, CSS, and client-side engineering calculators over Cloudflare Pages without analytics trackers, ad networks, or third-party cookies.
 

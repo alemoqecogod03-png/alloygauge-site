@@ -1,6 +1,6 @@
 <section id="alloy-se-calc" class="alloy-calc-box" aria-label="Metal Shielding Effectiveness Material Comparison Calculator" data-nosnippet>
   <h2 style="margin-top:0;">Metal Shielding Effectiveness SE(dB) Material Comparison</h2>
-  <p style="margin-top:0;">Compare Schelkunoff reflection loss, absorption loss, skin depth, and total shielding effectiveness across seven precision sheet alloys.</p>
+  <p style="margin-top:0;">Compare Schelkunoff reflection loss, frequency-rolled-off permeability &mu;r(f), absorption loss, and practical board-level shielding across seven precision sheet alloys.</p>
 
   <div class="alloy-input-row">
     <div class="alloy-ctrl">
@@ -32,7 +32,7 @@
         <tr>
           <th scope="col">Alloy Grade</th>
           <th scope="col">% IACS</th>
-          <th scope="col">Rel. &mu;r</th>
+          <th scope="col">Eff. &mu;r(f)</th>
           <th scope="col">Skin Depth</th>
           <th scope="col">R (dB)</th>
           <th scope="col">A (dB)</th>
@@ -45,5 +45,6 @@
     </table>
   </div>
   <p class="alloy-scroll-note" data-nosnippet>Swipe horizontally to inspect all alloy shielding columns &rarr;</p>
+  <p style="margin:0.45rem 0 0;font-size:0.8125rem;color:#57534e;">*Notice: &gt;120 dB is limited in real board-level applications by seams, apertures, and common-mode coupling, and is shown strictly as a theoretical solid-sheet material reference (120 dB engineering cap applied).</p>
   <script src="/js/alloy-se.js" defer></script>
 </section>

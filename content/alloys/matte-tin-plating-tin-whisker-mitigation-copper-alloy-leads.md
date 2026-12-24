@@ -1,8 +1,10 @@
 ---
 title: "Matte Tin Plating and Tin Whisker Mitigation on Copper Alloys"
+seoTitle: "Matte Tin Plating & Tin Whisker Mitigation on Copper"
 description: "Preventing spontaneous tin whisker shorts on RoHS matte tin finishes using 1.5 um nickel underplates, grain size control, and 150 C annealing."
-date: 2026-12-24T00:50:00Z
-authorId: "claire-lindqvist"
+date: 2026-12-24T01:03:55Z
+lastmod: 2026-12-24T04:05:38Z
+authorId: "plating-corrosion-desk"
 category: "Surface Finishes"
 standardRef: "ASTM B545-22 / NASA NEPP"
 takeaway: "Electroplated bright tin over unbarriered brass grows whiskers exceeding 145 um within 4,000 hours as zinc diffuses into tin grain boundaries. Switching to 5 um large-grain matte tin under ASTM B545-22 over a 1.5 to 2.0 um nickel underplate plus 150 C 1-hour baking caps whisker growth below 18 um."

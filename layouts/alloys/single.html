@@ -1,6 +1,7 @@
 {{ define "headextra" }}
 {{ $author := index hugo.Data.authors .Params.authorId }}
-{{ if not $author }}{{ $author = index hugo.Data.authors "arthur-pendelton" }}{{ end }}
+{{ if not $author }}{{ $author = index hugo.Data.authors "copper-strip-desk" }}{{ end }}
+{{ $aboutUrl := printf "%sabout/" .Site.BaseURL }}
 {{ $citations := slice }}
 {{ range .Params.citations }}
   {{ $citations = $citations | append (dict "@type" "CreativeWork" "name" .title "publisher" .publisher "url" .url) }}
@@ -14,14 +15,19 @@
   "@id" (printf "%s#article" .Permalink)
   "headline" .Title
   "description" .Description
-  "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
-  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "datePublished" (.Date.UTC.Format "2006-01-02T15:04:05Z")
+  "dateModified" (.Lastmod.UTC.Format "2006-01-02T15:04:05Z")
   "wordCount" .WordCount
   "inLanguage" "en-US"
   "mainEntityOfPage" .Permalink
   "image" (slice (.Params.chartImage | absURL) (.Params.ogImage | absURL))
-  "author" (dict "@type" "Person" "name" $author.name "jobTitle" $author.role)
-  "publisher" (dict "@type" "Organization" "name" .Site.Title "url" .Site.BaseURL)
+  "author" (dict "@type" "Organization" "name" $author.name "url" $aboutUrl)
+  "publisher" (dict
+    "@type" "Organization"
+    "name" .Site.Title
+    "url" .Site.BaseURL
+    "logo" (dict "@type" "ImageObject" "url" .Site.Params.logoUrl "width" 512 "height" 512)
+  )
   "citation" $citations
 }}
 {{ $breadcrumbs := dict
@@ -38,7 +44,7 @@
 
 {{ define "main" }}
 {{ $author := index hugo.Data.authors .Params.authorId }}
-{{ if not $author }}{{ $author = index hugo.Data.authors "arthur-pendelton" }}{{ end }}
+{{ if not $author }}{{ $author = index hugo.Data.authors "copper-strip-desk" }}{{ end }}
 <article class="alloy-sheet-layout">
   <div class="alloy-article-body">
     <nav class="alloy-spec-crumb" aria-label="Breadcrumb" data-nosnippet>
@@ -51,7 +57,7 @@
 
     <div class="alloy-meta-strip">
       <span>By <strong>{{ $author.name }}</strong> ({{ $author.role }})</span>
-      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }} UTC</time>
+      <time datetime="{{ .Lastmod.UTC.Format "2006-01-02T15:04:05Z" }}">Updated {{ .Lastmod.UTC.Format "2006-01-02" }} UTC</time>
       <span class="alloy-tag-chip">{{ .Params.standardRef }}</span>
       <span class="alloy-tag-chip">{{ .WordCount }} words</span>
     </div>
@@ -88,9 +94,9 @@
 
   <aside class="alloy-side-rail" data-nosnippet>
     <div class="alloy-rail-box">
-      <h2>Contributor Profile</h2>
+      <h2>Editorial Desk</h2>
       <p><strong>{{ $author.name }}</strong><br />{{ $author.role }}</p>
-      <p>{{ $author.credentials }}</p>
+      <p>{{ $author.scope }}</p>
     </div>
 
     <div class="alloy-rail-box">

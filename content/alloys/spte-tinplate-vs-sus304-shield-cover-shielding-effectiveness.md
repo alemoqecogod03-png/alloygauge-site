@@ -1,15 +1,17 @@
 ---
 title: "SPTE Tinplate vs SUS304 Shielding Effectiveness and Solderability"
+seoTitle: "SPTE Tinplate vs SUS304 Shielding & Solderability"
 description: "Evaluating low-frequency magnetic attenuation, skin depth, reflow solder wetting, and cut-edge rust between SPTE tinplate and SUS304 stainless steel."
-date: 2026-12-24T02:30:00Z
-authorId: "robert-kowalski"
+date: 2026-12-24T03:04:29Z
+lastmod: 2026-12-24T04:14:53Z
+authorId: "ferrous-shielding-desk"
 category: "Ferrous Shield Strips"
 standardRef: "ASTM A240 / ASTM B545"
-takeaway: "At 1 MHz in near-field magnetic waves, 0.20 mm SPTE tinplate (ur ~200, 12% IACS) achieves 43.8 dB total shielding effectiveness versus 11.8 dB for non-magnetic SUS304 stainless (ur 1.02, 2.4% IACS). SPTE also solders cleanly at 255 C, though unplated slit edges rust within 48 hours under ASTM B117."
+takeaway: "At 1 MHz in near-field magnetic waves, 0.20 mm SPTE tinplate (effective ur ~123, 12% IACS) achieves 39.4 dB total shielding effectiveness versus 11.8 dB for non-magnetic SUS304 stainless (ur 1.02, 2.4% IACS). SPTE permeability rolls off toward 1.0 above 100 MHz, while exposed slit edges rust within 48 hours under ASTM B117."
 chartImage: "/charts/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness.webp"
 ogImage: "/charts/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness-og.jpg"
-chartAlt: "Near-field magnetic shielding effectiveness curves from 100 kHz to 500 MHz for SPTE, C7521, and SUS304"
-figcaption: "Theoretical near-field H-wave Schelkunoff shielding effectiveness (20 mm source distance, 0.20 mm strip) from 100 kHz to 500 MHz comparing ferromagnetic SPTE against non-magnetic C7521 and SUS304."
+chartAlt: "Near-field magnetic shielding effectiveness curves from 100 kHz to 500 MHz for SPTE with permeability roll-off, C7521, and SUS304"
+figcaption: "Near-field H-wave Schelkunoff shielding effectiveness (20 mm source, 0.20 mm strip) incorporating ferromagnetic permeability roll-off mu_r(f) in SPTE and a 120 dB board-level practical cap."
 related:
   - "c7521-vs-c7701-nickel-silver-emi-shield-can-formability"
   - "electroless-nickel-phosphorus-astm-b733-salt-spray-corrosion"
@@ -32,7 +34,7 @@ citations:
 
 Low-frequency switching regulators and buck inductors operating between 100 kHz and 20 MHz generate low-impedance magnetic near fields that pierce thin non-magnetic metal easily. Choosing between electrolytic tinplate (SPTE) and austenitic <a href="https://store.astm.org/a0240_a0240m-24.html" rel="noopener noreferrer">ASTM A240/A240M-24 stainless steel SUS304</a> hinges on relative permeability.
 
-SPTE consists of low-carbon cold-rolled steel base strip coated on both faces with flow-brightened tin. Because low-carbon steel exhibits an initial relative permeability around 200 alongside 12 percent IACS conductivity, skin depth at 1 MHz shrinks to just 32 um.
+SPTE consists of low-carbon cold-rolled steel base strip coated on both faces with flow-brightened tin. Below 1 MHz, low-carbon steel exhibits high effective relative permeability (rolling off smoothly from 200 near DC to roughly 123 at 1 MHz and toward 1.0 at gigahertz frequencies) alongside 12 percent IACS conductivity, shrinking 1 MHz skin depth to 41 um.
 
 By contrast, annealed SUS304 remains austenitic and essentially non-magnetic at relative permeability 1.02 with only 2.4 percent IACS conductivity. Its 1 MHz skin depth stretches to 422 um—more than double a standard 0.20 mm shield wall—cutting magnetic absorption severely.
 
@@ -60,10 +62,10 @@ Consequently, designers normally pair a solderable SPTE or <a href="/alloys/c752
     <tbody>
       <tr>
         <td>SPTE Tinplate (5.6/5.6 g/m2)</td>
-        <td>200</td>
+        <td>123 (@1 MHz)</td>
         <td>12.0% IACS</td>
-        <td>32.4 um</td>
-        <td>43.8 dB</td>
+        <td>41.3 um</td>
+        <td>39.4 dB</td>
         <td>Red rust at 24–48 h on slit edges</td>
       </tr>
       <tr>

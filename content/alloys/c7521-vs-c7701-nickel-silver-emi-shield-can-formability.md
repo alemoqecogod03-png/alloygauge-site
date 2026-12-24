@@ -1,8 +1,10 @@
 ---
 title: "C7521 vs C7701 Nickel Silver for Stamped EMI Shielding Cans"
+seoTitle: "C7521 vs C7701 Nickel Silver for Stamped EMI Cans"
 description: "Metallurgical, bend-formability, conductivity, and reflow solderability comparison between C7521 (65Cu-18Ni) and C7701 (55Cu-18Ni) shielding strips."
-date: 2026-12-24T00:15:00Z
-authorId: "arthur-pendelton"
+date: 2026-12-24T00:24:08Z
+lastmod: 2026-12-24T04:02:14Z
+authorId: "copper-strip-desk"
 category: "Copper Alloys"
 standardRef: "ASTM B122/B122M"
 takeaway: "C7521 nickel silver (65% Cu, 18% Ni, 17% Zn) reaches 6.2% IACS conductivity and forms 90-degree half-hard bends down to 0.5t without cracking. C7701 boosts yield strength to 560 MPa for stiff clip retention but drops to 4.8% IACS and requires 1.5t bend radii to avoid outer-fiber tearing."

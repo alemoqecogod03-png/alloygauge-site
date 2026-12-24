@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{{ if .IsHome }}{{ .Site.Title }} | Electronic Sheet Alloys &amp; Plating Reference{{ else }}{{ .Title }} | {{ .Site.Params.shortBrand }}{{ end }}</title>
+  <title>{{ if .IsHome }}AlloyGauge: Electronic Strip Alloys &amp; Plating Reference{{ else }}{{ with .Params.seoTitle }}{{ . }}{{ else }}{{ .Title }}{{ end }}{{ end }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.tagline }}{{ end }}" />
+  {{ with .Params.robots }}<meta name="robots" content="{{ . }}" />{{ end }}
   <link rel="canonical" href="{{ .Permalink }}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -42,6 +43,15 @@
         <a href="/about/" class="alloy-nav-item">About</a>
         <a href="/contact/" class="alloy-nav-item">Contact</a>
       </nav>
+      <details class="alloy-mob-nav">
+        <summary class="alloy-mob-btn" aria-label="Toggle handbook menu">Sections</summary>
+        <nav class="alloy-mob-menu" aria-label="Mobile navigation">
+          <a href="/">Handbook</a>
+          <a href="/calculator/">SE(dB) Tool</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </details>
     </div>
   </header>
 

@@ -5,13 +5,25 @@
   "name" .Site.Title
   "url" .Site.BaseURL
   "description" .Site.Params.tagline
+  "publisher" (dict
+    "@type" "Organization"
+    "name" .Site.Title
+    "url" .Site.BaseURL
+    "email" .Site.Params.email
+    "logo" (dict
+      "@type" "ImageObject"
+      "url" .Site.Params.logoUrl
+      "width" 512
+      "height" 512
+    )
+  )
 }}
 <script type="application/ld+json">{{ $homeSchema | jsonify | safeJS }}</script>
 {{ end }}
 
 {{ define "main" }}
 <section class="alloy-hero-slab">
-  <span class="alloy-tag-chip">Electronic Sheet &amp; Plating Engineering Handbook</span>
+  <div><span class="alloy-tag-chip">Strip Alloys &amp; Plating</span></div>
   <h1 class="alloy-title-h1">Precision Strip Alloys, Surface Platings &amp; Corrosion Data</h1>
   <p class="alloy-sublead">
     Engineering benchmarks for C7521 and C7701 nickel silver, C17200 beryllium copper, SUS304 stainless steel, SPTE tinplate, electroless nickel-phosphorus, ASTM B117 salt spray, and tin-whisker mitigation.
@@ -28,7 +40,7 @@
     {{ range (where .Site.RegularPages "Section" "alloys").ByDate.Reverse }}
     <article class="alloy-spec-card">
       <div>
-        <span class="alloy-tag-chip">{{ .Params.standardRef }}</span>
+        <div><span class="alloy-tag-chip">{{ .Params.standardRef }}</span></div>
         <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
         <p>{{ .Description }}</p>
       </div>

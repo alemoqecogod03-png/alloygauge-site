@@ -1,23 +1,20 @@
 {
-  "arthur-pendelton": {
-    "id": "arthur-pendelton",
-    "name": "Arthur Pendelton",
-    "role": "Metallurgical Applications Engineer",
-    "credentials": "B.S. Materials Engineering, 16 years in copper-alloy strip & cold-rolled temper qualification",
-    "bio": "Focuses on nickel-silver, phosphor bronze, and beryllium-copper strip metallurgy for stamped electronic shielding and spring contacts."
+  "copper-strip-desk": {
+    "id": "copper-strip-desk",
+    "name": "Copper Alloys & Strip Desk",
+    "role": "Metallurgy & Formability Contributor",
+    "scope": "Covers ASTM B122 nickel silver, ASTM B194 beryllium copper, and cold-rolled bend-radius engineering data."
   },
-  "claire-lindqvist": {
-    "id": "claire-lindqvist",
-    "name": "Claire Lindqvist",
-    "role": "Surface Finishing & Corrosion Specialist",
-    "credentials": "M.S. Electrochemistry, ASTM B117 salt-fog and matte tin whisker evaluation",
-    "bio": "Covers electroless nickel-phosphorus barriers, ASTM B545 tin coatings, gold-flash contact resistance, and whisker annealing protocols."
+  "plating-corrosion-desk": {
+    "id": "plating-corrosion-desk",
+    "name": "Surface Finishing & Corrosion Desk",
+    "role": "Plating & Reliability Contributor",
+    "scope": "Documents ASTM B545 matte tin whisker control, ASTM B733 electroless nickel, and ASTM B488 contact finishes."
   },
-  "robert-kowalski": {
-    "id": "robert-kowalski",
-    "name": "Robert Kowalski",
-    "role": "Precision Strip Formability Lead",
-    "credentials": "12 years in thin-gauge SPTE tinplate and austenitic stainless sheet qualification",
-    "bio": "Evaluates grain orientation bend radii, reflow coplanarity, and magnetic permeability in high-speed shield fabrication."
+  "ferrous-shielding-desk": {
+    "id": "ferrous-shielding-desk",
+    "name": "Ferrous Shielding Desk",
+    "role": "Strip Gauge & Solderability Contributor",
+    "scope": "Evaluates SPTE tinplate vs SUS304 stainless permeability roll-off, cut-edge corrosion, and SMT reflow coplanarity."
   }
 }

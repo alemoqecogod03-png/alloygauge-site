@@ -1,8 +1,10 @@
 ---
 title: "Electroless Nickel-Phosphorus Salt Spray Under ASTM B733 & B117"
+seoTitle: "Electroless Nickel Salt Spray Under ASTM B733 & B117"
 description: "Comparing Low-P, Medium-P, and High-P electroless nickel coatings for porosity, hardness, magnetic permeability, and ASTM B117 salt spray survival."
-date: 2026-12-24T01:25:00Z
-authorId: "claire-lindqvist"
+date: 2026-12-24T01:41:17Z
+lastmod: 2026-12-24T04:08:22Z
+authorId: "plating-corrosion-desk"
 category: "Corrosion & Plating"
 standardRef: "ASTM B733-22 / ASTM B117-19"
 takeaway: "Autocatalytic electroless nickel performance hinges on phosphorus content under ASTM B733-22. On carbon steel substrates, 12.5 um High-P (10-12% P) amorphous coatings survive 520 hours of ASTM B117 neutral salt spray before first red rust, versus just 96 hours for crystalline Low-P (2-4% P) deposits."

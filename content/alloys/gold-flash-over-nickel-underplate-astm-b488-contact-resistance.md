@@ -1,8 +1,10 @@
 ---
 title: "Gold Flash Over Nickel Barrier Contact Resistance Under ASTM B488"
+seoTitle: "Gold Flash Over Nickel Contact Resistance (ASTM B488)"
 description: "Why 0.05 um gold flash without a 2.0 um nickel barrier fails dry-circuit resistance at 125 C, and how Type II cobalt-hardened gold behaves under ASTM B488."
-date: 2026-12-24T02:55:00Z
-authorId: "claire-lindqvist"
+date: 2026-12-24T03:49:11Z
+lastmod: 2026-12-24T04:17:36Z
+authorId: "plating-corrosion-desk"
 category: "Contact Finishes"
 standardRef: "ASTM B488-18 / ASTM B733-22"
 takeaway: "Applying 0.05 um gold flash directly onto copper alloy terminals allows copper oxide bleed-through within 200 hours at 125 C, driving four-wire contact resistance from 6.5 mohm to 62.4 mohm at 500 hours. Under ASTM B488-18, adding a 2.0 um nickel barrier with 0.38 um Type II cobalt-hardened gold holds resistance at 7.4 mohm."
