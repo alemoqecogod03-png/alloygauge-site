@@ -37,4 +37,8 @@ AlloyGauge Engineering operates strictly without rolling-mill sponsorships, allo
 - **Surface Finishing & Corrosion Desk** — Plating & Reliability Contributor. Covers matte tin whisker suppression, electroless nickel-phosphorus barrier chemistry, cobalt hard gold porosity, and neutral salt-spray evaluation.
 - **Ferrous Shielding Desk** — Strip Gauge & Solderability Contributor. Specializes in SPTE tinplate permeability roll-off, SUS304 stainless spring strips, cut-edge oxidation, and reflow coplanarity stability.
 
-Consult our [zero-tracking privacy policy](/privacy-policy/), review the [material qualification terms of reference](/terms/), or reach our desk via the [editorial contact page](/contact/).
+## Deterministic Property Visualization & Unit Discipline
+
+Quantitative charts rendered across AlloyGauge—comparing 0.2 percent yield strength, % IACS electrical conductivity, salt-spray hours to red rust, and cumulative contact resistance—are generated programmatically from structured property JSON specifications via matplotlib rather than synthetic AI plots. Every figure uses consistent millimeter, micrometer, MPa, HV, and hour scales paired with an accessible tabular summary directly below the chart so practicing engineers can read exact values across desktop and smartphone viewports without guessing tick marks.
+
+To maintain strict transparency across revisions, each alloy datasheet tracks its UTC publication and verification timestamp independently, keeps all citations anchored to publicly accessible institutions and primary standards descriptors, and never blends unplated bare strip metrics with plated barrier stacks. Consult our [SE(dB) Material Comparison Calculator](/calculator/), review our [zero-tracking privacy policy](/privacy-policy/), read the [material qualification terms of reference](/terms/), or reach our desk via the [editorial contact page](/contact/).

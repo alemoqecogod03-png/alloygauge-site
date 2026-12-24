@@ -29,3 +29,13 @@ References to copper-beryllium alloys such as C17200 and C17410 highlight therma
 ## 5. Permitted Engineering Use & Revisions
 
 Engineers, researchers, and purchasing teams may reference AlloyGauge datasheets and equations for internal design trade studies and educational documentation with attribution. Content is supplied "as-is" without warranty of merchantability or fitness for a particular production application, and AlloyGauge assumes no liability for tooling rework costs, coating delamination, or field reliability failures. Report errata via our [Contact Editorial Desk](/contact/) or [desk@alloygauge.site](mailto:desk@alloygauge.site), and review our [About Methodology](/about/) and [Privacy Policy](/privacy-policy/).
+
+## 6. Regulatory Amendments, Edition Precedence & Sample Variability
+
+Electromagnetic compliance, workplace safety, and restricted-substance regulations—including EU RoHS Annex exemptions, REACH Candidate List SVHC additions, and OSHA airborne beryllium action levels—change periodically through formal regulatory notices. Hardware teams sourcing plated electronic metal strips must always verify compliance against the latest legally binding regulatory text and certified batch chemical analysis rather than relying solely on summary reference notes.
+
+Even within identical alloy designations, slitting camber, surface grain roughness, hydrogen embrittlement relief bakes, and residual forming stress vary from coil lot to coil lot. Always confirm incoming coil hardness, minimum bend ratios on transverse coupons, and [SE(dB) Material Comparison Calculator](/calculator/) frequency margins against physical first-article samples documented via the [AlloyGauge Data-Table Index](/).
+
+## 7. Distinction Between Property Comparison & Final Design Approval
+
+Tabular % IACS conductivities, stress-relaxation curves, and ASTM salt-spray hours on this website highlight relative material performance differences rather than turnkey reliability certifications. Surface roughness changes from progressive wiping dies, crevice corrosion along unsealed frame legs, post-reflow flux residues, and mechanical snap-fit fatigue cycles can alter service longevity dramatically compared with flat test coupons. Product engineering and supplier quality teams retain complete responsibility for specifying lot acceptance criteria, electroplating inspection plans, and physical environmental testing prior to releasing customer hardware.

@@ -33,3 +33,15 @@ Datasheets on `alloygauge.site` link externally to public authoritative technica
 ## 6. No User Accounts & Policy Contact
 
 Because AlloyGauge hosts zero login accounts, gated whitepaper forms, community comment threads, or subscription databases, no personal profile deletion procedure is necessary. Questions regarding this privacy policy or requests to purge past email correspondence may be directed to [desk@alloygauge.site](mailto:desk@alloygauge.site) via our [Contact Editorial Desk](/contact/) page. You can also review our [About AlloyGauge Methodology](/about/) and [Material Qualification Terms](/terms/) pages.
+
+## 7. Static Build Security Headers & Zero Local Storage Persistence
+
+Every page rendered by `alloygauge.site` compiles at build time into flat HTML files served over HTTPS with strict HTTP security response headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, and `Permissions-Policy`) designed to block unintended third-party subresource injection or cross-site tracking vectors.
+
+We deliberately avoid persisting interactive comparison inputs into browser `localStorage`, session cookies, or IndexedDB storage inside both our alloy datasheets and our [SE(dB) Material Comparison Calculator](/calculator/). Closing or refreshing your browser tab clears all entered alloy gauges, frequencies, and distance inputs immediately from workstation memory, leaving zero tracking traces behind. Browse verified property tables on the [AlloyGauge Data-Table Index](/).
+
+## 8. Global Reader Privacy & Correspondence Removal
+
+Regardless of whether you consult AlloyGauge datasheets from North America, Europe, or Asia, our identical cookie-free static policy applies without consent banners or disguised advertising scripts. Because browsing generates no user accounts or persistent tracking IDs, there is no tracking profile stored on our infrastructure to export or delete.
+
+If you have previously sent an editorial errata message to our team and wish that archived correspondence removed from our inbox records, send a short confirmation email from your original reply address to [desk@alloygauge.site](mailto:desk@alloygauge.site). Our editorial desk will delete the correspondence thread and confirm completion promptly.
