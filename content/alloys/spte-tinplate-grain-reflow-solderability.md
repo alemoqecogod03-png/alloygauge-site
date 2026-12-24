@@ -57,7 +57,7 @@ Evaluating free pure tin depth versus iron-tin intermetallic compound (`FeSn2`) 
 | E8.4 / 8.4 (No. 75) | 8.4 g/m2 | ~1.15 um | Reliable (<9 mo sealed) | Excellent (>12 mo MBB) | Minimal surface oxide drag |
 | Flow-Brightened vs. Unmelted Matte | 5.6 – 11.2 g/m2 | 0.77 – 1.54 um | Brighter flow reduces pores | Both wet cleanly in N2 | High porosity on thin unmelted coats |
 
-## How Free Tin Depth Depletes Into FeSn2 Intermetallic
+## How Does Free Tin Depth Deplete Into FeSn2 Intermetallic During Storage?
 
 During mill production per <a href="https://www.astm.org/a0624_a0624m-22.html" rel="noopener noreferrer">ASTM A624 electrolytic tin mill specifications</a>, electrodeposited tin is flash-reflowed above 232 C to melt surface grains into a reflective barrier. That flash heat grows an initial thin `FeSn2` intermetallic sublayer (~0.10 to 0.15 um) right at the mild-steel boundary.
 
@@ -71,7 +71,7 @@ Unmelted matte tinplate exhibits a dull poly-crystalline topography with larger 
 
 By contrast, flow-brightened tinplate heals rolling asperities into an ultra-smooth skin that cuts ambient moisture penetration. Verify both surface finishes against our <a href="/alloys/matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads/">tin-whisker grain size guidelines</a> whenever shield edges pass close to 0.4 mm QFN pads.
 
-## Controlling Sheared Edge Oxidation in Open-Air vs. N2 Reflow
+## How Can SMT Lines Control Sheared Edge Oxidation in Air vs. N2 Reflow?
 
 No matter how heavy top-face mill tin runs, blanking punches leave raw uncoated low-carbon steel exposed around perimeter solder tabs and corner bend notches. Under clean-air convection profiles (~209,000 ppm O2), mildly activated ROL0 no-clean paste cannot strip aged red iron oxides along sheared tabs cleanly.
 

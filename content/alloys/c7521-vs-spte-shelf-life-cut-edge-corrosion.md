@@ -56,7 +56,7 @@ Stamping progressive EMI shields from pre-plated SPTE tinplate versus bare C7521
 | Neutral Salt-Fog Margin (ISO 9227) | 48–96 h (no red ferrous rust) | &lt;12 h red rust at raw edges | Non-ferrous C7521 tolerates coastal transit better |
 | Typical SAC305 Wetting Contact Angle | 26° – 34° (air oven, fresh) | 30° – 38° fresh / &gt;65° aged edge | Oxidized SPTE edges need &lt;800 ppm N2 reflow |
 
-## Galvanic Exposure Along Stamped Perimeter Cut Edges
+## How Does Galvanic Exposure Accelerate Corrosion Along Stamped Perimeter Cut Edges?
 
 Blanking punches cut across flat strip, smearing a thin fraction of soft top tin downward over the steel edge during burnish, while leaving lower fracture zones bare mild steel per <a href="https://www.astm.org/a0624_a0624m-22.html" rel="noopener noreferrer">ASTM A624 mill rules</a>. Because metallic iron is anodic relative to tin in mild acidic moisture, damp warehouse air initiates localized micro-galvanic red rust along those raw edge walls within days.
 
@@ -64,7 +64,7 @@ By contrast, homogeneous <a href="https://www.astm.org/b0122_b0122m-16r22.html" 
 
 ![Macro surface photograph of fine-grained matte tin electrodeposit crystallite structure along a sheared alloy coupon edge](/charts/spte-tin-crystallite-surface-texture.webp "Fine-grained matte tin crystallite texture adjacent to a sheared sheet-metal fracture edge.")
 
-## Quantifying SAC305 Wetting Angle Drift Over Shelf Life
+## How Rapidly Does SAC305 Wetting Angle Drift Over Humid Shelf Storage?
 
 Under IPC/J-STD-002 wetting-balance tests in SAC305 solder baths at 245 C with mildly activated ROL0 no-clean flux, healthy shields achieve wet-out contact angles below 35 degrees within 1.0 second. That low contact angle pulls liquid solder cleanly upward around stamped heel fillets per <a href="https://www.ipc.org/ipc-a-610" rel="noopener noreferrer">IPC-A-610 criteria</a>.
 
