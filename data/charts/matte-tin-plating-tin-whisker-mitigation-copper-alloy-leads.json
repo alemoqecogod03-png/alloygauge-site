@@ -1,0 +1,18 @@
+{
+  "chart_type": "line",
+  "chart_title": "Maximum Tin Whisker Length After 4,000 h Storage (55 C / 85% RH)",
+  "article_title": "Matte Tin Plating and Tin Whisker Mitigation on Copper Alloys",
+  "standard_ref": "ASTM B545-22 / NASA NEPP",
+  "og_metric": "18 um vs 145 um Whisker Growth",
+  "x_label": "Ambient / Humid Storage Duration (Hours)",
+  "y_label": "Max Whisker Length (um)",
+  "x_log": false,
+  "x_values": [0, 500, 1000, 2000, 3000, 4000],
+  "threshold": {"value": 50.0, "label": "Typical Fine-Pitch Class 2 Acceptance Limit (50 um)"},
+  "series": [
+    {"name": "Bright Sn (1.5 um) Directly on C2680 Brass", "values": [0, 28, 64, 105, 132, 145]},
+    {"name": "Matte Sn (5 um) Directly on C1100 Copper", "values": [0, 14, 29, 44, 56, 63]},
+    {"name": "Matte Sn (5 um) + 1.8 um Ni Barrier + 150 C 1 h Bake", "values": [0, 4, 8, 12, 16, 18]}
+  ],
+  "figcaption": "Maximum measured tin whisker length over 4,000 hours at 55 C / 85% RH, contrasting 145 um growth on bright tin over brass against 18 um with matte tin, a 1.8 um nickel underplate, and 150 C post-bake."
+}

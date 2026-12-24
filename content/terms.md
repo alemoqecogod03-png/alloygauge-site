@@ -1,0 +1,12 @@
+---
+title: "Terms of Reference"
+description: "Engineering usage terms and specification disclaimers for AlloyGauge Engineering."
+type: "page"
+url: "/terms/"
+date: 2026-12-24T00:00:00Z
+---
+Data published on AlloyGauge Engineering is compiled for preliminary material screening and engineering education.
+
+## Material Qualification Notice
+
+Lot-to-lot chemical composition, grain direction anisotropy, plating bath phosphorus content, and salt-spray survival hours must always be verified against certified mill test reports (EN 10204 3.1) and current ASTM or IPC specification revisions prior to production tooling sign-off.

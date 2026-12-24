@@ -1,0 +1,49 @@
+<section id="alloy-se-calc" class="alloy-calc-box" aria-label="Metal Shielding Effectiveness Material Comparison Calculator" data-nosnippet>
+  <h2 style="margin-top:0;">Metal Shielding Effectiveness SE(dB) Material Comparison</h2>
+  <p style="margin-top:0;">Compare Schelkunoff reflection loss, absorption loss, skin depth, and total shielding effectiveness across seven precision sheet alloys.</p>
+
+  <div class="alloy-input-row">
+    <div class="alloy-ctrl">
+      <label for="alloy-freq">Frequency (MHz)</label>
+      <input id="alloy-freq" type="number" min="0.01" max="40000" step="any" value="100" />
+    </div>
+    <div class="alloy-ctrl">
+      <label for="alloy-thick">Strip Gauge Thickness (mm)</label>
+      <input id="alloy-thick" type="number" min="0.02" max="5" step="0.01" value="0.20" />
+    </div>
+    <div class="alloy-ctrl">
+      <label for="alloy-dist">Source Distance (mm)</label>
+      <input id="alloy-dist" type="number" min="1" max="5000" step="1" value="20" />
+    </div>
+    <div class="alloy-ctrl">
+      <label for="alloy-wave">Incident Wave Mode</label>
+      <select id="alloy-wave">
+        <option value="hfield">Near-Field Magnetic (H-Wave)</option>
+        <option value="plane">Far-Field Plane Wave</option>
+        <option value="efield">Near-Field Electric (E-Wave)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="alloy-tbl-box">
+    <table>
+      <caption>Computed Shielding Effectiveness &amp; Physical Comparison by Strip Alloy</caption>
+      <thead>
+        <tr>
+          <th scope="col">Alloy Grade</th>
+          <th scope="col">% IACS</th>
+          <th scope="col">Rel. &mu;r</th>
+          <th scope="col">Skin Depth</th>
+          <th scope="col">R (dB)</th>
+          <th scope="col">A (dB)</th>
+          <th scope="col">Total SE</th>
+          <th scope="col">Areal Mass</th>
+          <th scope="col">Reflow Solderability</th>
+        </tr>
+      </thead>
+      <tbody id="alloy-se-tbody"></tbody>
+    </table>
+  </div>
+  <p class="alloy-scroll-note" data-nosnippet>Swipe horizontally to inspect all alloy shielding columns &rarr;</p>
+  <script src="/js/alloy-se.js" defer></script>
+</section>

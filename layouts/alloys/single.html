@@ -1,0 +1,117 @@
+{{ define "headextra" }}
+{{ $author := index hugo.Data.authors .Params.authorId }}
+{{ if not $author }}{{ $author = index hugo.Data.authors "arthur-pendelton" }}{{ end }}
+{{ $citations := slice }}
+{{ range .Params.citations }}
+  {{ $citations = $citations | append (dict "@type" "CreativeWork" "name" .title "publisher" .publisher "url" .url) }}
+{{ end }}
+{{ $faqEntities := slice }}
+{{ range .Params.faqs }}
+  {{ $faqEntities = $faqEntities | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}
+{{ end }}
+{{ $techArticle := dict
+  "@type" "TechArticle"
+  "@id" (printf "%s#article" .Permalink)
+  "headline" .Title
+  "description" .Description
+  "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  "wordCount" .WordCount
+  "inLanguage" "en-US"
+  "mainEntityOfPage" .Permalink
+  "image" (slice (.Params.chartImage | absURL) (.Params.ogImage | absURL))
+  "author" (dict "@type" "Person" "name" $author.name "jobTitle" $author.role)
+  "publisher" (dict "@type" "Organization" "name" .Site.Title "url" .Site.BaseURL)
+  "citation" $citations
+}}
+{{ $breadcrumbs := dict
+  "@type" "BreadcrumbList"
+  "itemListElement" (slice
+    (dict "@type" "ListItem" "position" 1 "name" "Handbook" "item" .Site.BaseURL)
+    (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink)
+  )
+}}
+{{ $faqPage := dict "@type" "FAQPage" "mainEntity" $faqEntities }}
+{{ $graph := dict "@context" "https://schema.org" "@graph" (slice $techArticle $breadcrumbs $faqPage) }}
+<script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
+{{ end }}
+
+{{ define "main" }}
+{{ $author := index hugo.Data.authors .Params.authorId }}
+{{ if not $author }}{{ $author = index hugo.Data.authors "arthur-pendelton" }}{{ end }}
+<article class="alloy-sheet-layout">
+  <div class="alloy-article-body">
+    <nav class="alloy-spec-crumb" aria-label="Breadcrumb" data-nosnippet>
+      <a href="/">Handbook</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ .Params.category }}</span>
+    </nav>
+
+    <h1 class="alloy-title-h1">{{ .Title }}</h1>
+
+    <div class="alloy-meta-strip">
+      <span>By <strong>{{ $author.name }}</strong> ({{ $author.role }})</span>
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02" }} UTC</time>
+      <span class="alloy-tag-chip">{{ .Params.standardRef }}</span>
+      <span class="alloy-tag-chip">{{ .WordCount }} words</span>
+    </div>
+
+    <section class="alloy-takeaway-panel" aria-label="Key Engineering Takeaway">
+      <span class="alloy-takeaway-kicker">Key Engineering Takeaway</span>
+      <p>{{ .Params.takeaway }}</p>
+    </section>
+
+    <figure class="alloy-chart-frame">
+      <img src="{{ .Params.chartImage }}" alt="{{ .Params.chartAlt }}" width="1200" height="675" loading="eager" fetchpriority="high" decoding="sync" />
+      <figcaption>{{ .Params.figcaption }}</figcaption>
+    </figure>
+
+    {{ .Content }}
+
+    <h2>Technical FAQ</h2>
+    <div class="alloy-faq-stack">
+      {{ range .Params.faqs }}
+      <div class="alloy-faq-card">
+        <h3>{{ .q }}</h3>
+        <p>{{ .a }}</p>
+      </div>
+      {{ end }}
+    </div>
+
+    <h2>Standards Referenced</h2>
+    <ul>
+      {{ range .Params.citations }}
+      <li><a href="{{ .url }}" rel="noopener noreferrer">{{ .code }} &mdash; {{ .title }}</a> ({{ .publisher }})</li>
+      {{ end }}
+    </ul>
+  </div>
+
+  <aside class="alloy-side-rail" data-nosnippet>
+    <div class="alloy-rail-box">
+      <h2>Contributor Profile</h2>
+      <p><strong>{{ $author.name }}</strong><br />{{ $author.role }}</p>
+      <p>{{ $author.credentials }}</p>
+    </div>
+
+    <div class="alloy-rail-box">
+      <h2>Shielding Selector</h2>
+      <p>Compare C7521, C7701, BeCu, SUS304, and SPTE shielding effectiveness across frequency.</p>
+      <a href="/calculator/" class="alloy-action-btn">Open SE(dB) Tool</a>
+    </div>
+
+    {{ with .Params.related }}
+    <div class="alloy-rail-box">
+      <h2>Related Material Notes</h2>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.55rem;">
+        {{ range . }}
+          {{ $target := site.GetPage (printf "/alloys/%s" .) }}
+          {{ if $target }}
+          <li><a href="{{ $target.RelPermalink }}">{{ $target.Title }}</a></li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+  </aside>
+</article>
+{{ end }}

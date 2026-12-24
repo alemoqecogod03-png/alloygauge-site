@@ -1,0 +1,16 @@
+{
+  "chart_type": "bar",
+  "chart_title": "ASTM B117 Neutral Salt Spray Survival by Electroless Nickel Grade",
+  "article_title": "Electroless Nickel-Phosphorus Salt Spray Under ASTM B733 & B117",
+  "standard_ref": "ASTM B733-22 / ASTM B117-19",
+  "og_metric": "520 h High-P vs 96 h Low-P",
+  "x_label": "Electroless Nickel Coating (12.5 um on Steel)",
+  "y_label": "Hours to First Red Rust (ASTM B117)",
+  "x_values": ["Low-P (2-4% P)", "Medium-P (6-8% P)", "High-P (10-12% P)", "Duplex Mid+High-P (20 um)"],
+  "threshold": {"value": 240.0, "label": "Industrial 240 h B117 Qualification Target"},
+  "series": [
+    {"name": "Hours to First Corrosion Spot", "values": [96, 210, 520, 960]},
+    {"name": "As-Plated Microhardness (HK100)", "values": [680, 560, 510, 530]}
+  ],
+  "figcaption": "ASTM B117 5% neutral salt-spray hours to first substrate red rust and Knoop microhardness across Low-P, Medium-P, High-P, and duplex electroless nickel-phosphorus deposits."
+}

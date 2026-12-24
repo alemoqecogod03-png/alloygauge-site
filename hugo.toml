@@ -1,0 +1,35 @@
+baseURL = "https://alloygauge.site/"
+languageCode = "en-US"
+title = "AlloyGauge Engineering"
+disableKinds = ["taxonomy", "term", "section"]
+enableRobotsTXT = false
+
+[params]
+  shortBrand = "AlloyGauge"
+  email = "desk@alloygauge.site"
+  tagline = "Precision electronic sheet alloys, surface plating chemistry, salt-spray corrosion benchmarks, and tin-whisker mitigation data."
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[outputFormats]
+  [outputFormats.RSS]
+    mediatype = "application/rss+xml"
+    baseName = "rss"
+  [outputFormats.LLMS]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
+  [outputFormats.LLMSFULL]
+    mediaType = "text/plain"
+    baseName = "llms-full"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "LLMS", "LLMSFULL"]
+  section = ["HTML"]
+  page = ["HTML"]

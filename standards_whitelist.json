@@ -1,0 +1,102 @@
+{
+  "site": "alloygauge.site",
+  "verified_date": "2026-12-24",
+  "standards": [
+    {
+      "code": "ASTM B117-19",
+      "title": "ASTM B117-19 — Standard Practice for Operating Salt Spray (Fog) Apparatus",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0117-19.html"
+    },
+    {
+      "code": "ASTM B545-22",
+      "title": "ASTM B545-22 — Standard Specification for Electrodeposited Coatings of Tin",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0545-22.html"
+    },
+    {
+      "code": "ASTM B733-22",
+      "title": "ASTM B733-22 — Autocatalytic (Electroless) Nickel-Phosphorus Coatings on Metal",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0733-22.html"
+    },
+    {
+      "code": "ASTM B488-18",
+      "title": "ASTM B488-18 — Electrodeposited Coatings of Gold for Engineering Uses",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0488-18.html"
+    },
+    {
+      "code": "ASTM B122/B122M",
+      "title": "ASTM B122/B122M — Copper-Nickel-Zinc Alloy (Nickel Silver) Plate, Sheet, Strip",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0122_b0122m-16.html"
+    },
+    {
+      "code": "ASTM B194-22",
+      "title": "ASTM B194-22 — Copper-Beryllium Alloy Plate, Sheet, Strip, and Rolled Bar",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0194-22.html"
+    },
+    {
+      "code": "ASTM B103/B103M-19",
+      "title": "ASTM B103/B103M-19 — Phosphor Bronze Plate, Sheet, Strip, and Rolled Bar",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0103_b0103m-19.html"
+    },
+    {
+      "code": "ASTM B152/B152M-19",
+      "title": "ASTM B152/B152M-19 — Copper Sheet, Strip, Plate, and Rolled Bar",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0152_b0152m-19.html"
+    },
+    {
+      "code": "ASTM A240/A240M-24",
+      "title": "ASTM A240/A240M-24 — Chromium and Chromium-Nickel Stainless Steel Plate, Sheet, and Strip",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/a0240_a0240m-24.html"
+    },
+    {
+      "code": "ASTM A666-23",
+      "title": "ASTM A666-23 — Annealed or Cold-Worked Austenitic Stainless Steel Sheet and Strip",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/a0666-23.html"
+    },
+    {
+      "code": "ASTM B209/B209M-21a",
+      "title": "ASTM B209/B209M-21a — Aluminum and Aluminum-Alloy Sheet and Plate",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0209_b0209m-21a.html"
+    },
+    {
+      "code": "ASTM B633-23",
+      "title": "ASTM B633-23 — Electrodeposited Coatings of Zinc on Iron and Steel",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/b0633-23.html"
+    },
+    {
+      "code": "ASTM E384-22",
+      "title": "ASTM E384-22 — Microindentation Hardness of Materials",
+      "publisher": "ASTM International",
+      "url": "https://store.astm.org/e0384-22.html"
+    },
+    {
+      "code": "NASA NEPP Whisker",
+      "title": "NASA Goddard Tin Whisker Research and Mitigation Database",
+      "publisher": "NASA NEPP",
+      "url": "https://nepp.nasa.gov/whisker/"
+    },
+    {
+      "code": "IPC Standards",
+      "title": "IPC Standards Catalog — Surface Finishes and Assembly Reliability",
+      "publisher": "IPC / electronics.org",
+      "url": "https://www.electronics.org/ipc-standards"
+    },
+    {
+      "code": "Directive 2011/65/EU",
+      "title": "EU RoHS 2 Directive 2011/65/EU — Hazardous Substance Restrictions",
+      "publisher": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32011L0065"
+    }
+  ]
+}

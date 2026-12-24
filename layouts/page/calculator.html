@@ -1,0 +1,8 @@
+{{ define "main" }}
+<h1 class="alloy-title-h1">{{ .Title }}</h1>
+<p class="alloy-sublead">{{ .Description }}</p>
+{{ partial "se-calculator.html" . }}
+<div class="alloy-article-body">
+  {{ .Content }}
+</div>
+{{ end }}

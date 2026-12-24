@@ -1,0 +1,18 @@
+{
+  "chart_type": "line",
+  "chart_title": "Spring Contact Force Retention at 150 C Thermal Aging (1,000 h)",
+  "article_title": "C17200 Beryllium Copper Fingerstock Stress Relaxation Benchmarks",
+  "standard_ref": "ASTM B194-22",
+  "og_metric": "95.5% Force Retained @ 150 C",
+  "x_label": "Thermal Soak Time at 150 C (Hours)",
+  "y_label": "Retained Normal Force (%)",
+  "x_log": false,
+  "x_values": [0, 100, 250, 500, 750, 1000],
+  "threshold": {"value": 85.0, "label": "Minimum 85% Seam Contact Force Retention"},
+  "series": [
+    {"name": "C17200 BeCu (TH04 Age-Hardened)", "values": [100.0, 98.4, 97.2, 96.3, 95.8, 95.5]},
+    {"name": "C5191 Phosphor Bronze (Spring Temper)", "values": [100.0, 89.2, 82.5, 76.8, 73.1, 70.4]},
+    {"name": "C7701 Nickel Silver (Extra Hard)", "values": [100.0, 92.8, 88.6, 85.4, 83.2, 81.5]}
+  ],
+  "figcaption": "Retained clamping force percentage over 1,000 hours at 150 C under 75% yield pre-stress, comparing age-hardened C17200 BeCu (95.5%) against C7701 (81.5%) and C5191 (70.4%)."
+}

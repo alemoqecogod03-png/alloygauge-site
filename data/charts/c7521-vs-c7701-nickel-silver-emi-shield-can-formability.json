@@ -1,0 +1,16 @@
+{
+  "chart_type": "bar",
+  "chart_title": "C7521 vs C7701 vs C5191: Conductivity, Yield Strength & Solder Wetting",
+  "article_title": "C7521 vs C7701 Nickel Silver for Stamped EMI Shielding Cans",
+  "standard_ref": "ASTM B122/B122M",
+  "og_metric": "6.2% vs 4.8% IACS Conductivity",
+  "x_label": "Copper Alloy Grade (0.20 mm 1/2H Temper)",
+  "y_label": "Measured Property Value",
+  "x_values": ["C7521 (65Cu-18Ni)", "C7701 (55Cu-18Ni)", "C5191 (6% Sn Bronze)", "C2680 (Yellow Brass)"],
+  "series": [
+    {"name": "Yield Strength (x10 MPa)", "values": [48.5, 56.0, 51.0, 39.5]},
+    {"name": "Conductivity (% IACS)", "values": [6.2, 4.8, 14.0, 28.0]},
+    {"name": "Minimum Bend Ratio (R/t x10)", "values": [5.0, 15.0, 10.0, 5.0]}
+  ],
+  "figcaption": "Comparative mechanical yield (scaled x10 MPa), % IACS electrical conductivity, and minimum 90-degree transverse bend ratio (R/t x10) across 0.20 mm half-hard shielding strip grades."
+}

@@ -1,0 +1,18 @@
+{
+  "chart_type": "line",
+  "chart_title": "Low-Level Contact Resistance After 500 h Mixed Flowing Gas / Heat Aging",
+  "article_title": "Gold Flash Over Nickel Barrier Contact Resistance Under ASTM B488",
+  "standard_ref": "ASTM B488-18 / ASTM B733-22",
+  "og_metric": "<10 mohm @ 0.25 um Au + Ni",
+  "x_label": "Thermal / Corrosion Exposure (Hours at 125 C)",
+  "y_label": "4-Wire Contact Resistance (mohm)",
+  "x_log": false,
+  "x_values": [0, 100, 200, 300, 400, 500],
+  "threshold": {"value": 20.0, "label": "20 mohm High-Speed Contact Ceiling"},
+  "series": [
+    {"name": "0.05 um Au Flash (No Ni Underplate on Cu)", "values": [6.5, 14.2, 23.8, 34.5, 48.0, 62.4]},
+    {"name": "0.05 um Au Flash + 2.0 um Ni Barrier", "values": [5.8, 7.2, 9.1, 11.8, 14.5, 17.6]},
+    {"name": "0.38 um Type II Hard Au + 2.0 um Ni Barrier", "values": [4.9, 5.4, 5.9, 6.4, 6.9, 7.4]}
+  ],
+  "figcaption": "Four-wire dry-circuit contact resistance (100 mA, 20 mV clamp, 50 gf normal force) across 500 hours at 125 C, showing rapid copper diffusion failure without a 2.0 um nickel barrier."
+}

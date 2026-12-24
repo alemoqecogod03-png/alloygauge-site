@@ -1,0 +1,13 @@
+{
+  "name": "alloygauge-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "hugo server --port 4332",
+    "build": "hugo --minify"
+  },
+  "devDependencies": {
+    "hugo-extended": "^0.172.2"
+  }
+}

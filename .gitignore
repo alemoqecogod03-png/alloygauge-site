@@ -1,0 +1,8 @@
+node_modules/
+public/
+resources/_gen/
+.hugo_build.lock
+.env
+__pycache__/
+*.pyc
+.DS_Store

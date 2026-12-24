@@ -1,0 +1,42 @@
+{{ define "headextra" }}
+{{ $homeSchema := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" .Site.Title
+  "url" .Site.BaseURL
+  "description" .Site.Params.tagline
+}}
+<script type="application/ld+json">{{ $homeSchema | jsonify | safeJS }}</script>
+{{ end }}
+
+{{ define "main" }}
+<section class="alloy-hero-slab">
+  <span class="alloy-tag-chip">Electronic Sheet &amp; Plating Engineering Handbook</span>
+  <h1 class="alloy-title-h1">Precision Strip Alloys, Surface Platings &amp; Corrosion Data</h1>
+  <p class="alloy-sublead">
+    Engineering benchmarks for C7521 and C7701 nickel silver, C17200 beryllium copper, SUS304 stainless steel, SPTE tinplate, electroless nickel-phosphorus, ASTM B117 salt spray, and tin-whisker mitigation.
+  </p>
+  <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1rem;">
+    <a href="/calculator/" class="alloy-action-btn">Open SE(dB) Alloy Comparator</a>
+    <a href="/about/" class="alloy-action-btn alloy-action-ghost">Test Standards Scope</a>
+  </div>
+</section>
+
+<section aria-labelledby="handbook-entries">
+  <h2 id="handbook-entries">Published Materials &amp; Plating Notes</h2>
+  <div class="alloy-handbook-grid">
+    {{ range (where .Site.RegularPages "Section" "alloys").ByDate.Reverse }}
+    <article class="alloy-spec-card">
+      <div>
+        <span class="alloy-tag-chip">{{ .Params.standardRef }}</span>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Description }}</p>
+      </div>
+      <a href="{{ .RelPermalink }}" class="alloy-action-btn">Inspect Datasheet</a>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+{{ partial "se-calculator.html" . }}
+{{ end }}

@@ -1,0 +1,14 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.tagline }}
+
+## Core Pages
+- [Home]({{ .Site.BaseURL }}): Precision strip alloy index and shielding material comparison
+- [SE(dB) Material Calculator]({{ "calculator/" | absURL }}): Side-by-side Schelkunoff shielding effectiveness calculator
+- [About]({{ "about/" | absURL }}): Metallurgical standards scope and editorial team
+- [Contact]({{ "contact/" | absURL }}): Standards desk ({{ .Site.Params.email }})
+
+## Engineering Datasheets & Plating Notes
+{{- range (where .Site.RegularPages "Section" "alloys").ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Params.standardRef }} — {{ .Description }}
+{{- end }}
