@@ -366,7 +366,7 @@
       "slug": "laser-welded-sus304-shield-corners-vs-drawn-c7521-se-leakage",
       "title": "Laser-Welded SUS304 Corners vs Deep-Drawn C7521 Seam Leakage",
       "target_standard": "ASTM A240/A240M-24",
-      "core_parameters": "0.15 mm weld spot pitch vs seamless draw, 12 dB SE delta @ 5 GHz",
+      "core_parameters": "0.15 mm weld spot pitch vs deep-drawn cup, 12 dB SE delta @ 5 GHz",
       "status": "pending",
       "published_at": null
     },

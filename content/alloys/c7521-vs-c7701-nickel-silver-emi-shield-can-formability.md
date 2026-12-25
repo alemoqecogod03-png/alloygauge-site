@@ -44,7 +44,7 @@ Board-level EMI shielding cans stamped from copper-nickel-zinc alloys, commonly 
 
 C7521 balances roughly 65 percent copper against 17 percent zinc per the <a href="https://alloys.copper.org/alloy/C75200" rel="noopener noreferrer">CDA UNS C75200 chemical and temper specification</a>, maintaining single-phase alpha face-centered-cubic microstructure. That high-copper alpha matrix preserves clean deep-drawing ductility and rapid solder wetting during surface-mount assembly.
 
-By contrast, <a href="https://alloys.copper.org/alloy/C77000" rel="noopener noreferrer">CDA UNS C77000 strip property data</a> lowers copper to 55 percent and raises zinc to 27 percent. Entering the harder alpha-beta brass transition drives tensile strength upward while cutting ductility and electrical conductivity noticeably.
+In comparison, <a href="https://alloys.copper.org/alloy/C77000" rel="noopener noreferrer">CDA UNS C77000 strip property data</a> lowers copper to 55 percent and raises zinc to 27 percent. Entering the harder alpha-beta brass transition drives tensile strength upward while cutting ductility and electrical conductivity noticeably.
 
 ## Cold-Roll Formability and Minimum Bend Radius
 

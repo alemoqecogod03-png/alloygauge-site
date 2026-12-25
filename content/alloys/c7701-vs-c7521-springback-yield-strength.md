@@ -44,7 +44,7 @@ citations:
     url: "https://webstore.iec.ch/publication/4200"
 ---
 
-Hardware engineers frequently debate swapping C7521 (64Cu-18Ni-18Zn) and C7701 (55Cu-18Ni-27Zn) across two-piece RF covers and spring-latch EMI shields without accounting for both mechanical springback shift and practical shielding fixture limits. Although both grades carry identical 18% nickel for atmospheric tarnish stability, that 9% zinc swap changes tooling behavior sharply while barely moving practical GHz isolation.
+Hardware engineers routinely swap C7521 (64Cu-18Ni-18Zn) and C7701 (55Cu-18Ni-27Zn) across two-piece RF covers and spring-latch EMI shields, treating the two grades as drop-in equivalents. They are not. Both carry 18% nickel for atmospheric tarnish stability, but the 9% zinc shift moves yield strength, springback angle, and die compensation sharply while barely moving practical GHz isolation. The mechanical delta is real; the shielding delta is mostly fixture noise.
 
 ## Mechanical Springback & High-Frequency Physics Comparison
 
@@ -52,29 +52,34 @@ Hardware engineers frequently debate swapping C7521 (64Cu-18Ni-18Zn) and C7701 (
 | --- | --- | --- | --- |
 | Nominal Alloy Composition (ASTM B122) | 64Cu – 18Ni – 18Zn | 55Cu – 18Ni – 27Zn | Higher Zn raises solid-solution strength |
 | 0.2% Yield Strength (1/2H Temper) | 380 – 460 MPa | 440 – 540 MPa | C7701 holds clip detent force stronger |
-| Typical 90° Wipe Springback Angle | +2.8° to +4.2° | +4.0° to +6.0° | Running mixed coils jams cover snap fit |
+| Elastic Modulus E | 124 – 130 GPa | 124 – 130 GPa | Shared stiffness; σ<sub>y</sub>/E drives recovery |
+| Typical 90° Wipe Springback Angle | +2.8° to +4.2° | +4.0° to +6.0° | Mixed coils jam cover snap fit |
 | Conductivity (% IACS) &amp; Permeability | 6.2% IACS / &mu;<sub>r</sub> &approx; 1.0 | 4.8% IACS / &mu;<sub>r</sub> &approx; 1.0 | Minimal real-world HF difference above 100 MHz |
 | Practical PCB Enclosure Isolation (2.4 GHz) | ~45 – 62 dB (seam-limited) | ~44 – 60 dB (seam-limited) | Aperture &amp; via pitch cap total enclosure SE |
 
 ## Springback Angle Shift & Yield Strength Ratio
 
-Elastic recovery after a 90-degree progressive die wiping stroke rises linearly with the ratio of yield strength to Young's modulus (`sigma_y / E`). Because C7521 and C7701 share nearly equal elastic modulus around `124–130 GPa`, raising yield strength via extra zinc directly increases springback overbend targets per <a href="https://www.astm.org/b0122_b0122m-16r22.html" rel="noopener noreferrer">ASTM B122 strip temper tolerances</a>.
+Elastic recovery after a 90° progressive die wiping stroke scales with the yield-to-modulus ratio, σ<sub>y</sub>/E. Take a mid-temper C7521 at 420 MPa over 127 GPa: the ratio is 3.31 × 10⁻³. C7701 at 490 MPa over the same modulus gives 3.86 × 10⁻³ — a 16.6% jump in elastic recovery. On a 90° wipe that maps to roughly +1.2° to +2.0° of extra springback, which is exactly the spread between the two rows in the table above.
 
-Running a strip die ground for C7521 with a mis-labeled C7701 coil immediately flares two-piece frame sidewalls outward by 1.5 degrees. Those flared walls push perimeter solder feet upward past `0.05 mm` optical coplanarity limits and loosen snap-cover retention dimples cleanly.
+The practical consequence shows up fast. A progressive die ground and coined for C7521 overbend targets, then fed a mislabeled C7701 coil, flares two-piece frame sidewalls outward by about 1.5°. Those flared walls push perimeter solder feet above the 0.05 mm optical coplanarity limit, and the snap-cover retention dimples lose preload — the lid rattles or pops free under 2 N of lateral shock. Re-coining the wipe heel by 1.5° to 2.0° and tightening the overbend clearance by 0.01–0.02 mm per side restores the fit, but only if the alloy grade is locked before the blocks are ground. Per <a href="https://www.astm.org/b0122_b0122m-16r22.html" rel="noopener noreferrer">ASTM B122 strip temper tolerances</a>, yield bands overlap enough between tempers that a coil certificate alone will not flag the substitution — only a first-article springback check will.
 
 ![Macro photograph of a 90-degree folded nickel-silver alloy corner displaying smooth grain flow without cracks](/charts/nickel-silver-bend-grain-metallography.webp "90-degree bend grain flow along rolled nickel silver corner showing ductile deformation zone.")
 
 ## Realistic Physical Boundaries of &mu;<sub>r</sub>(f) & Skin-Depth Attenuation
 
-Pure Schelkunoff solid-plate textbook equations sometimes tempt analysts to compute theoretical absorption losses past several hundred dB at gigahertz frequencies by multiplying endless skin depths inside thick plates. Real board-level enclosures measured per <a href="https://standards.ieee.org/ieee/299/4409/" rel="noopener noreferrer">IEEE Std 299</a> never observe unphysical values because seam contact impedance, corner fold reliefs, and PCB ground via pitch cap practical isolation around `40 to 65 dB` across 1–6 GHz.
+Textbook Schelkunoff solid-plate equations tempt analysts into computing absorption losses past several hundred dB at gigahertz by stacking skin depths inside thick walls. Real board-level enclosures measured per <a href="https://standards.ieee.org/ieee/299/4409/" rel="noopener noreferrer">IEEE Std 299</a> never observe those numbers. Seam contact impedance, corner fold reliefs, and PCB ground via pitch cap practical isolation around 40 to 65 dB across 1–6 GHz.
 
-Since both C7521 and C7701 remain non-magnetic (`mu_r = 1.0`) across the entire spectrum, their 2.4 GHz skin depths (`~27 um` vs `~30 um`) stay nearly seven times thinner than standard `0.20 mm` metal roofs. Thus solid-wall penetration becomes negligible for both alloys, making slot aperture length (`lambda/20`) and dimple contact milliohms—never the 1.4% IACS gap—govern real compliance yield.
+Run the skin depth math at 2.4 GHz. For C7521 at 6.2% IACS (σ ≈ 3.59 × 10⁶ S/m), δ = 1/√(πfμσ) ≈ 27 µm. For C7701 at 4.8% IACS (σ ≈ 2.78 × 10⁶ S/m), δ ≈ 30.8 µm. Both sit roughly seven times thinner than a standard 0.20 mm roof, so solid-wall penetration is negligible for either alloy. The 1.4% IACS gap buys about 1 dB of bulk absorption — invisible next to a 20 mm seam slot, which radiates at λ/20 ≈ 6.25 mm at 2.4 GHz and dominates the measured ceiling.
 
-Validate realistic seam-limited vs. bulk absorption loss interactively in our <a href="/calculator/">Metal Shielding Effectiveness SE(dB) Calculator</a>, or compare low-frequency ferrous skin absorption inside <a href="/alloys/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness/">SPTE tinplate shield covers</a>.
+Below roughly 2 MHz the picture inverts. Near-field H-field skin depth scales as 1/√(μ<sub>r</sub>σ), and with μ<sub>r</sub> = 1.0 both alloys stay thinner than one skin depth, so eddy cancellation is weak. That is why non-magnetic nickel silvers underperform ferrous covers for low-frequency magnetic coupling — a different failure mode than the GHz aperture limit. Validate seam-limited versus bulk absorption interactively in our <a href="/calculator/">Metal Shielding Effectiveness SE(dB) Calculator</a>, or compare low-frequency ferrous skin absorption inside <a href="/alloys/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness/">SPTE tinplate shield covers</a>.
 
 ## Shop-Floor Coil Selection & Formability Rules
 
-1. **Lock alloy grade strictly before hardening progressive wipe blocks:** Never substitute C7701 for C7521 on the fly without adjusting overbend coining clearances and wipe-steel heel angles.
-2. **Keep C7521 for deep draws and unplated folded frames:** Lower work-hardening preserves smooth 0.6t–0.8t tight bend margins and clean bare solderability compared with zinc-heavy strip.
-3. **Reserve C7701 for spring-temper snap lids and retention clips:** When thin `0.15 mm` spring clips must clear 500+ MPa deflection stress without permanent set, step up to C7701 1/2H or consult our <a href="/alloys/c7521-vs-c7701-nickel-silver-emi-shield-can-formability/">C7521 vs C7701 formability benchmark</a>.
-4. **Orient transverse grain carefully across tight corner ears:** Align critical snap detents along longitudinal strip grain to stop micro-fissures under high-speed cyclic forming.
+1. **Lock alloy grade strictly before hardening progressive wipe blocks.** Never substitute C7701 for C7521 on the fly without adjusting overbend coining clearances and wipe-steel heel angles.
+2. **Keep C7521 for deep draws and unplated folded frames.** Lower work-hardening preserves smooth 0.6t–0.8t tight bend margins and clean bare solderability compared with zinc-heavy strip.
+3. **Reserve C7701 for spring-temper snap lids and retention clips.** When thin 0.15 mm spring clips must clear 500+ MPa deflection stress without permanent set, step up to C7701 1/2H or consult our <a href="/alloys/c7521-vs-c7701-nickel-silver-emi-shield-can-formability/">C7521 vs C7701 formability benchmark</a>.
+4. **Orient transverse grain carefully across tight corner ears.** Align critical snap detents along longitudinal strip grain to stop micro-fissures under high-speed cyclic forming.
+
+## When Does the 1.4% IACS Gap Actually Matter?
+
+Almost never at board level. The gap matters only when the shield wall itself is the dominant loss path — a solid, seam-free, gasketed cavity with no apertures larger than λ/50, or a low-frequency magnetic application where μ<sub>r</sub> and σ both enter the skin-depth term. For a stamped two-piece cover with snap dimples and a 0.3 mm perimeter gap, aperture leakage sets the floor at 45–60 dB regardless of alloy. Choose C7701 for its yield strength and spring retention, not for shielding. Choose C7521 when formability and solderability outweigh clip stiffness. The progressive die springback angle is the number that will actually bite you on the floor.

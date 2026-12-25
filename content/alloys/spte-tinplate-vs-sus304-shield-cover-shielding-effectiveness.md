@@ -46,7 +46,7 @@ Low-frequency switching regulators and buck inductors operating between 100 kHz 
 
 SPTE consists of low-carbon cold-rolled steel base strip coated on both faces with flow-brightened tin. Below 1 MHz, low-carbon steel exhibits high effective relative permeability (rolling off smoothly from 200 near DC to roughly 123 at 1 MHz and toward 1.0 at gigahertz frequencies) alongside 12 percent IACS conductivity, shrinking 1 MHz skin depth to 41 um.
 
-By contrast, annealed SUS304 covered under <a href="https://regional.astm.org/industry/metals" rel="noopener noreferrer">ASTM metals specifications</a> remains austenitic and essentially non-magnetic at relative permeability 1.02 with only 2.4 percent IACS conductivity compared against <a href="https://copper.org/resources/copper-alloys-properties-uses/properties-of-copper/" rel="noopener noreferrer">Copper Development Association electrical conductivity baselines</a>. Its 1 MHz skin depth stretches to 422 um—more than double a standard 0.20 mm shield wall—cutting magnetic absorption severely.
+Annealed SUS304 covered under <a href="https://regional.astm.org/industry/metals" rel="noopener noreferrer">ASTM metals specifications</a> takes the opposite path: it stays austenitic and essentially non-magnetic at relative permeability 1.02 with only 2.4 percent IACS conductivity compared against <a href="https://copper.org/resources/copper-alloys-properties-uses/properties-of-copper/" rel="noopener noreferrer">Copper Development Association electrical conductivity baselines</a>. Its 1 MHz skin depth stretches to 422 um—more than double a standard 0.20 mm shield wall—cutting magnetic absorption severely.
 
 ## Reflow Solderability and Two-Piece Fence Cost
 
@@ -54,7 +54,7 @@ Manufacturing workflow differs sharply between the two ferrous strips. SPTE carr
 
 Raw SUS304 is virtually unsolderable with electronics-grade ROL0 flux because its self-healing Cr2O3 surface film blocks tin wetting. To solder a SUS304 shield frame directly to PCB pads, mills must apply an acid Wood's nickel strike followed by 3 um of matte tin, wiping out stainless steel's raw cost edge.
 
-Consequently, designers normally pair a solderable SPTE or <a href="/alloys/c7521-vs-c7701-nickel-silver-emi-shield-can-formability/">C7521 nickel-silver frame</a> on the PCB with a snap-on unplated SUS304 lid when extreme mechanical lid stiffness is desired.
+In production builds, designers normally pair a solderable SPTE or <a href="/alloys/c7521-vs-c7701-nickel-silver-emi-shield-can-formability/">C7521 nickel-silver frame</a> on the PCB with a snap-on unplated SUS304 lid when high mechanical lid stiffness is required.
 
 {{< yt_lite id="ElaVUdclFvM" title="Why Stainless Steel is Corrosion Resistant — Chromium Oxide Passivation Physics" >}}
 

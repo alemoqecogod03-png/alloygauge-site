@@ -44,9 +44,7 @@ citations:
     url: "https://www.iso.org/standard/84752.html"
 ---
 
-Electrolytic tinplate (SPTE) remains one of the lowest-cost coil substrates for commercial EMI shield covers because its ferrous base adds sub-5 MHz eddy-current loss while factory tin skins solder straight from the die. Yet raw coil grain, coating weight, and sheared edge exposure create sharp shelf-life cliffs across humid assembly plants.
-
-Evaluating free pure tin depth versus iron-tin intermetallic compound (`FeSn2`) conversion explains why identical drawing callouts solder flawlessly on fresh deliveries yet experience heel dewetting after six months in open warehouse racks.
+Electrolytic tinplate (SPTE) remains one of the lowest-cost coil substrates for commercial EMI shield covers because its ferrous base adds sub-5 MHz eddy-current loss while factory tin skins solder straight from the die. Yet raw coil grain, coating weight, and sheared edge exposure create sharp shelf-life cliffs across humid assembly plants. Evaluating free pure tin depth versus iron-tin intermetallic compound (`FeSn2`) conversion explains why identical drawing callouts solder flawlessly on fresh deliveries yet experience heel dewetting after six months in open warehouse racks.
 
 ## SPTE Tin Coating Weight & Solderability Matrix
 
@@ -59,23 +57,23 @@ Evaluating free pure tin depth versus iron-tin intermetallic compound (`FeSn2`) 
 
 ## How Does Free Tin Depth Deplete Into FeSn2 Intermetallic During Storage?
 
-During mill production per <a href="https://www.astm.org/a0624_a0624m-22.html" rel="noopener noreferrer">ASTM A624 electrolytic tin mill specifications</a>, electrodeposited tin is flash-reflowed above 232 C to melt surface grains into a reflective barrier. That flash heat grows an initial thin `FeSn2` intermetallic sublayer (~0.10 to 0.15 um) right at the mild-steel boundary.
+During mill production per <a href="https://www.astm.org/a0624_a0624m-22.html" rel="noopener noreferrer">ASTM A624 electrolytic tin mill specifications</a>, electrodeposited tin is flash-reflowed above 232 C to melt surface grains into a reflective barrier. That flash heat grows an initial thin `FeSn2` intermetallic sublayer (~0.10 to 0.15 um) right at the mild-steel boundary. The conversion math is unforgiving. Tin density is 7.28 g/cm3, so 1 g/m2 of coating equals 0.137 um of metal. `FeSn2` carries 81.1 wt% tin; every micrometer of alloy grown therefore consumes roughly 0.81 um of pure tin thickness. A 0.12 um as-reflowed alloy layer already locks up ~0.10 um of the reservoir before the coil leaves the mill.
 
-Once stamped parts sit through long humid storage or pre-bake drying ovens, tin atoms diffuse slowly into the `FeSn2` layer. On thin `2.8 g/m2` stock (~0.38 um thick), intermetallic conversion consumes nearly half the pure tin reservoir, leaving barely 0.20 um of active solderable metal above passive oxides.
+Isothermal aging drives the layer deeper. Diffusion-controlled growth follows a parabolic law, `x = k·√t`, with `k ≈ 0.02–0.05 um/√day` at 55 C / 85% RH. Over 180 warehouse days at the upper rate, `x = 0.05 × √180 ≈ 0.67 um` of total alloy. Subtract the 0.12 um baseline: 0.55 um of fresh alloy forms, consuming `0.55 × 0.81 ≈ 0.45 um` of free tin. On `2.8 g/m2` stock (~0.38 um total), the reservoir is mathematically exhausted — free tin reaches zero and the surface converts to passive oxide over bare alloy. On `5.6 g/m2` (~0.77 um), roughly 0.32 um of active tin survives, enough for SAC305 wetting but with thin margin. On `8.4 g/m2` (~1.15 um), ~0.70 um remains and dewetting risk collapses. The same arithmetic at 40 C storage (k ≈ 0.02) yields only 0.27 um total alloy after 180 days — a 0.12 um free-tin penalty. Warehouse temperature, not calendar age, sets the shelf cliff.
 
 ![Macro surface photograph of fine-grained matte tin electrodeposit crystallite structure along a sheared alloy coupon edge](/charts/spte-tin-crystallite-surface-texture.webp "Fine-grained matte tin crystallite structure contrasting flat rolled skin against sheared base edge.")
 
 ## Microstructure Differences Between Matte and Flow-Melted Coatings
 
-Unmelted matte tinplate exhibits a dull poly-crystalline topography with larger surface roughness and higher microscopic pinholes over cold-rolled steel peaks. While its coarse crystal facets resist bright glare during optical inspection cameras, open micro-pores invite sub-surface corrosion under damp tropical humidity.
+Unmelted matte tinplate exhibits a dull poly-crystalline topography with larger surface roughness and higher microscopic pinholes over cold-rolled steel peaks. Its electrodeposit nucleates as fine columnar grains with high facet density; the coarse crystal facets resist bright glare during optical inspection cameras, but open micro-pores invite sub-surface corrosion under damp tropical humidity. Pore density on 2.8–5.6 g/m2 matte stock commonly runs 5–20 pores/cm2, each a direct electrolyte path to the iron substrate.
 
-By contrast, flow-brightened tinplate heals rolling asperities into an ultra-smooth skin that cuts ambient moisture penetration. Verify both surface finishes against our <a href="/alloys/matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads/">tin-whisker grain size guidelines</a> whenever shield edges pass close to 0.4 mm QFN pads.
+Flow-brightened tinplate passes through a resistance or induction reflow zone at 240–260 C for 1–3 seconds. Surface grains melt, coalesce, and resolidify into large equiaxed crystals 1–10 mm across; pores heal, roughness drops below 0.3 um Ra, and the `FeSn2` layer thickens to its 0.10–0.15 um baseline. The trade is baked in: reflow buys a dense barrier at the cost of pre-consumed free tin. Matte stock starts with the full reservoir intact but pays in porosity. Verify both surface finishes against our <a href="/alloys/matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads/">tin-whisker grain size guidelines</a> whenever shield edges pass close to 0.4 mm QFN pads.
 
 ## How Can SMT Lines Control Sheared Edge Oxidation in Air vs. N2 Reflow?
 
-No matter how heavy top-face mill tin runs, blanking punches leave raw uncoated low-carbon steel exposed around perimeter solder tabs and corner bend notches. Under clean-air convection profiles (~209,000 ppm O2), mildly activated ROL0 no-clean paste cannot strip aged red iron oxides along sheared tabs cleanly.
+No matter how heavy top-face mill tin runs, blanking punches leave raw uncoated low-carbon steel exposed around perimeter solder tabs and corner bend notches. Under clean-air convection profiles (~209,000 ppm O2), mildly activated ROL0 no-clean paste cannot strip aged red iron oxides along sheared tabs cleanly. Switching the reflow chamber atmosphere below `600–800 ppm O2` cuts ambient oxygen attack during the 160 C–190 C thermal soak plateau. Molten SAC305 wets upward along vertical tab walls smoothly per <a href="https://www.ipc.org/ipc-a-610" rel="noopener noreferrer">IPC-A-610</a> wetting fillet height rules, cutting cold perimeter skips cleanly without aggressive halide fluxes.
 
-Switching the reflow chamber atmosphere below `600–800 ppm O2` cuts ambient oxygen attack during the 160 C–190 C thermal soak plateau. Molten SAC305 wets upward along vertical tab walls smoothly per <a href="https://www.ipc.org/ipc-a-610" rel="noopener noreferrer">IPC-A-610</a> wetting fillet height rules, cutting cold perimeter skips cleanly without aggressive halide fluxes.
+Hydrogen bake-out is the second lever, and it has a narrow window. A 150 C / 2 h nitrogen or forming-gas bake strips adsorbed moisture and reduces surface SnO2, but each hour at 150 C grows `FeSn2` at roughly 0.01–0.02 um/h — a 2 h bake costs ~0.02–0.04 um of free tin, tolerable on 5.6 g/m2 stock, fatal on 2.8 g/m2. Bake above 170 C and the alloy growth rate doubles; bake beyond 4 h and you have manufactured the shelf failure you were trying to prevent. Cap pre-reflow bakes at 150 C / 2 h, and never bake reels destined for storage — bake only immediately before reflow.
 
 ## Incoming Coil & Storage Qualification Rules for Shield Buying
 
