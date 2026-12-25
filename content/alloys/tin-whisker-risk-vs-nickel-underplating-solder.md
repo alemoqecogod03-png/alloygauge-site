@@ -29,19 +29,19 @@ citations:
   - code: "ASTM B545"
     title: "Standard Specification for Electrodeposited Coatings of Tin"
     publisher: "ASTM International"
-    url: "https://www.astm.org/b0545-22.html"
+    url: "https://store.astm.org/b0545-22.html"
   - code: "JEDEC J-STD-020"
     title: "Moisture/Reflow Sensitivity Classification for Nonhermetic Surface Mount Devices"
     publisher: "JEDEC"
-    url: "https://www.jedec.org/standards-documents/docs/j-std-020"
+    url: "https://www.jedec.org/standards-documents/docs/j-std-020e"
   - code: "IPC-A-610"
     title: "Acceptability of Electronic Assemblies"
     publisher: "IPC"
-    url: "https://www.ipc.org/ipc-a-610"
+    url: "https://www.electronics.org/TOC/IPC-A-610G.pdf"
   - code: "ISO 9227"
     title: "Corrosion tests in artificial atmospheres — Salt spray tests"
     publisher: "ISO"
-    url: "https://www.iso.org/standard/84752.html"
+    url: "https://www.iso.org/standard/81744.html"
 ---
 
 Lead-free electronics assembly removed eutectic tin-lead alloys that historically suppressed tin whisker growth. Whenever precision EMI shields made from brass, C7521, C7701, or steel receive pure tin electroplating for corrosion protection and solderability, internal lattice stress and intermetallic diffusion dictate whether microscopic metallic filaments erupt within months of shipping. Whisker mitigation is a metallurgical problem, not a cosmetic finish choice.
@@ -57,7 +57,7 @@ Lead-free electronics assembly removed eutectic tin-lead alloys that historicall
 
 ## Why Cu6Sn5 Intermetallic Wedges Drive Whisker Extrusion
 
-Pure copper and zinc-rich copper alloys plated directly with bright tin suffer continuous solid-state grain boundary diffusion even at `25 °C`. Copper atoms migrate into the tin grain boundaries to form `Cu6Sn5` intermetallic compounds whose crystal volume expands asymmetrically beneath the flat tin layer per <a href="https://www.astm.org/b0545-22.html" rel="noopener noreferrer">ASTM B545 plating rules</a>.
+Pure copper and zinc-rich copper alloys plated directly with bright tin suffer continuous solid-state grain boundary diffusion even at `25 °C`. Copper atoms migrate into the tin grain boundaries to form `Cu6Sn5` intermetallic compounds whose crystal volume expands asymmetrically beneath the flat tin layer per <a href="https://store.astm.org/b0545-22.html" rel="noopener noreferrer">ASTM B545 plating rules</a>.
 
 The driving stress is calculable. Copper-tin intermetallic formation carries a molar volume ratio near 1.28 against consumed tin, and the resulting compressive stress scales with the square root of the reaction layer thickness:
 
@@ -71,7 +71,7 @@ Interposing `1.2–2.0 um` of ductile low-stress sulfamate nickel swaps rapid ir
 
 ## Specifying Ductile Barrier Thickness Along Bent Corners
 
-Remember that barrel electroplating builds uneven thickness across folded corners and concave pockets. Current density falls off inside tight radii, and nickel deposits thin by 30–50% at inner flange bends compared with flat faces. Verify minimum barrier thickness directly along tight inner flange bends so `1.2 um` minimum nickel stays unbroken around perimeter shield legs under <a href="https://www.ipc.org/ipc-a-610" rel="noopener noreferrer">IPC assembly acceptance standards</a> and <a href="https://www.iso.org/standard/84752.html" rel="noopener noreferrer">salt spray resistance qualification</a>.
+Remember that barrel electroplating builds uneven thickness across folded corners and concave pockets. Current density falls off inside tight radii, and nickel deposits thin by 30–50% at inner flange bends compared with flat faces. Verify minimum barrier thickness directly along tight inner flange bends so `1.2 um` minimum nickel stays unbroken around perimeter shield legs under <a href="https://www.electronics.org/TOC/IPC-A-610G.pdf" rel="noopener noreferrer">IPC assembly acceptance standards</a> and <a href="https://www.iso.org/standard/81744.html" rel="noopener noreferrer">salt spray resistance qualification</a>.
 
 Inspection specification, written for the drawing and the receiving dock:
 

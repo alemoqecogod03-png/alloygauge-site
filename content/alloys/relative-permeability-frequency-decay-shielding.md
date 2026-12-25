@@ -29,19 +29,19 @@ citations:
   - code: "IEEE Std 299"
     title: "IEEE Standard Method for Measuring the Effectiveness of Electromagnetic Shielding Enclosures"
     publisher: "IEEE"
-    url: "https://standards.ieee.org/ieee/299/4409/"
+    url: "https://standards.ieee.org/ieee/299/3090/"
   - code: "IEC 61000-4-3"
     title: "Electromagnetic compatibility — Radiated, radio-frequency, electromagnetic field immunity test"
     publisher: "IEC"
-    url: "https://webstore.iec.ch/publication/4200"
+    url: "https://webstore.iec.ch/en/publication/59849"
   - code: "ASTM B122/B122M"
     title: "Standard Specification for Copper-Nickel-Zinc Alloy (Nickel Silver) Plate, Sheet, Strip, and Rolled Bar"
     publisher: "ASTM International"
-    url: "https://www.astm.org/b0122_b0122m-16r22.html"
+    url: "https://store.astm.org/b0122_b0122m-26.html"
   - code: "IEC 61000-4-8"
     title: "Power frequency magnetic field immunity test"
     publisher: "IEC"
-    url: "https://webstore.iec.ch/publication/4207"
+    url: "https://webstore.iec.ch/en/publication/4229"
 ---
 
 Low-frequency magnetic fields below 5 MHz pass straight through bare copper and non-magnetic `C7521` nickel silver (`mu_r = 1.0`) unless heavy wall gauges or ferromagnetic steel alloys intervene. Marketing tables still misuse textbook solid-plate equations, printing unphysical multi-hundred-dB numbers while ignoring both domain-wall permeability decay `mu_r(f)` and practical test-fixture limits. The gap between datasheet and bench is where EMC programs lose schedule.
@@ -59,7 +59,7 @@ Read the last column first. Every row is capped by geometry, not alloy chemistry
 
 ## Physical Domain-Wall Roll-Off Under Alternating Fields
 
-Inside ferromagnetic low-carbon steel (`SPTE`) or nickel-iron strips, static magnetization arises from mobile magnetic domain boundaries aligning with external flux. As excitation sweeps past tens of kilohertz into megahertz frequencies per <a href="https://webstore.iec.ch/publication/4207" rel="noopener noreferrer">IEC magnetic immunity fundamentals</a>, internal eddy currents and spin-relaxation damping impede domain-wall motion. Effective relative permeability `mu_r(f)` drops inversely toward `1/sqrt(f)` in thick plates until approaching low single digits in the low-gigahertz range.
+Inside ferromagnetic low-carbon steel (`SPTE`) or nickel-iron strips, static magnetization arises from mobile magnetic domain boundaries aligning with external flux. As excitation sweeps past tens of kilohertz into megahertz frequencies per <a href="https://webstore.iec.ch/en/publication/4229" rel="noopener noreferrer">IEC magnetic immunity fundamentals</a>, internal eddy currents and spin-relaxation damping impede domain-wall motion. Effective relative permeability `mu_r(f)` drops inversely toward `1/sqrt(f)` in thick plates until approaching low single digits in the low-gigahertz range.
 
 Run the numbers on 0.20 mm SPTE at 1 MHz. Skin depth in mild steel (`sigma ≈ 7.5e6 S/m`, `mu_r ≈ 100`) is `delta = 1/sqrt(pi * f * mu0 * mu_r * sigma) ≈ 0.058 mm`. The 0.20 mm wall is already 3.4 skin depths thick, so the flux that domain walls were supposed to shunt now sits in a thin surface layer. Effective permeability collapses toward the eddy-damped value, and the alloy behaves like a mediocre conductor. Compare copper at the same frequency: `delta ≈ 0.066 mm` with `mu_r = 1`. Skin depth steel vs copper converges once the ferrous core saturates into eddy screening, which is why the permeability advantage evaporates above ~10 MHz.
 
@@ -69,7 +69,7 @@ Simultaneously, high-frequency skin effect confines surface current tightly insi
 
 ## Why Realistic Test Fixtures Never Measure 600–1300 dB Attenuation
 
-Evaluating solid-sheet Schelkunoff formulas blindly (`A = 8.686 * t / delta`) at 5 GHz predicts absurd absorption figures past 600 dB simply because 0.20 mm represents dozens of theoretical skin depths. Physically, zero board-level shield assembly measured under <a href="https://standards.ieee.org/ieee/299/4409/" rel="noopener noreferrer">IEEE Std 299</a> or <a href="https://webstore.iec.ch/publication/4200" rel="noopener noreferrer">IEC 61000-4-3 test environments</a> ever achieves such numbers.
+Evaluating solid-sheet Schelkunoff formulas blindly (`A = 8.686 * t / delta`) at 5 GHz predicts absurd absorption figures past 600 dB simply because 0.20 mm represents dozens of theoretical skin depths. Physically, zero board-level shield assembly measured under <a href="https://standards.ieee.org/ieee/299/3090/" rel="noopener noreferrer">IEEE Std 299</a> or <a href="https://webstore.iec.ch/en/publication/59849" rel="noopener noreferrer">IEC 61000-4-3 test environments</a> ever achieves such numbers.
 
 Even trace coaxial crosstalk, thermal spectrum analyzer noise floors (~100 to 120 dB dynamic range ceiling), open corner fold slots, and FR4 via fence gaps clamp achievable PCB shield performance realistically between `40 dB and 65 dB` (rising near 70–80 dB only on seam-free milled coax boxes). A 12 mm seam slot at 2.4 GHz (`lambda = 125 mm`) radiates as a slot antenna with `lambda/10` length; attenuation through that aperture alone caps the can near 45 dB regardless of wall alloy. Model aperture and slot leak bounds via our <a href="/calculator/">Metal Shielding Effectiveness SE(dB) Calculator</a> rather than extrapolating bare foil math.
 
@@ -85,7 +85,7 @@ Shop-floor failures cluster around three mechanisms that datasheets never mentio
 
 ## Selecting Ferrous vs. Non-Ferrous Strips Correctly
 
-1. **Specify SPTE for sub-5 MHz buck converter magnetic coupling:** High initial `mu_r` suppresses nearby SMPS coil H-fields better than non-magnetic brass or <a href="https://www.astm.org/b0122_b0122m-16r22.html" rel="noopener noreferrer">C7521 nickel silver</a>. At 100 kHz, 0.20 mm SPTE delivers 15–20 dB more attenuation than C7521 of equal gauge.
+1. **Specify SPTE for sub-5 MHz buck converter magnetic coupling:** High initial `mu_r` suppresses nearby SMPS coil H-fields better than non-magnetic brass or <a href="https://store.astm.org/b0122_b0122m-26.html" rel="noopener noreferrer">C7521 nickel silver</a>. At 100 kHz, 0.20 mm SPTE delivers 15–20 dB more attenuation than C7521 of equal gauge.
 2. **Switch to bare C7521 for clean RF coexistence above 100 MHz:** Beyond VHF bands, zero rust risk at cut edges and crisp bare wetting outweigh SPTE's diminishing permeability edge. C7521 also solders without flux activation headaches on cut edges.
 3. **Avoid quoting unphysical theoretical SE tables on drawings:** Specify measurable delta insertion loss (`e.g. >= 35 dB @ 2.4 GHz`) tied strictly to realistic <a href="/alloys/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness/">fixture and aperture limits</a>. A drawing that says "SE > 600 dB" will be rejected by any competent test house.
 4. **Control post-stamping cold work on precision Mu-metal cups:** Heavy forming stress knocks down ultra-high initial permeability sharply unless vacuum-annealed afterward. Budget the anneal into the process flow, not as a rework step.

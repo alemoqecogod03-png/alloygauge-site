@@ -26,11 +26,11 @@ citations:
   - code: "CDA UNS C51000"
     title: "Copper Development Association — Alloy C51000 (Grade A Phosphor Bronze) Datasheet"
     publisher: "Copper Development Association"
-    url: "https://alloys.copper.org/alloy/C51000"
+    url: "https://datasheets.copper.org/wrought-bronzes.pdf"
   - code: "CDA UNS C26000"
     title: "Copper Development Association — Alloy C26000 (Cartridge Brass 70%) Datasheet"
     publisher: "Copper Development Association"
-    url: "https://alloys.copper.org/alloy/C26000"
+    url: "https://datasheets.copper.org/wrought-brasses.pdf"
   - code: "CDA Copper Properties"
     title: "Copper Development Association — Properties of Copper and Copper Alloys"
     publisher: "Copper Development Association"
@@ -39,13 +39,13 @@ citations:
 
 ## Metallurgical Root of Season Cracking in Brass Clips
 
-Stamped PCB ground clips and shield cover retention springs sit under permanent cantilever strain the moment a lid is snapped shut. Selecting cost-driven <a href="https://alloys.copper.org/alloy/C26000" rel="noopener noreferrer">C26000 cartridge brass (70% Cu, 30% Zn)</a> for tight-radius spring tabs introduces an insidious field failure risk known historically as season cracking.
+Stamped PCB ground clips and shield cover retention springs sit under permanent cantilever strain the moment a lid is snapped shut. Selecting cost-driven <a href="https://datasheets.copper.org/wrought-brasses.pdf" rel="noopener noreferrer">C26000 cartridge brass (70% Cu, 30% Zn)</a> for tight-radius spring tabs introduces an insidious field failure risk known historically as season cracking.
 
 The mechanism is intergranular stress-corrosion cracking, and it needs three ingredients at once: zinc above roughly 15 percent, trapped tensile stress, and trace ammonia or amine species. Cold-rolled brass at H08 temper carries 480–550 MPa of yield strength, and a 90° stamped flange root at a 0.5 mm inside radius retains 250–350 MPa of residual tensile hoop stress after springback. When coastal humidity condenses on that bend line and cleaning-solvent residues or outgassed amine curing agents supply ammonia, crack initiation occurs in weeks. Fracture surfaces show the classic intergranular "rock candy" morphology with no necking — the finger snaps across the bend line under zero external shock, often while the assembly sits in a warehouse.
 
 Field forensics separates season cracking from fatigue in one step. Fatigue cracks initiate at the outer fiber of the bend and propagate transgranularly with striations; season cracks branch along grain boundaries and appear on parts that never saw a single mating cycle. A 24-hour ammonia vapor exposure per ASTM B858 on a sample lot is the fastest confirmation: brass clips crack, phosphor bronze does not.
 
-Replacing brass with 5 percent tin-strengthened <a href="https://alloys.copper.org/alloy/C51000" rel="noopener noreferrer">C51000 Grade A phosphor bronze</a> removes zinc from the alloy matrix completely. Tin in solid solution raises stacking-fault energy resistance to stress corrosion while the 0.2 percent phosphorus deoxidizes the melt and refines grain size, so damp industrial service no longer drives intergranular attack.
+Replacing brass with 5 percent tin-strengthened <a href="https://datasheets.copper.org/wrought-bronzes.pdf" rel="noopener noreferrer">C51000 Grade A phosphor bronze</a> removes zinc from the alloy matrix completely. Tin in solid solution raises stacking-fault energy resistance to stress corrosion while the 0.2 percent phosphorus deoxidizes the melt and refines grain size, so damp industrial service no longer drives intergranular attack.
 
 <div class="alloy-tbl-box">
   <table>

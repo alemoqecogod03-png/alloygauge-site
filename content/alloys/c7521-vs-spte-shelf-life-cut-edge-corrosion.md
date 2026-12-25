@@ -29,19 +29,19 @@ citations:
   - code: "ASTM B122/B122M"
     title: "Standard Specification for Copper-Nickel-Zinc Alloy (Nickel Silver) Plate, Sheet, Strip, and Rolled Bar"
     publisher: "ASTM International"
-    url: "https://www.astm.org/b0122_b0122m-16r22.html"
+    url: "https://store.astm.org/b0122_b0122m-26.html"
   - code: "ASTM A624/A624M"
     title: "Standard Specification for Tin Mill Products, Electrolytic Tin Plate, Single Reduced"
     publisher: "ASTM International"
-    url: "https://www.astm.org/a0624_a0624m-22.html"
+    url: "https://store.astm.org/a0624_a0624m-22.html"
   - code: "ISO 9227"
     title: "Corrosion tests in artificial atmospheres — Salt spray tests"
     publisher: "ISO"
-    url: "https://www.iso.org/standard/84752.html"
+    url: "https://www.iso.org/standard/81744.html"
   - code: "IPC-A-610"
     title: "Acceptability of Electronic Assemblies"
     publisher: "IPC"
-    url: "https://www.ipc.org/ipc-a-610"
+    url: "https://www.electronics.org/TOC/IPC-A-610G.pdf"
 ---
 
 Stamping progressive EMI shields from pre-plated SPTE tinplate versus bare C7521 nickel silver saves an extra barrel-plating step—yet sheared cut edges expose vastly different base metals along the bottom solder feet where reflow wetting actually happens. Evaluating cut-edge corrosion rate, warehouse shelf life, and SAC305 wetting angles explains why low-cost tinplate lines run clean in dry assembly rooms yet show non-wetting skips after humid transits.
@@ -61,23 +61,23 @@ Stamping progressive EMI shields from pre-plated SPTE tinplate versus bare C7521
 
 ## How Does Galvanic Exposure Accelerate Corrosion Along Stamped Perimeter Cut Edges?
 
-Blanking punches cut across flat strip, smearing a thin fraction of soft top tin downward over the steel edge during burnish, while leaving lower fracture zones bare mild steel per <a href="https://www.astm.org/a0624_a0624m-22.html" rel="noopener noreferrer">ASTM A624 mill rules</a>. Because metallic iron is anodic relative to tin in mild acidic moisture, damp warehouse air initiates localized micro-galvanic red rust along those raw edge walls within days.
+Blanking punches cut across flat strip, smearing a thin fraction of soft top tin downward over the steel edge during burnish, while leaving lower fracture zones bare mild steel per <a href="https://store.astm.org/a0624_a0624m-22.html" rel="noopener noreferrer">ASTM A624 mill rules</a>. Because metallic iron is anodic relative to tin in mild acidic moisture, damp warehouse air initiates localized micro-galvanic red rust along those raw edge walls within days.
 
 The galvanic driving force is not subtle. Standard electrode potentials put Fe/Fe²⁺ at −0.44 V and Sn/Sn²⁺ at −0.14 V, a 0.30 V cell that pushes iron into solution at the exposed shear wall while the adjacent tin coating acts as the cathode. On a 0.20 mm rail with a 0.06 mm shear land, roughly 30% of the perimeter cross-section is bare Fe after blanking—enough to nucleate rust spots at 60% RH within 72 hours when surface chloride from handling residue sits above 20 µg/cm². The rust product is voluminous: Fe₂O₃·nH₂O expands roughly 6× the consumed iron volume, so a 2 µm oxide bloom physically lifts the solder foot 0.01–0.02 mm off the pad and creates a capillary gap that no flux can bridge.
 
-Homogeneous <a href="https://www.astm.org/b0122_b0122m-16r22.html" rel="noopener noreferrer">C7521 copper-nickel-zinc alloy</a> shares identical bulk metallurgy across roof walls and sheared feet. With 18% nickel passivating the surface cleanly, sheared feet retain crisp bare solderability under clean-room dry storage without requiring nickel-tin electroplating baths. The 18% Ni addition shifts the alloy into a single-phase alpha structure with a corrosion potential near −0.05 V—no dissimilar-metal couple exists at the shear face, so there is no anode to sacrifice. Edge patina that does form is a thin Cu₂O/ZnO film under 0.05 µm, which ROL0 flux dissolves in under 0.3 seconds at 245 C.
+Homogeneous <a href="https://store.astm.org/b0122_b0122m-26.html" rel="noopener noreferrer">C7521 copper-nickel-zinc alloy</a> shares identical bulk metallurgy across roof walls and sheared feet. With 18% nickel passivating the surface cleanly, sheared feet retain crisp bare solderability under clean-room dry storage without requiring nickel-tin electroplating baths. The 18% Ni addition shifts the alloy into a single-phase alpha structure with a corrosion potential near −0.05 V—no dissimilar-metal couple exists at the shear face, so there is no anode to sacrifice. Edge patina that does form is a thin Cu₂O/ZnO film under 0.05 µm, which ROL0 flux dissolves in under 0.3 seconds at 245 C.
 
 ![Macro surface photograph of fine-grained matte tin electrodeposit crystallite structure along a sheared alloy coupon edge](/charts/spte-tin-crystallite-surface-texture.webp "Fine-grained matte tin crystallite texture adjacent to a sheared sheet-metal fracture edge.")
 
 ## How Rapidly Does SAC305 Wetting Angle Drift Over Humid Shelf Storage?
 
-Under IPC/J-STD-002 wetting-balance tests in SAC305 solder baths at 245 C with mildly activated ROL0 no-clean flux, healthy shields achieve wet-out contact angles below 35 degrees within 1.0 second. That low contact angle pulls liquid solder cleanly upward around stamped heel fillets per <a href="https://www.ipc.org/ipc-a-610" rel="noopener noreferrer">IPC-A-610 criteria</a>.
+Under IPC/J-STD-002 wetting-balance tests in SAC305 solder baths at 245 C with mildly activated ROL0 no-clean flux, healthy shields achieve wet-out contact angles below 35 degrees within 1.0 second. That low contact angle pulls liquid solder cleanly upward around stamped heel fillets per <a href="https://www.electronics.org/TOC/IPC-A-610G.pdf" rel="noopener noreferrer">IPC-A-610 criteria</a>.
 
 After 16 weeks at 60% relative humidity, unsealed SPTE coupons exhibit sharp contact-angle drift toward 65–80 degrees as ferric oxides block ROL0 flux wetting along sheared bottom edges. Bare C7521 exposed concurrently grows thinner mixed copper-zinc tarnish that still clears clean 38-degree solder fillets under sealed handling.
 
 The drift is measurable in wetting force, not just angle. Fresh E5.6 SPTE pulls 320–380 µN/mm of wetting force at 2 s dwell; after 12 weeks open-floor storage at 30 C/65% RH the same coupon drops to 90–140 µN/mm, and the zero-crossing time stretches from 0.4 s to 1.8 s. Once zero-crossing exceeds 2.0 s, SAC305 paste on a 0.15 mm stencil aperture has already gelled past its tack window, producing the classic heel dewetting and mid-fillet voiding seen on X-ray. A practical shop-floor false-pass trap: operators inspect the tin-plated top face, see bright specular tin, and release the lot—while the sheared foot that actually contacts paste is already rust-speckled. Always flip the shield and inspect the bottom shear wall under 10× magnification before feeder loading.
 
-Compare corrosion survival times under <a href="https://www.iso.org/standard/84752.html" rel="noopener noreferrer">ISO 9227 salt spray tests</a> and check <a href="/alloys/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness/">SPTE vs SUS304 structural shielding trade-offs</a> before locking coastal automotive BOMs. A 5% NaCl fog at 35 C drives red rust on raw SPTE shear walls in 6–10 hours, while C7521 shows only faint white-green zinc corrosion product at 48 hours and no ferrous staining through 96 hours—a 5× to 8× margin that matters for container-ship transit through humid ports.
+Compare corrosion survival times under <a href="https://www.iso.org/standard/81744.html" rel="noopener noreferrer">ISO 9227 salt spray tests</a> and check <a href="/alloys/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness/">SPTE vs SUS304 structural shielding trade-offs</a> before locking coastal automotive BOMs. A 5% NaCl fog at 35 C drives red rust on raw SPTE shear walls in 6–10 hours, while C7521 shows only faint white-green zinc corrosion product at 48 hours and no ferrous staining through 96 hours—a 5× to 8× margin that matters for container-ship transit through humid ports.
 
 ## Storage Packaging & Reflow Process Rules
 

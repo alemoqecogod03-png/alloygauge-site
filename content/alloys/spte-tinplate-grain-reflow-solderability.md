@@ -29,19 +29,19 @@ citations:
   - code: "ASTM A624/A624M"
     title: "Standard Specification for Tin Mill Products, Electrolytic Tin Plate, Single Reduced"
     publisher: "ASTM International"
-    url: "https://www.astm.org/a0624_a0624m-22.html"
+    url: "https://store.astm.org/a0624_a0624m-22.html"
   - code: "JEDEC J-STD-020"
     title: "Moisture/Reflow Sensitivity Classification for Nonhermetic Surface Mount Devices"
     publisher: "JEDEC / IPC"
-    url: "https://www.jedec.org/standards-documents/docs/j-std-020"
+    url: "https://www.jedec.org/standards-documents/docs/j-std-020e"
   - code: "IPC-A-610"
     title: "Acceptability of Electronic Assemblies — Solder Joint Visual Criteria"
     publisher: "IPC"
-    url: "https://www.ipc.org/ipc-a-610"
+    url: "https://www.electronics.org/TOC/IPC-A-610G.pdf"
   - code: "ISO 9227"
     title: "Corrosion tests in artificial atmospheres — Salt spray tests"
     publisher: "ISO"
-    url: "https://www.iso.org/standard/84752.html"
+    url: "https://www.iso.org/standard/81744.html"
 ---
 
 Electrolytic tinplate (SPTE) remains one of the lowest-cost coil substrates for commercial EMI shield covers because its ferrous base adds sub-5 MHz eddy-current loss while factory tin skins solder straight from the die. Yet raw coil grain, coating weight, and sheared edge exposure create sharp shelf-life cliffs across humid assembly plants. Evaluating free pure tin depth versus iron-tin intermetallic compound (`FeSn2`) conversion explains why identical drawing callouts solder flawlessly on fresh deliveries yet experience heel dewetting after six months in open warehouse racks.
@@ -57,7 +57,7 @@ Electrolytic tinplate (SPTE) remains one of the lowest-cost coil substrates for 
 
 ## How Does Free Tin Depth Deplete Into FeSn2 Intermetallic During Storage?
 
-During mill production per <a href="https://www.astm.org/a0624_a0624m-22.html" rel="noopener noreferrer">ASTM A624 electrolytic tin mill specifications</a>, electrodeposited tin is flash-reflowed above 232 C to melt surface grains into a reflective barrier. That flash heat grows an initial thin `FeSn2` intermetallic sublayer (~0.10 to 0.15 um) right at the mild-steel boundary. The conversion math is unforgiving. Tin density is 7.28 g/cm3, so 1 g/m2 of coating equals 0.137 um of metal. `FeSn2` carries 81.1 wt% tin; every micrometer of alloy grown therefore consumes roughly 0.81 um of pure tin thickness. A 0.12 um as-reflowed alloy layer already locks up ~0.10 um of the reservoir before the coil leaves the mill.
+During mill production per <a href="https://store.astm.org/a0624_a0624m-22.html" rel="noopener noreferrer">ASTM A624 electrolytic tin mill specifications</a>, electrodeposited tin is flash-reflowed above 232 C to melt surface grains into a reflective barrier. That flash heat grows an initial thin `FeSn2` intermetallic sublayer (~0.10 to 0.15 um) right at the mild-steel boundary. The conversion math is unforgiving. Tin density is 7.28 g/cm3, so 1 g/m2 of coating equals 0.137 um of metal. `FeSn2` carries 81.1 wt% tin; every micrometer of alloy grown therefore consumes roughly 0.81 um of pure tin thickness. A 0.12 um as-reflowed alloy layer already locks up ~0.10 um of the reservoir before the coil leaves the mill.
 
 Isothermal aging drives the layer deeper. Diffusion-controlled growth follows a parabolic law, `x = k·√t`, with `k ≈ 0.02–0.05 um/√day` at 55 C / 85% RH. Over 180 warehouse days at the upper rate, `x = 0.05 × √180 ≈ 0.67 um` of total alloy. Subtract the 0.12 um baseline: 0.55 um of fresh alloy forms, consuming `0.55 × 0.81 ≈ 0.45 um` of free tin. On `2.8 g/m2` stock (~0.38 um total), the reservoir is mathematically exhausted — free tin reaches zero and the surface converts to passive oxide over bare alloy. On `5.6 g/m2` (~0.77 um), roughly 0.32 um of active tin survives, enough for SAC305 wetting but with thin margin. On `8.4 g/m2` (~1.15 um), ~0.70 um remains and dewetting risk collapses. The same arithmetic at 40 C storage (k ≈ 0.02) yields only 0.27 um total alloy after 180 days — a 0.12 um free-tin penalty. Warehouse temperature, not calendar age, sets the shelf cliff.
 
@@ -71,7 +71,7 @@ Flow-brightened tinplate passes through a resistance or induction reflow zone at
 
 ## How Can SMT Lines Control Sheared Edge Oxidation in Air vs. N2 Reflow?
 
-No matter how heavy top-face mill tin runs, blanking punches leave raw uncoated low-carbon steel exposed around perimeter solder tabs and corner bend notches. Under clean-air convection profiles (~209,000 ppm O2), mildly activated ROL0 no-clean paste cannot strip aged red iron oxides along sheared tabs cleanly. Switching the reflow chamber atmosphere below `600–800 ppm O2` cuts ambient oxygen attack during the 160 C–190 C thermal soak plateau. Molten SAC305 wets upward along vertical tab walls smoothly per <a href="https://www.ipc.org/ipc-a-610" rel="noopener noreferrer">IPC-A-610</a> wetting fillet height rules, cutting cold perimeter skips cleanly without aggressive halide fluxes.
+No matter how heavy top-face mill tin runs, blanking punches leave raw uncoated low-carbon steel exposed around perimeter solder tabs and corner bend notches. Under clean-air convection profiles (~209,000 ppm O2), mildly activated ROL0 no-clean paste cannot strip aged red iron oxides along sheared tabs cleanly. Switching the reflow chamber atmosphere below `600–800 ppm O2` cuts ambient oxygen attack during the 160 C–190 C thermal soak plateau. Molten SAC305 wets upward along vertical tab walls smoothly per <a href="https://www.electronics.org/TOC/IPC-A-610G.pdf" rel="noopener noreferrer">IPC-A-610</a> wetting fillet height rules, cutting cold perimeter skips cleanly without aggressive halide fluxes.
 
 Hydrogen bake-out is the second lever, and it has a narrow window. A 150 C / 2 h nitrogen or forming-gas bake strips adsorbed moisture and reduces surface SnO2, but each hour at 150 C grows `FeSn2` at roughly 0.01–0.02 um/h — a 2 h bake costs ~0.02–0.04 um of free tin, tolerable on 5.6 g/m2 stock, fatal on 2.8 g/m2. Bake above 170 C and the alloy growth rate doubles; bake beyond 4 h and you have manufactured the shelf failure you were trying to prevent. Cap pre-reflow bakes at 150 C / 2 h, and never bake reels destined for storage — bake only immediately before reflow.
 
@@ -80,6 +80,6 @@ Hydrogen bake-out is the second lever, and it has a narrow window. A 150 C / 2 h
 1. **Mandate >=5.6 g/m2 minimum tin coat weight on stamped SMT cans:** Reject ultra-light 2.8 g/m2 food-can steel grades that lose pure free tin margin within 90 warehouse days.
 2. **Require nitrogen-purged Moisture Barrier Bags (MBB) with HIC indicators:** Seal stamped SPTE reels right off the stamping line alongside bentonite desiccant packs rather than shipping in unsealed open trays.
 3. **Run 8-hour steam-aging J-STD-002 wetting-balance audits:** Dip three tail coupons at 245 C in SAC305; confirm zero-crossing wetting force occurs within 1.2 seconds before releasing coil lots.
-4. **Evaluate corrosion endurance alongside non-ferrous options:** Compare post-reflow <a href="/alloys/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness/">SPTE vs SUS304 trade-offs</a> and check <a href="https://www.iso.org/standard/84752.html" rel="noopener noreferrer">ISO 9227 salt-spray thresholds</a> before finalizing BOM specs.
+4. **Evaluate corrosion endurance alongside non-ferrous options:** Compare post-reflow <a href="/alloys/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness/">SPTE vs SUS304 trade-offs</a> and check <a href="https://www.iso.org/standard/81744.html" rel="noopener noreferrer">ISO 9227 salt-spray thresholds</a> before finalizing BOM specs.
 
 For open-air warehouse storage windows beyond 90 days, evaluate sheared steel rust kinetics in our <a href="/c7521-vs-spte-shelf-life-cut-edge-corrosion/">C7521 vs. SPTE cut-edge corrosion benchmark</a>.

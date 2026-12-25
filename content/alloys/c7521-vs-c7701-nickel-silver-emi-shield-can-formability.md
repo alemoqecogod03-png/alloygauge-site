@@ -28,23 +28,23 @@ citations:
   - code: "NIST Electromagnetics"
     title: "NIST Physical Measurement Laboratory — Electromagnetics Division Shielding & RF Metrology"
     publisher: "National Institute of Standards and Technology"
-    url: "https://www.nist.gov/pml/electromagnetics"
+    url: "https://www.nist.gov/ctl/rf-technology-division"
   - code: "CDA UNS C75200"
     title: "Copper Development Association — Alloy C75200 (65Cu-18Ni-17Zn) Datasheet"
     publisher: "Copper Development Association"
-    url: "https://alloys.copper.org/alloy/C75200"
+    url: "https://datasheets.copper.org/wrought-nickel-silvers.pdf"
   - code: "CDA UNS C77000"
     title: "Copper Development Association — Alloy C77000 (55Cu-18Ni-27Zn) Datasheet"
     publisher: "Copper Development Association"
-    url: "https://alloys.copper.org/alloy/C77000"
+    url: "https://datasheets.copper.org/wrought-nickel-silvers.pdf"
 ---
 ## Composition Differences Under ASTM B122/B122M
 
 Board-level EMI shielding cans stamped from copper-nickel-zinc alloys, commonly known as nickel silver or German silver, are specified under <a href="https://www.copper.org/resources/properties/" rel="noopener noreferrer">Copper Development Association (CDA) strip property data</a> covering ASTM B122/B122M copper-nickel-zinc alloys. Although both C7521 (UNS C75200) and C7701 (UNS C77000) share 18 percent nickel content, their copper-to-zinc ratios diverge sharply.
 
-C7521 balances roughly 65 percent copper against 17 percent zinc per the <a href="https://alloys.copper.org/alloy/C75200" rel="noopener noreferrer">CDA UNS C75200 chemical and temper specification</a>, maintaining single-phase alpha face-centered-cubic microstructure. That high-copper alpha matrix preserves clean deep-drawing ductility and rapid solder wetting during surface-mount assembly.
+C7521 balances roughly 65 percent copper against 17 percent zinc per the <a href="https://datasheets.copper.org/wrought-nickel-silvers.pdf" rel="noopener noreferrer">CDA UNS C75200 chemical and temper specification</a>, maintaining single-phase alpha face-centered-cubic microstructure. That high-copper alpha matrix preserves clean deep-drawing ductility and rapid solder wetting during surface-mount assembly.
 
-In comparison, <a href="https://alloys.copper.org/alloy/C77000" rel="noopener noreferrer">CDA UNS C77000 strip property data</a> lowers copper to 55 percent and raises zinc to 27 percent. Entering the harder alpha-beta brass transition drives tensile strength upward while cutting ductility and electrical conductivity noticeably.
+In comparison, <a href="https://datasheets.copper.org/wrought-nickel-silvers.pdf" rel="noopener noreferrer">CDA UNS C77000 strip property data</a> lowers copper to 55 percent and raises zinc to 27 percent. Entering the harder alpha-beta brass transition drives tensile strength upward while cutting ductility and electrical conductivity noticeably.
 
 ## Cold-Roll Formability and Minimum Bend Radius
 
@@ -52,7 +52,7 @@ Progressive stamping dies forming four-wall shield cans or deep-drawn cavities p
 
 Attempting that identical 0.10 mm inside radius on half-hard C7701 triggers orange-peel surface roughening and hairline outer-fiber fractures at corner reliefs. Designers specifying C7701 must open bend radii to at least 1.5t or step down to quarter-hard temper.
 
-When even higher spring fatigue endurance is required alongside formability, compare C7521 properties against <a href="https://www.nist.gov/pml/electromagnetics" rel="noopener noreferrer">NIST Electromagnetics shielding and conductivity reference guidelines</a> alongside ASTM B103/B103M phosphor bronze specifications such as C5191.
+When even higher spring fatigue endurance is required alongside formability, compare C7521 properties against <a href="https://www.nist.gov/ctl/rf-technology-division" rel="noopener noreferrer">NIST Electromagnetics shielding and conductivity reference guidelines</a> alongside ASTM B103/B103M phosphor bronze specifications such as C5191.
 
 <div class="alloy-tbl-box">
   <table>

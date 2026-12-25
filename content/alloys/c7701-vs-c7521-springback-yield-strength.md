@@ -29,19 +29,19 @@ citations:
   - code: "ASTM B122/B122M"
     title: "Standard Specification for Copper-Nickel-Zinc Alloy (Nickel Silver) Plate, Sheet, Strip, and Rolled Bar"
     publisher: "ASTM International"
-    url: "https://www.astm.org/b0122_b0122m-16r22.html"
+    url: "https://store.astm.org/b0122_b0122m-26.html"
   - code: "IEEE Std 299"
     title: "IEEE Standard Method for Measuring the Effectiveness of Electromagnetic Shielding Enclosures"
     publisher: "IEEE"
-    url: "https://standards.ieee.org/ieee/299/4409/"
+    url: "https://standards.ieee.org/ieee/299/3090/"
   - code: "DIN EN 1652"
     title: "Copper and copper alloys — Plate, sheet, strip and circles for general purposes"
     publisher: "CEN / DIN"
-    url: "https://www.iso.org/standard/84752.html"
+    url: "https://www.iso.org/standard/81744.html"
   - code: "IEC 61000-4-3"
     title: "Electromagnetic compatibility — Radiated, radio-frequency, electromagnetic field immunity test"
     publisher: "IEC"
-    url: "https://webstore.iec.ch/publication/4200"
+    url: "https://webstore.iec.ch/en/publication/59849"
 ---
 
 Hardware engineers routinely swap C7521 (64Cu-18Ni-18Zn) and C7701 (55Cu-18Ni-27Zn) across two-piece RF covers and spring-latch EMI shields, treating the two grades as drop-in equivalents. They are not. Both carry 18% nickel for atmospheric tarnish stability, but the 9% zinc shift moves yield strength, springback angle, and die compensation sharply while barely moving practical GHz isolation. The mechanical delta is real; the shielding delta is mostly fixture noise.
@@ -61,13 +61,13 @@ Hardware engineers routinely swap C7521 (64Cu-18Ni-18Zn) and C7701 (55Cu-18Ni-27
 
 Elastic recovery after a 90° progressive die wiping stroke scales with the yield-to-modulus ratio, σ<sub>y</sub>/E. Take a mid-temper C7521 at 420 MPa over 127 GPa: the ratio is 3.31 × 10⁻³. C7701 at 490 MPa over the same modulus gives 3.86 × 10⁻³ — a 16.6% jump in elastic recovery. On a 90° wipe that maps to roughly +1.2° to +2.0° of extra springback, which is exactly the spread between the two rows in the table above.
 
-The practical consequence shows up fast. A progressive die ground and coined for C7521 overbend targets, then fed a mislabeled C7701 coil, flares two-piece frame sidewalls outward by about 1.5°. Those flared walls push perimeter solder feet above the 0.05 mm optical coplanarity limit, and the snap-cover retention dimples lose preload — the lid rattles or pops free under 2 N of lateral shock. Re-coining the wipe heel by 1.5° to 2.0° and tightening the overbend clearance by 0.01–0.02 mm per side restores the fit, but only if the alloy grade is locked before the blocks are ground. Per <a href="https://www.astm.org/b0122_b0122m-16r22.html" rel="noopener noreferrer">ASTM B122 strip temper tolerances</a>, yield bands overlap enough between tempers that a coil certificate alone will not flag the substitution — only a first-article springback check will.
+The practical consequence shows up fast. A progressive die ground and coined for C7521 overbend targets, then fed a mislabeled C7701 coil, flares two-piece frame sidewalls outward by about 1.5°. Those flared walls push perimeter solder feet above the 0.05 mm optical coplanarity limit, and the snap-cover retention dimples lose preload — the lid rattles or pops free under 2 N of lateral shock. Re-coining the wipe heel by 1.5° to 2.0° and tightening the overbend clearance by 0.01–0.02 mm per side restores the fit, but only if the alloy grade is locked before the blocks are ground. Per <a href="https://store.astm.org/b0122_b0122m-26.html" rel="noopener noreferrer">ASTM B122 strip temper tolerances</a>, yield bands overlap enough between tempers that a coil certificate alone will not flag the substitution — only a first-article springback check will.
 
 ![Macro photograph of a 90-degree folded nickel-silver alloy corner displaying smooth grain flow without cracks](/charts/nickel-silver-bend-grain-metallography.webp "90-degree bend grain flow along rolled nickel silver corner showing ductile deformation zone.")
 
 ## Realistic Physical Boundaries of &mu;<sub>r</sub>(f) & Skin-Depth Attenuation
 
-Textbook Schelkunoff solid-plate equations tempt analysts into computing absorption losses past several hundred dB at gigahertz by stacking skin depths inside thick walls. Real board-level enclosures measured per <a href="https://standards.ieee.org/ieee/299/4409/" rel="noopener noreferrer">IEEE Std 299</a> never observe those numbers. Seam contact impedance, corner fold reliefs, and PCB ground via pitch cap practical isolation around 40 to 65 dB across 1–6 GHz.
+Textbook Schelkunoff solid-plate equations tempt analysts into computing absorption losses past several hundred dB at gigahertz by stacking skin depths inside thick walls. Real board-level enclosures measured per <a href="https://standards.ieee.org/ieee/299/3090/" rel="noopener noreferrer">IEEE Std 299</a> never observe those numbers. Seam contact impedance, corner fold reliefs, and PCB ground via pitch cap practical isolation around 40 to 65 dB across 1–6 GHz.
 
 Run the skin depth math at 2.4 GHz. For C7521 at 6.2% IACS (σ ≈ 3.59 × 10⁶ S/m), δ = 1/√(πfμσ) ≈ 27 µm. For C7701 at 4.8% IACS (σ ≈ 2.78 × 10⁶ S/m), δ ≈ 30.8 µm. Both sit roughly seven times thinner than a standard 0.20 mm roof, so solid-wall penetration is negligible for either alloy. The 1.4% IACS gap buys about 1 dB of bulk absorption — invisible next to a 20 mm seam slot, which radiates at λ/20 ≈ 6.25 mm at 2.4 GHz and dominates the measured ceiling.
 
