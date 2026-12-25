@@ -10,7 +10,7 @@ enableRobotsTXT = false
   orgId = "https://alloygauge.site/#organization"
   logoUrl = "https://alloygauge.site/icon-512.png"
   tagline = "Precision electronic sheet alloys, surface plating chemistry, salt-spray corrosion benchmarks, and tin-whisker mitigation data."
-  homeLastmod = "2026-12-24T04:19:03Z"
+  homeLastmod = "2026-12-25T09:50:00Z"
 
 [markup]
   [markup.goldmark]

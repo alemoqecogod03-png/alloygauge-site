@@ -2,8 +2,8 @@
 title: "Relative Permeability Decay vs. Frequency in Shielding Alloys"
 seoTitle: "Alloy Permeability Decay & Shielding Limits | AlloyGauge"
 description: "Examine mu_r(f) domain-wall roll-off in ferromagnetic EMI strip alloys versus real IEEE 299 fixture and seam-slot attenuation boundaries."
-date: 2026-12-28T09:00:00Z
-lastmod: 2026-12-28T09:00:00Z
+date: 2026-12-30T14:51:00Z
+lastmod: 2026-12-30T14:51:00Z
 authorId: "copper-strip-desk"
 category: "Electromagnetic Alloys"
 standardRef: "IEEE Std 299 / ASTM A753"

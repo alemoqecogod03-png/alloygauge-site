@@ -31,33 +31,35 @@
 
 <section aria-labelledby="handbook-entries">
   <h2 id="handbook-entries" style="margin-top:0;">Alloy &amp; Plating Reference Matrix</h2>
-  <div class="alloy-tbl-box">
-    <table>
-      <caption>Published Strip Alloy, Surface Plating &amp; Whisker Mitigation Datasheets</caption>
-      <thead>
-        <tr>
-          <th scope="col">Datasheet Title</th>
-          <th scope="col">Reference</th>
-          <th scope="col">Updated</th>
-          <th scope="col">Key Engineering Scope</th>
-          <th scope="col">Spec Sheet</th>
-        </tr>
-      </thead>
-      <tbody>
-        {{ range (where .Site.RegularPages "Section" "alloys").ByDate.Reverse }}
-        <tr>
-          <td><strong><a href="{{ .RelPermalink }}">{{ .Title }}</a></strong></td>
-          <td><span class="alloy-tag-chip">{{ .Params.standardRef }}</span></td>
-          <td>{{ .Lastmod.UTC.Format "Jan 2, 2006" }}</td>
-          <td>{{ .Description }}</td>
-          <td><a href="{{ .RelPermalink }}" class="alloy-action-btn">View Specs</a></td>
-        </tr>
-        {{ end }}
-      </tbody>
-    </table>
+  <div class="alloy-tbl-wrap">
+    <div class="alloy-tbl-box">
+      <table>
+        <caption>Published Strip Alloy, Surface Plating &amp; Whisker Mitigation Datasheets</caption>
+        <thead>
+          <tr>
+            <th scope="col">Datasheet Title</th>
+            <th scope="col">Reference</th>
+            <th scope="col">Updated</th>
+            <th scope="col">Key Engineering Scope</th>
+            <th scope="col">Spec Sheet</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{ range (where .Site.RegularPages "Section" "alloys").ByLastmod.Reverse }}
+          <tr>
+            <td><strong><a href="{{ .RelPermalink }}">{{ .Title }}</a></strong></td>
+            <td><span class="alloy-tag-chip">{{ .Params.standardRef }}</span></td>
+            <td>{{ .Lastmod.UTC.Format "Jan 2, 2006" }}</td>
+            <td>{{ .Description }}</td>
+            <td><a href="{{ .RelPermalink }}" class="alloy-action-btn">View Specs</a></td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
   </div>
   <p class="alloy-scroll-note" data-nosnippet>Slide table sideways for full strip &amp; plating data.</p>
 </section>
 
-{{ partial "se-calculator.html" . }}
+{{ partial "se-calculator-preview.html" . }}
 {{ end }}

@@ -2,8 +2,8 @@
 title: "Tin Whisker Growth vs. Nickel Underplating on Soldered Shields"
 seoTitle: "Tin Whisker & Nickel Barrier Guide | AlloyGauge"
 description: "Suppress tin whisker nucleation over brass and copper alloys using ductile sulfamate nickel barriers and large-grain matte tin finishes."
-date: 2027-01-01T09:00:00Z
-lastmod: 2027-01-01T09:00:00Z
+date: 2027-01-04T08:39:00Z
+lastmod: 2027-01-04T08:39:00Z
 authorId: "copper-strip-desk"
 category: "Plating Chemistry"
 standardRef: "JEDEC JESD201 / ASTM B545"
@@ -67,7 +67,7 @@ Locked against rigid base metal underneath, expanding intermetallic wedges squee
 
 Remember that barrel electroplating builds uneven thickness across folded corners and concave pockets. Verify minimum barrier thickness directly along tight inner flange bends so `1.2 um` minimum nickel stays unbroken around perimeter shield legs under <a href="https://www.ipc.org/ipc-a-610" rel="noopener noreferrer">IPC assembly acceptance standards</a> and <a href="https://www.iso.org/standard/84752.html" rel="noopener noreferrer">salt spray resistance qualification</a>.
 
-Also compare shelf degradation carefully against <a href="/alloys/c7521-vs-spte-shelf-life-cut-edge-corrosion/">unplated C7521 vs SPTE corrosion life</a> and review <a href="/alloys/matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads/">alloy whisker testing metrics</a> before releasing drawings.
+Also compare shelf degradation carefully against <a href="/c7521-vs-spte-shelf-life-cut-edge-corrosion/">unplated C7521 vs SPTE corrosion life</a> and review <a href="/alloys/matte-tin-plating-tin-whisker-mitigation-copper-alloy-leads/">alloy whisker testing metrics</a> before releasing drawings.
 
 ## Four Practical Specification & Storage Safeguards
 

@@ -1,9 +1,9 @@
-name: Scheduled Release Rebuild (17:00 CST)
+name: Scheduled Release Rebuild (Staggered UTC)
 
 on:
   schedule:
-    # Daily at 09:00 UTC (17:00 Asia/Shanghai) so future-dated Hugo content publishes on release date
-    - cron: "0 9 * * *"
+    # Staggered UTC triggers aligned to release cadence (Sun, Mon, Wed 17:19 UTC)
+    - cron: "19 17 * * 0,1,3"
   workflow_dispatch:
 
 permissions:

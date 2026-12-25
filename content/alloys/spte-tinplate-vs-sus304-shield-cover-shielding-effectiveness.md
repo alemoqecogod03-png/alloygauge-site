@@ -3,7 +3,7 @@ title: "SPTE Tinplate vs SUS304 Shielding Effectiveness and Solderability"
 seoTitle: "SPTE Tinplate vs SUS304 Shielding & Solderability"
 description: "Evaluating low-frequency magnetic attenuation, skin depth, reflow solder wetting, and cut-edge rust between SPTE tinplate and SUS304 stainless steel."
 date: 2026-12-24T03:04:29Z
-lastmod: 2026-12-24T04:14:53Z
+lastmod: 2026-12-25T09:44:00Z
 authorId: "ferrous-shielding-desk"
 category: "Ferrous Shield Strips"
 standardRef: "ASTM A240 / ASTM B545"
@@ -31,6 +31,14 @@ citations:
     title: "ASTM B545-22 — Standard Specification for Electrodeposited Coatings of Tin"
     publisher: "ASTM International"
     url: "https://store.astm.org/b0545-22.html"
+  - code: "CDA Copper Conductivity"
+    title: "Properties of Copper and Copper Alloys — Conductivity & Relative Shielding Baseline"
+    publisher: "Copper Development Association"
+    url: "https://copper.org/resources/copper-alloys-properties-uses/properties-of-copper/"
+  - code: "ASTM Metals Program"
+    title: "ASTM International Ferrous & Non-Ferrous Metals Standards Directory"
+    publisher: "ASTM International"
+    url: "https://regional.astm.org/industry/metals"
 ---
 ## Ferromagnetic Absorption vs Non-Magnetic Conductivity
 
@@ -38,7 +46,7 @@ Low-frequency switching regulators and buck inductors operating between 100 kHz 
 
 SPTE consists of low-carbon cold-rolled steel base strip coated on both faces with flow-brightened tin. Below 1 MHz, low-carbon steel exhibits high effective relative permeability (rolling off smoothly from 200 near DC to roughly 123 at 1 MHz and toward 1.0 at gigahertz frequencies) alongside 12 percent IACS conductivity, shrinking 1 MHz skin depth to 41 um.
 
-By contrast, annealed SUS304 remains austenitic and essentially non-magnetic at relative permeability 1.02 with only 2.4 percent IACS conductivity. Its 1 MHz skin depth stretches to 422 um—more than double a standard 0.20 mm shield wall—cutting magnetic absorption severely.
+By contrast, annealed SUS304 covered under <a href="https://regional.astm.org/industry/metals" rel="noopener noreferrer">ASTM metals specifications</a> remains austenitic and essentially non-magnetic at relative permeability 1.02 with only 2.4 percent IACS conductivity compared against <a href="https://copper.org/resources/copper-alloys-properties-uses/properties-of-copper/" rel="noopener noreferrer">Copper Development Association electrical conductivity baselines</a>. Its 1 MHz skin depth stretches to 422 um—more than double a standard 0.20 mm shield wall—cutting magnetic absorption severely.
 
 ## Reflow Solderability and Two-Piece Fence Cost
 
@@ -47,6 +55,8 @@ Manufacturing workflow differs sharply between the two ferrous strips. SPTE carr
 Raw SUS304 is virtually unsolderable with electronics-grade ROL0 flux because its self-healing Cr2O3 surface film blocks tin wetting. To solder a SUS304 shield frame directly to PCB pads, mills must apply an acid Wood's nickel strike followed by 3 um of matte tin, wiping out stainless steel's raw cost edge.
 
 Consequently, designers normally pair a solderable SPTE or <a href="/alloys/c7521-vs-c7701-nickel-silver-emi-shield-can-formability/">C7521 nickel-silver frame</a> on the PCB with a snap-on unplated SUS304 lid when extreme mechanical lid stiffness is desired.
+
+{{< yt_lite id="ElaVUdclFvM" title="Why Stainless Steel is Corrosion Resistant — Chromium Oxide Passivation Physics" >}}
 
 <div class="alloy-tbl-box">
   <table>
@@ -139,3 +149,4 @@ Inspect incoming SPTE tin coating weights (2.8/2.8 vs 5.6/5.6 g/m2) using coulom
 
 Mills apply mild dichromate-free or low-chromate passivation dips onto SPTE coils to prevent yellow tin oxide yellowing during maritime shipping. Verify RoHS compliance and wetting-balance zero-cross times on aged coils because excessive silicate passivation slows mild no-clean paste coalescence along narrow SMT shield tabs.
 
+When specifying exposed unplated perimeters on ferrous covers, review sheared-edge wetting decay in the <a href="/c7521-vs-spte-shelf-life-cut-edge-corrosion/">C7521 vs. SPTE shelf-life analysis</a> and reflow passivation behavior in our <a href="/spte-tinplate-grain-reflow-solderability/">SPTE grain and reflow solderability note</a>.

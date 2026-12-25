@@ -1,6 +1,7 @@
-<div class="alloy-tbl-box">
-  <table>
-    {{ with .Attributes.caption }}<caption>{{ . }}</caption>{{ else }}<caption>Material &amp; Plating Engineering Comparison</caption>{{ end }}
+<div class="alloy-tbl-wrap">
+  <div class="alloy-tbl-box">
+    <table>
+      {{ with .Attributes.caption }}<caption>{{ . }}</caption>{{ else }}<caption>Material &amp; Plating Engineering Comparison</caption>{{ end }}
     <thead>
       {{- range .THead }}
       <tr>
@@ -20,5 +21,6 @@
       {{- end }}
     </tbody>
   </table>
+  </div>
 </div>
 <p class="alloy-scroll-note" data-nosnippet>Swipe horizontally to view full specification table &rarr;</p>

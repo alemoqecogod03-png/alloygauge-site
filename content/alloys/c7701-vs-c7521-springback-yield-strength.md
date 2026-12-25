@@ -2,8 +2,8 @@
 title: "C7701 vs. C7521: Springback & High-Frequency Skin Limits"
 seoTitle: "C7701 vs C7521 Springback & Skin Limits | AlloyGauge"
 description: "Quantify C7701 vs C7521 yield strength, die springback compensation, and true mu_r=1.0 high-frequency eddy-current shielding ceilings."
-date: 2026-12-28T09:00:00Z
-lastmod: 2026-12-28T09:00:00Z
+date: 2026-12-27T10:24:00Z
+lastmod: 2026-12-27T10:24:00Z
 authorId: "copper-strip-desk"
 category: "Copper Alloys"
 standardRef: "ASTM B122 / IEEE 299"

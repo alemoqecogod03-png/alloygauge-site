@@ -83,3 +83,5 @@ Switching the reflow chamber atmosphere below `600–800 ppm O2` cuts ambient ox
 2. **Require nitrogen-purged Moisture Barrier Bags (MBB) with HIC indicators:** Seal stamped SPTE reels right off the stamping line alongside bentonite desiccant packs rather than shipping in unsealed open trays.
 3. **Run 8-hour steam-aging J-STD-002 wetting-balance audits:** Dip three tail coupons at 245 C in SAC305; confirm zero-crossing wetting force occurs within 1.2 seconds before releasing coil lots.
 4. **Evaluate corrosion endurance alongside non-ferrous options:** Compare post-reflow <a href="/alloys/spte-tinplate-vs-sus304-shield-cover-shielding-effectiveness/">SPTE vs SUS304 trade-offs</a> and check <a href="https://www.iso.org/standard/84752.html" rel="noopener noreferrer">ISO 9227 salt-spray thresholds</a> before finalizing BOM specs.
+
+For open-air warehouse storage windows beyond 90 days, evaluate sheared steel rust kinetics in our <a href="/c7521-vs-spte-shelf-life-cut-edge-corrosion/">C7521 vs. SPTE cut-edge corrosion benchmark</a>.

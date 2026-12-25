@@ -1,6 +1,6 @@
 {{ define "headextra" }}
-{{ $author := index hugo.Data.authors .Params.authorId }}
-{{ if not $author }}{{ $author = index hugo.Data.authors "copper-strip-desk" }}{{ end }}
+{{ $author := index site.Data.authors .Params.authorId }}
+{{ if not $author }}{{ $author = index site.Data.authors "copper-strip-desk" }}{{ end }}
 {{ $aboutUrl := printf "%sabout/" .Site.BaseURL }}
 {{ $citations := slice }}
 {{ range .Params.citations }}
@@ -57,10 +57,10 @@
 {{ end }}
 
 {{ define "main" }}
-{{ $author := index hugo.Data.authors .Params.authorId }}
-{{ if not $author }}{{ $author = index hugo.Data.authors "copper-strip-desk" }}{{ end }}
+{{ $author := index site.Data.authors .Params.authorId }}
+{{ if not $author }}{{ $author = index site.Data.authors "copper-strip-desk" }}{{ end }}
 {{ $wc := .Scratch.Get "accurateWords" }}
-{{ $chartData := index hugo.Data.charts .File.ContentBaseName }}
+{{ $chartData := index site.Data.charts .File.ContentBaseName }}
 <article class="alloy-sheet-layout">
   <div class="alloy-article-body">
     <nav class="alloy-spec-crumb" aria-label="Breadcrumb" data-nosnippet>

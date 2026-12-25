@@ -388,14 +388,31 @@ a:hover { color: var(--alloy-copper); }
   padding-left: 1.3rem;
 }
 
-/* Mandatory Table Container */
+/* Mandatory Table Container + Mobile Right-Edge Scroll Fade */
+.alloy-tbl-wrap {
+  position: relative;
+  margin: 1.15rem 0 0.35rem;
+}
+
 .alloy-tbl-box {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--alloy-rule);
   background: #ffffff;
-  margin: 1.15rem 0 0.35rem;
+}
+
+@media (max-width: 768px) {
+  .alloy-tbl-wrap::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    bottom: 1px;
+    width: 30px;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.94));
+  }
 }
 
 .alloy-tbl-box table {
@@ -663,4 +680,80 @@ a:hover { color: var(--alloy-copper); }
   border: 1px solid var(--alloy-rule);
   padding: 1.5rem;
   margin-bottom: 1.75rem;
+}
+
+.yt-lite-card {
+  margin: 1.5rem 0;
+  background: var(--alloy-paper);
+  border: 1px solid var(--alloy-rule);
+  border-top: 3px solid var(--alloy-copper);
+}
+
+.yt-lite-thumb,
+.yt-lite-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--alloy-ink);
+}
+
+.yt-lite-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.9;
+}
+
+.yt-lite-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.yt-lite-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-height: 48px;
+  padding: 0.7rem 1.35rem;
+  background: rgba(28, 25, 23, 0.92);
+  color: #fbbf24;
+  border: 1px solid #fbbf24;
+  font-family: var(--alloy-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yt-lite-play:hover {
+  background: var(--alloy-copper-deep);
+  color: #ffffff;
+}
+
+.yt-lite-meta {
+  padding: 0.85rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.yt-lite-kicker {
+  font-family: var(--alloy-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  color: var(--alloy-copper-deep);
+  font-weight: 700;
+}
+
+.yt-lite-meta strong {
+  font-size: 0.98rem;
+  color: var(--alloy-ink);
+}
+
+.yt-lite-meta small {
+  font-size: 0.8rem;
+  color: var(--alloy-muted);
 }

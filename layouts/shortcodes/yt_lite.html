@@ -1,0 +1,13 @@
+{{- $id := .Get "id" -}}
+{{- $title := .Get "title" | default "Materials Engineering Reference Video" -}}
+<div class="yt-lite-card" data-yt-id="{{ $id }}" data-yt-title="{{ $title }}">
+  <div class="yt-lite-thumb">
+    <img src="https://i.ytimg.com/vi/{{ $id }}/hqdefault.jpg" alt="Video thumbnail: {{ $title }}" width="480" height="360" loading="lazy" decoding="async" />
+    <button type="button" class="yt-lite-play" aria-label="Load video: {{ $title }}">&#9654; Load Lab Video</button>
+  </div>
+  <div class="yt-lite-meta">
+    <span class="yt-lite-kicker">Metallurgy Video Reference</span>
+    <strong>{{ $title }}</strong>
+    <small>Loads privacy-enhanced youtube-nocookie.com player on click</small>
+  </div>
+</div>

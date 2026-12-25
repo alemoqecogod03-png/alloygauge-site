@@ -78,3 +78,5 @@ Compare corrosion survival times under <a href="https://www.iso.org/standard/847
 2. **Mandate minimum E5.6 (5.6 g/m2) coating weight for SMT shields:** Avoid ultra-thin E2.8 packaging tinplate whose pure tin skin gets consumed into inert `FeSn2` during baking.
 3. **Quarantine open SPTE spools after 30 days on humid shop floors:** Verify sample strips via quick 245 C solder dip before loading expensive multi-layer RF panels onto pick-and-place feeders.
 4. **Evaluate nitrogen oven inerting (<800 ppm O2) for mixed aging inventory:** Inert gas extends no-clean flux survival long enough to wet borderline <a href="/alloys/c7521-vs-c7701-nickel-silver-emi-shield-can-formability/">copper and tin alloy ground feet</a> reliably.
+
+Check how pre-reflow matte versus flow-brightened finishes respond to nitrogen atmospheres in the <a href="/spte-tinplate-grain-reflow-solderability/">SPTE grain reflow solderability guide</a>.

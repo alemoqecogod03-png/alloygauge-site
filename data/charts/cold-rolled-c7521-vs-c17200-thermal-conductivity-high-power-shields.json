@@ -1,0 +1,15 @@
+{
+  "chart_type": "bar",
+  "chart_title": "Thermal Spreading vs RF Conductivity Across Shield Cover Alloys (30 x 30 x 0.25 mm)",
+  "article_title": "Electrical vs Thermal Conductivity in Copper-Alloy RF Shield Lids",
+  "standard_ref": "CDA Physical Tables / ASTM B194",
+  "og_metric": "118 W/mK in C17200 vs 33 in C7521",
+  "x_label": "Shield Cover Alloy Grade",
+  "y_label": "Conductivity / Thermal Rise Metric",
+  "x_values": ["C17200 TH04", "C51000 Grade A", "SPTE Mild Steel", "C7521 1/2H", "SUS304 Annealed"],
+  "series": [
+    {"name": "Thermal Conductivity (W/mK)", "values": [118.0, 69.0, 52.0, 33.0, 16.2]},
+    {"name": "Electrical Conductivity (% IACS)", "values": [22.0, 15.0, 12.0, 6.2, 2.4]}
+  ],
+  "figcaption": "In-plane thermal conductivity (W/mK) paired with electrical conductivity (% IACS) across five common 0.25 mm RF shield lid alloys operating over a 4 W SoC thermal pad."
+}

@@ -3,7 +3,7 @@ title: "Matte Tin Plating and Tin Whisker Mitigation on Copper Alloys"
 seoTitle: "Matte Tin Plating & Tin Whisker Mitigation on Copper"
 description: "Preventing spontaneous tin whisker shorts on RoHS matte tin finishes using 1.5 um nickel underplates, grain size control, and 150 C annealing."
 date: 2026-12-24T01:03:55Z
-lastmod: 2026-12-24T04:05:38Z
+lastmod: 2026-12-25T09:31:00Z
 authorId: "plating-corrosion-desk"
 category: "Surface Finishes"
 standardRef: "ASTM B545-22 / NASA NEPP"
@@ -37,6 +37,14 @@ citations:
     title: "EU RoHS 2 Directive 2011/65/EU — Hazardous Substance Restrictions"
     publisher: "EUR-Lex"
     url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32011L0065"
+  - code: "NIST Tin Whisker Method"
+    title: "NIST — Tin Whisker Test Method Development and Accelerated Growth Stress Controls"
+    publisher: "National Institute of Standards and Technology"
+    url: "https://www.nist.gov/publications/tin-whisker-test-method-development"
+  - code: "NASA NEPP Leidecker 2007"
+    title: "Metal Whiskering Failure Mechanisms in High-Reliability Electronics"
+    publisher: "NASA NEPP"
+    url: "https://nepp.nasa.gov/whisker/reference/tech_papers/2007-Leidecker-Metal-Whiskering.pdf"
 ---
 ## Root Cause of Compressive Stress in Pure Tin Coatings
 
@@ -44,7 +52,7 @@ Following the phase-out of lead-bearing SnPb solder finishes under <a href="http
 
 As documented extensively in the <a href="https://nepp.nasa.gov/whisker/" rel="noopener noreferrer">NASA NEPP Tin Whisker Database</a>, whisker extrusion is driven by compressive stress inside the tin film. When copper or brass substrates sit directly beneath tin, copper atoms migrate upward at room temperature and grow irregular Cu6Sn5 intermetallic wedges along vertical grain boundaries.
 
-Those intermetallic wedges expand molar volume and squeeze adjacent tin grains upward, bridging 0.4 mm fine-pitch connector leads with conductive filaments capable of carrying tens of milliamps before fusing.
+Those intermetallic wedges expand molar volume and squeeze adjacent tin grains upward, bridging 0.4 mm fine-pitch connector leads with conductive filaments capable of carrying tens of milliamps before fusing, as cataloged in <a href="https://nepp.nasa.gov/whisker/reference/tech_papers/2007-Leidecker-Metal-Whiskering.pdf" rel="noopener noreferrer">NASA NEPP metal whiskering field failure analyses</a>. When validating RoHS-compliant plating baths, correlate lot screening against <a href="https://www.nist.gov/publications/tin-whisker-test-method-development" rel="noopener noreferrer">NIST tin whisker test method development protocols</a> rather than relying on brief room-temperature shelf audits.
 
 ## Bright Tin vs Large-Grain Matte Tin Morphology
 
@@ -145,3 +153,4 @@ Specify minimum local deposit thickness of 3.0 um on functional solder feet and 
 
 Acrylic or polyurethane conformal coatings slow external whisker bridging yet cannot stop whisker growth completely. Sharp tin whiskers under high compressive stress readily pierce thin 25 um acrylic films or lift edge fillets. Rely primarily on large-grain matte tin, 1.8 um sulfamate nickel barriers, and 150 C annealing rather than coating barriers alone.
 
+Before approving bright versus matte tin coatings for ferrous shield stock, check grain flow stability under lead-free soak in our <a href="/spte-tinplate-grain-reflow-solderability/">SPTE reflow solderability guide</a>.
