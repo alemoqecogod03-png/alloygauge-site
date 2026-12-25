@@ -28,6 +28,7 @@
   <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.tagline }}{{ end }}" />
   <meta name="twitter:image" content="{{ $og | absURL }}" />
   <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "rss.xml" | absURL }}" />
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
   {{ block "headextra" . }}{{ end }}
 </head>
 <body class="alloy-body">
@@ -86,7 +87,7 @@
           </div>
           <div>
             <div>Standards Desk: <a class="alloy-ftr-inline-link" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></div>
-            <div class="alloy-ftr-feeds"><a href="/llms.txt">llms.txt</a> &middot; <a href="/llms-full.txt">llms-full.txt</a> &middot; <a href="/rss.xml">RSS</a></div>
+            <div class="alloy-ftr-feeds"><a href="/llms.txt">llms.txt</a> &middot; <a href="/llms-full.txt">llms-full.txt</a> &middot; <a href="/rss.xml">RSS</a> &middot; <a href="/sitemap.xml">Sitemap</a></div>
           </div>
         </div>
         <div class="alloy-ftr-bottom">

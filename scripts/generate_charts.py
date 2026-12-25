@@ -118,13 +118,22 @@ def render_chart(spec: dict, slug: str) -> tuple[Path, Path]:
         x = np.arange(len(cats))
         n = max(1, len(series))
         w = 0.72 / n
+        max_bar = max((max(s.get("values", [0])) for s in series), default=100)
+        th_val = spec["threshold"]["value"] if isinstance(spec.get("threshold"), dict) else None
+        y_top = max(max_bar * 1.12, (th_val or 0) * 1.15)
+        ax.set_ylim(0, y_top)
         for idx, s in enumerate(series):
             vals = s.get("values", [])
             off = (idx - (n - 1) / 2.0) * w
             bars = ax.bar(x + off, vals, width=w * 0.9, label=s.get("name", f"Metric {idx+1}"), color=PALETTE[idx % len(PALETTE)], alpha=0.92)
             for b in bars:
                 h = b.get_height()
-                ax.text(b.get_x() + b.get_width() / 2.0, h, f"{h:.1f}", ha="center", va="bottom", fontsize=8.5, color="#1c1917")
+                cx = b.get_x() + b.get_width() / 2.0
+                # If bar top sits just below a horizontal threshold line, place label cleanly inside bar top to prevent overlap
+                if th_val is not None and 0 <= (th_val - h) <= 0.08 * y_top and h >= 0.10 * y_top:
+                    ax.annotate(f"{h:.1f}", (cx, h), xytext=(0, -5), textcoords="offset points", ha="center", va="top", fontsize=8.5, fontweight="bold", color="#faf9f6")
+                else:
+                    ax.annotate(f"{h:.1f}", (cx, h), xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8.5, color="#1c1917")
         ax.set_xticks(x)
         ax.set_xticklabels(cats, fontsize=9)
     else:
