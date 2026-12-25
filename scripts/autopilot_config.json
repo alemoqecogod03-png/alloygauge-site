@@ -1,0 +1,104 @@
+{
+  "id": "alloygauge",
+  "mode": "static",
+  "static_engine": "hugo",
+  "domain": "alloygauge.site",
+  "domain_scope": "Electronic strip metallurgy and surface plating: C7521/C7701 nickel silver, C17200 BeCu, C51000 phosphor bronze, SPTE tinplate, SUS304 stainless steel, ASTM B117/ISO 9227 salt spray, and tin-whisker mitigation.",
+  "content_dir": "content/alloys",
+  "charts_data_dir": "data/charts",
+  "charts_out_dir": "static/charts",
+  "dist_dir": "public",
+  "url_prefix": "/alloys/",
+  "date_field": "date",
+  "build_cmd": "hugo --minify",
+  "authors": [
+    "copper-strip-desk",
+    "plating-corrosion-desk",
+    "ferrous-shielding-desk"
+  ],
+  "categories": [
+    "Copper Alloys",
+    "Surface Plating",
+    "Ferrous Strip",
+    "Spring Alloys"
+  ],
+  "palette": [
+    "#b45309",
+    "#1c1917",
+    "#0f766e",
+    "#991b1b",
+    "#4338ca"
+  ],
+  "bg_axes": "#faf9f6",
+  "header_rgb": [
+    180,
+    83,
+    9
+  ],
+  "footer_rgb": [
+    28,
+    25,
+    23
+  ],
+  "table_wrap_class": "",
+  "scroll_hint_class": "alloy-scroll-note",
+  "scroll_hint_text": "Slide table sideways for full strip data.",
+  "yt_button_label": "Load Lab Video",
+  "yt_kicker": "Metallurgical Video Reference",
+  "tool_url": "/calculator/",
+  "allowed_domains": [
+    "copper.org",
+    "alloys.copper.org",
+    "astm.org",
+    "store.astm.org",
+    "regional.astm.org",
+    "matweb.com",
+    "nist.gov",
+    "nvlpubs.nist.gov",
+    "itl.nist.gov",
+    "nepp.nasa.gov",
+    "osha.gov",
+    "eur-lex.europa.eu",
+    "iso.org",
+    "electronics.org"
+  ],
+  "peer_domains": [],
+  "fallback_standards": [
+    {
+      "code": "Copper.org Alloy Properties",
+      "title": "Copper Development Association — Copper, Brass, Bronze, and Nickel Silver Alloy Properties",
+      "publisher": "Copper Development Association",
+      "url": "https://www.copper.org/resources/properties/"
+    },
+    {
+      "code": "CDA Technical Library",
+      "title": "Copper Development Association — Engineering Applications and Metallurgy Reference",
+      "publisher": "Copper Development Association",
+      "url": "https://www.copper.org/"
+    },
+    {
+      "code": "NIST Electromagnetics",
+      "title": "NIST Physical Measurement Laboratory — Electromagnetics Division Shielding & RF Metrology",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/pml/electromagnetics"
+    },
+    {
+      "code": "NIST Technical Note 1202",
+      "title": "NIST / NBS Technical Note 1202 — Electromagnetic Shielding Theory and Material Attenuation",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1202.pdf"
+    },
+    {
+      "code": "NIST Material Measurement",
+      "title": "NIST Materials Measurement Science Division — Alloy Microstructure and Surface Analysis",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/mml/materials-measurement-science-division"
+    },
+    {
+      "code": "NIST Structural Materials",
+      "title": "NIST Materials and Structural Systems Division — Mechanical and Corrosion Testing",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/el/materials-and-structural-systems-division"
+    }
+  ]
+}
